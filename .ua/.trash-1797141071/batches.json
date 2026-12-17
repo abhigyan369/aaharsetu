@@ -1,0 +1,2621 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 120,
+  "totalBatches": 11,
+  "exportsByPath": {
+    ".python-version": [],
+    "app/__init__.py": [],
+    "app/core/__init__.py": [],
+    "app/core/cloudinary_service.py": [
+      "_configure_cloudinary",
+      "_validate_image_file",
+      "upload_image"
+    ],
+    "app/core/config.py": [
+      "Settings"
+    ],
+    "app/core/dependencies.py": [
+      "get_current_user",
+      "require_role"
+    ],
+    "app/core/email_service.py": [
+      "render_claim_notification",
+      "render_expiry_warning",
+      "send_email"
+    ],
+    "app/core/notification_service.py": [
+      "create_notification"
+    ],
+    "app/core/scheduler.py": [
+      "check_expiring_listings",
+      "_warn_donor_for_listing"
+    ],
+    "app/core/security.py": [
+      "hash_password",
+      "verify_password",
+      "create_access_token",
+      "create_refresh_token",
+      "decode_access_token"
+    ],
+    "app/core/utils.py": [
+      "is_past_expiry",
+      "haversine",
+      "is_within_distance"
+    ],
+    "app/db/__init__.py": [],
+    "app/db/base.py": [
+      "Base"
+    ],
+    "app/db/database.py": [
+      "get_db"
+    ],
+    "app/main.py": [
+      "lifespan",
+      "health_check"
+    ],
+    "app/models/__init__.py": [],
+    "app/models/chat_message.py": [
+      "ChatMessage"
+    ],
+    "app/models/claim.py": [
+      "ClaimStatus",
+      "Claim"
+    ],
+    "app/models/connection.py": [
+      "ConnectionStatus",
+      "Connection"
+    ],
+    "app/models/food_listing.py": [
+      "FoodType",
+      "ListingStatus",
+      "FoodListing"
+    ],
+    "app/models/notification.py": [
+      "Notification"
+    ],
+    "app/models/user.py": [
+      "UserRole",
+      "User"
+    ],
+    "app/routers/__init__.py": [],
+    "app/routers/admin.py": [
+      "_gather_stats",
+      "get_admin_stats",
+      "admin_dashboard"
+    ],
+    "app/routers/auth.py": [
+      "signup",
+      "login",
+      "get_me",
+      "update_me"
+    ],
+    "app/routers/chat.py": [
+      "ConnectionManager",
+      "get_chat_history",
+      "websocket_chat_endpoint"
+    ],
+    "app/routers/connections.py": [
+      "send_connection_request",
+      "accept_connection",
+      "decline_connection",
+      "list_connections",
+      "get_connection_status_with_peer"
+    ],
+    "app/routers/listings.py": [
+      "expire_stale_listings",
+      "get_listing_or_404",
+      "create_listing",
+      "list_listings",
+      "get_new_listing_page",
+      "get_listing",
+      "update_listing",
+      "cancel_listing",
+      "claim_listing",
+      "complete_listing"
+    ],
+    "app/routers/notifications.py": [
+      "list_notifications",
+      "mark_notification_read"
+    ],
+    "app/routers/pages.py": [
+      "_set_auth_cookie",
+      "_get_current_user_from_cookie",
+      "_fetch_user",
+      "_require_login",
+      "landing_page",
+      "signup_page",
+      "login_page",
+      "login_submit",
+      "logout",
+      "donor_dashboard",
+      "browse_listings",
+      "listing_detail",
+      "notifications_page"
+    ],
+    "app/schemas/__init__.py": [],
+    "app/schemas/chat.py": [
+      "ChatMessageCreate",
+      "ChatMessageOut"
+    ],
+    "app/schemas/claim.py": [
+      "ClaimBase",
+      "ClaimCreate",
+      "ClaimUpdate",
+      "ClaimRead",
+      "ClaimSummary"
+    ],
+    "app/schemas/connection.py": [
+      "ConnectionCreate",
+      "ConnectionUpdate",
+      "ConnectionRead",
+      "ConnectionStatusResponse"
+    ],
+    "app/schemas/food_listing.py": [
+      "FoodListingBase",
+      "FoodListingCreate",
+      "FoodListingUpdate",
+      "FoodListingRead",
+      "FoodListingSummary",
+      "FoodListingListResponse"
+    ],
+    "app/schemas/notification.py": [
+      "NotificationRead",
+      "NotificationCreate",
+      "NotificationUpdate"
+    ],
+    "app/schemas/token.py": [
+      "TokenResponse",
+      "TokenData"
+    ],
+    "app/schemas/user.py": [
+      "UserBase",
+      "UserCreate",
+      "UserUpdate",
+      "UserRead",
+      "UserPublic"
+    ],
+    "frontend/src/App.jsx": [
+      "App"
+    ],
+    "frontend/src/components/Chat/UnifiedChatWidget.jsx": [
+      "UnifiedChatWidget"
+    ],
+    "frontend/src/components/Connections/ConnectionsModal.jsx": [
+      "ConnectionsModal"
+    ],
+    "frontend/src/components/DonationMapView.jsx": [
+      "DonationMapView"
+    ],
+    "frontend/src/components/FaqSection.jsx": [
+      "FaqSection"
+    ],
+    "frontend/src/components/Footer.jsx": [
+      "Footer"
+    ],
+    "frontend/src/components/LocationPickerModal.jsx": [
+      "LocationPickerModal"
+    ],
+    "frontend/src/components/Navbar.jsx": [
+      "Navbar"
+    ],
+    "frontend/src/components/ProtectedRoute.jsx": [
+      "ProtectedRoute"
+    ],
+    "frontend/src/context/AuthContext.jsx": [
+      "AuthProvider",
+      "useAuth"
+    ],
+    "frontend/src/main.jsx": [],
+    "frontend/src/pages/AdminDashboardPage.jsx": [
+      "AdminDashboardPage"
+    ],
+    "frontend/src/pages/BrowsePage.jsx": [
+      "BrowsePage"
+    ],
+    "frontend/src/pages/CreateListingPage.jsx": [
+      "CreateListingPage"
+    ],
+    "frontend/src/pages/DonorDashboardPage.jsx": [
+      "DonorDashboardPage"
+    ],
+    "frontend/src/pages/HomePage.jsx": [
+      "HomePage"
+    ],
+    "frontend/src/pages/ListingDetailPage.jsx": [
+      "ListingDetailPage"
+    ],
+    "frontend/src/pages/LoginPage.jsx": [
+      "LoginPage"
+    ],
+    "frontend/src/pages/SignupPage.jsx": [
+      "SignupPage"
+    ],
+    "frontend/src/services/api.js": [
+      "apiFetch",
+      "authApi",
+      "listingsApi",
+      "adminApi",
+      "chatApi",
+      "connectionsApi"
+    ],
+    "frontend/vite.config.js": [],
+    "main.py": [
+      "main"
+    ],
+    "migrations/README": [],
+    "migrations/env.py": [
+      "run_migrations_offline",
+      "do_run_migrations",
+      "run_async_migrations",
+      "run_migrations_online"
+    ],
+    "migrations/script.py.mako": [],
+    "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "migrations/versions/c7e3f89012ab_add_chat_messages_table.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "migrations/versions/d8e9012345ab_add_connections_table.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "migrations/versions/e8a9012345ef_add_location_to_users_table.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "scripts/__init__.py": [],
+    "scripts/seed_admin.py": [
+      "seed_admin"
+    ],
+    "scripts/stqa_labs/lab1_fault_error_failure.py": [
+      "faulty_divide",
+      "correct_divide",
+      "run_divide_demonstration",
+      "run_estimation_model"
+    ],
+    "scripts/stqa_labs/lab5_6_metrics_calculator.py": [
+      "compute_metrics"
+    ],
+    "scripts/stqa_labs/lab8_whitebox_cyclomatic.py": [
+      "calculate_grade",
+      "project_haversine_distance",
+      "test_white_box_haversine"
+    ],
+    "tests/conftest.py": [
+      "setup_test_db",
+      "db_session",
+      "mock_external_services",
+      "client",
+      "_create_test_user",
+      "donor_user",
+      "receiver_user",
+      "other_donor_user",
+      "other_receiver_user",
+      "admin_user"
+    ],
+    "tests/test_admin.py": [
+      "test_admin_stats_as_admin",
+      "test_admin_stats_as_donor_forbidden",
+      "test_admin_stats_unauthenticated",
+      "test_admin_dashboard_html_as_admin",
+      "test_admin_dashboard_html_as_receiver_forbidden"
+    ],
+    "tests/test_auth.py": [
+      "test_signup_donor_success",
+      "test_signup_receiver_success",
+      "test_signup_duplicate_email",
+      "test_signup_admin_blocked",
+      "test_signup_validation_error",
+      "test_login_success",
+      "test_login_wrong_password",
+      "test_login_nonexistent_user",
+      "test_get_me_unauthenticated",
+      "test_get_me_invalid_token",
+      "test_get_me_success"
+    ],
+    "tests/test_chat.py": [
+      "test_get_chat_history_empty",
+      "test_get_chat_history_with_messages"
+    ],
+    "tests/test_connections.py": [
+      "test_connection_workflow_success",
+      "test_claim_food_without_connection_returns_403"
+    ],
+    "tests/test_edge_cases.py": [
+      "test_create_listing_invalid_quantity",
+      "test_create_listing_invalid_pickup_window",
+      "test_create_listing_invalid_coordinates",
+      "test_expired_token_returns_401",
+      "test_malformed_token_returns_401",
+      "test_haversine_distance_computation",
+      "test_expire_stale_listings_background_job"
+    ],
+    "tests/test_health.py": [
+      "test_health_check_returns_200_ok"
+    ],
+    "tests/test_listings.py": [
+      "_create_accepted_connection",
+      "_create_sample_listing",
+      "test_create_listing_donor_success",
+      "test_create_listing_rejected_for_receiver",
+      "test_create_listing_unauthenticated",
+      "test_list_listings_public",
+      "test_list_listings_filter_food_type_and_status",
+      "test_list_listings_proximity_filter",
+      "test_get_listing_by_id_success",
+      "test_get_listing_not_found",
+      "test_claim_listing_receiver_success",
+      "test_claim_listing_prevent_double_claim",
+      "test_claim_listing_rejected_for_donor",
+      "test_update_listing_owner_donor_success",
+      "test_update_listing_forbidden_for_other_donor",
+      "test_update_listing_forbidden_when_claimed",
+      "test_cancel_listing_soft_delete",
+      "test_cancel_listing_forbidden_for_other_donor",
+      "test_complete_listing_by_donor",
+      "test_complete_listing_by_receiver",
+      "test_complete_listing_unauthorized_user"
+    ],
+    "tests/test_notifications.py": [
+      "test_list_notifications_empty",
+      "test_list_notifications_returns_rows",
+      "test_list_notifications_unread_only",
+      "test_mark_notification_read_success",
+      "test_mark_notification_read_other_user_404"
+    ]
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "app/core/email_service.py",
+          "language": "python",
+          "sizeLines": 206,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/core/notification_service.py",
+          "language": "python",
+          "sizeLines": 82,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/core/scheduler.py",
+          "language": "python",
+          "sizeLines": 214,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/db/base.py",
+          "language": "python",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/models/__init__.py",
+          "language": "python",
+          "sizeLines": 28,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/models/chat_message.py",
+          "language": "python",
+          "sizeLines": 51,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/models/claim.py",
+          "language": "python",
+          "sizeLines": 109,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/models/connection.py",
+          "language": "python",
+          "sizeLines": 86,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/models/notification.py",
+          "language": "python",
+          "sizeLines": 72,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/models/user.py",
+          "language": "python",
+          "sizeLines": 130,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/routers/admin.py",
+          "language": "python",
+          "sizeLines": 278,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/routers/connections.py",
+          "language": "python",
+          "sizeLines": 277,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/schemas/connection.py",
+          "language": "python",
+          "sizeLines": 41,
+          "fileCategory": "code"
+        },
+        {
+          "path": "migrations/env.py",
+          "language": "python",
+          "sizeLines": 121,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_admin.py",
+          "language": "python",
+          "sizeLines": 78,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_auth.py",
+          "language": "python",
+          "sizeLines": 201,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_chat.py",
+          "language": "python",
+          "sizeLines": 46,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_connections.py",
+          "language": "python",
+          "sizeLines": 101,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_listings.py",
+          "language": "python",
+          "sizeLines": 507,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_notifications.py",
+          "language": "python",
+          "sizeLines": 101,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "app/core/email_service.py": [
+          "app/core/config.py"
+        ],
+        "app/core/notification_service.py": [
+          "app/models/notification.py"
+        ],
+        "app/core/scheduler.py": [
+          "app/core/email_service.py",
+          "app/core/notification_service.py",
+          "app/db/database.py",
+          "app/models/food_listing.py",
+          "app/models/notification.py",
+          "app/models/user.py"
+        ],
+        "app/db/base.py": [],
+        "app/models/__init__.py": [
+          "app/models/chat_message.py",
+          "app/models/claim.py",
+          "app/models/connection.py",
+          "app/models/food_listing.py",
+          "app/models/notification.py",
+          "app/models/user.py"
+        ],
+        "app/models/chat_message.py": [
+          "app/db/base.py"
+        ],
+        "app/models/claim.py": [
+          "app/db/base.py"
+        ],
+        "app/models/connection.py": [
+          "app/db/base.py"
+        ],
+        "app/models/notification.py": [
+          "app/db/base.py"
+        ],
+        "app/models/user.py": [
+          "app/db/base.py"
+        ],
+        "app/routers/admin.py": [
+          "app/core/dependencies.py",
+          "app/db/database.py",
+          "app/models/claim.py",
+          "app/models/food_listing.py",
+          "app/models/user.py"
+        ],
+        "app/routers/connections.py": [
+          "app/core/dependencies.py",
+          "app/db/database.py",
+          "app/models/connection.py",
+          "app/models/notification.py",
+          "app/models/user.py",
+          "app/schemas/connection.py"
+        ],
+        "app/schemas/connection.py": [
+          "app/models/connection.py",
+          "app/schemas/user.py"
+        ],
+        "migrations/env.py": [
+          "app/core/config.py",
+          "app/db/base.py",
+          "app/models/__init__.py"
+        ],
+        "tests/test_admin.py": [
+          "app/models/user.py"
+        ],
+        "tests/test_auth.py": [
+          "app/models/user.py"
+        ],
+        "tests/test_chat.py": [
+          "app/models/chat_message.py",
+          "app/models/user.py"
+        ],
+        "tests/test_connections.py": [
+          "app/models/user.py",
+          "tests/test_listings.py"
+        ],
+        "tests/test_listings.py": [
+          "app/models/claim.py",
+          "app/models/connection.py",
+          "app/models/food_listing.py",
+          "app/models/notification.py",
+          "app/models/user.py"
+        ],
+        "tests/test_notifications.py": [
+          "app/core/notification_service.py",
+          "app/models/user.py"
+        ]
+      },
+      "neighborMap": {
+        "app/core/email_service.py": [
+          {
+            "path": "app/core/config.py",
+            "batchIndex": 3,
+            "symbols": [
+              "Settings"
+            ]
+          },
+          {
+            "path": "app/routers/listings.py",
+            "batchIndex": 4,
+            "symbols": [
+              "expire_stale_listings",
+              "get_listing_or_404",
+              "create_listing",
+              "list_listings",
+              "get_new_listing_page",
+              "get_listing",
+              "update_listing",
+              "cancel_listing",
+              "claim_listing",
+              "complete_listing"
+            ]
+          }
+        ],
+        "app/core/notification_service.py": [
+          {
+            "path": "app/routers/listings.py",
+            "batchIndex": 4,
+            "symbols": [
+              "expire_stale_listings",
+              "get_listing_or_404",
+              "create_listing",
+              "list_listings",
+              "get_new_listing_page",
+              "get_listing",
+              "update_listing",
+              "cancel_listing",
+              "claim_listing",
+              "complete_listing"
+            ]
+          }
+        ],
+        "app/core/scheduler.py": [
+          {
+            "path": "app/db/database.py",
+            "batchIndex": 3,
+            "symbols": [
+              "get_db"
+            ]
+          },
+          {
+            "path": "app/models/food_listing.py",
+            "batchIndex": 4,
+            "symbols": [
+              "FoodType",
+              "ListingStatus",
+              "FoodListing"
+            ]
+          },
+          {
+            "path": "tests/conftest.py",
+            "batchIndex": 3,
+            "symbols": [
+              "setup_test_db",
+              "db_session",
+              "mock_external_services",
+              "client",
+              "_create_test_user",
+              "donor_user",
+              "receiver_user",
+              "other_donor_user",
+              "other_receiver_user",
+              "admin_user"
+            ]
+          }
+        ],
+        "app/db/base.py": [
+          {
+            "path": "app/models/food_listing.py",
+            "batchIndex": 4,
+            "symbols": [
+              "FoodType",
+              "ListingStatus",
+              "FoodListing"
+            ]
+          },
+          {
+            "path": "tests/conftest.py",
+            "batchIndex": 3,
+            "symbols": [
+              "setup_test_db",
+              "db_session",
+              "mock_external_services",
+              "client",
+              "_create_test_user",
+              "donor_user",
+              "receiver_user",
+              "other_donor_user",
+              "other_receiver_user",
+              "admin_user"
+            ]
+          }
+        ],
+        "app/models/__init__.py": [
+          {
+            "path": "app/models/food_listing.py",
+            "batchIndex": 4,
+            "symbols": [
+              "FoodType",
+              "ListingStatus",
+              "FoodListing"
+            ]
+          }
+        ],
+        "app/models/chat_message.py": [
+          {
+            "path": "app/routers/chat.py",
+            "batchIndex": 3,
+            "symbols": [
+              "ConnectionManager",
+              "get_chat_history",
+              "websocket_chat_endpoint"
+            ]
+          }
+        ],
+        "app/models/claim.py": [
+          {
+            "path": "app/routers/listings.py",
+            "batchIndex": 4,
+            "symbols": [
+              "expire_stale_listings",
+              "get_listing_or_404",
+              "create_listing",
+              "list_listings",
+              "get_new_listing_page",
+              "get_listing",
+              "update_listing",
+              "cancel_listing",
+              "claim_listing",
+              "complete_listing"
+            ]
+          },
+          {
+            "path": "app/routers/pages.py",
+            "batchIndex": 3,
+            "symbols": [
+              "_set_auth_cookie",
+              "_get_current_user_from_cookie",
+              "_fetch_user",
+              "_require_login",
+              "landing_page",
+              "signup_page",
+              "login_page",
+              "login_submit",
+              "logout",
+              "donor_dashboard",
+              "browse_listings",
+              "listing_detail",
+              "notifications_page"
+            ]
+          },
+          {
+            "path": "app/schemas/claim.py",
+            "batchIndex": 4,
+            "symbols": [
+              "ClaimBase",
+              "ClaimCreate",
+              "ClaimUpdate",
+              "ClaimRead",
+              "ClaimSummary"
+            ]
+          }
+        ],
+        "app/models/connection.py": [
+          {
+            "path": "app/routers/chat.py",
+            "batchIndex": 3,
+            "symbols": [
+              "ConnectionManager",
+              "get_chat_history",
+              "websocket_chat_endpoint"
+            ]
+          },
+          {
+            "path": "app/routers/listings.py",
+            "batchIndex": 4,
+            "symbols": [
+              "expire_stale_listings",
+              "get_listing_or_404",
+              "create_listing",
+              "list_listings",
+              "get_new_listing_page",
+              "get_listing",
+              "update_listing",
+              "cancel_listing",
+              "claim_listing",
+              "complete_listing"
+            ]
+          }
+        ],
+        "app/models/notification.py": [
+          {
+            "path": "app/routers/notifications.py",
+            "batchIndex": 3,
+            "symbols": [
+              "list_notifications",
+              "mark_notification_read"
+            ]
+          },
+          {
+            "path": "app/routers/pages.py",
+            "batchIndex": 3,
+            "symbols": [
+              "_set_auth_cookie",
+              "_get_current_user_from_cookie",
+              "_fetch_user",
+              "_require_login",
+              "landing_page",
+              "signup_page",
+              "login_page",
+              "login_submit",
+              "logout",
+              "donor_dashboard",
+              "browse_listings",
+              "listing_detail",
+              "notifications_page"
+            ]
+          }
+        ],
+        "app/models/user.py": [
+          {
+            "path": "app/core/dependencies.py",
+            "batchIndex": 3,
+            "symbols": [
+              "get_current_user",
+              "require_role"
+            ]
+          },
+          {
+            "path": "app/routers/auth.py",
+            "batchIndex": 3,
+            "symbols": [
+              "signup",
+              "login",
+              "get_me",
+              "update_me"
+            ]
+          },
+          {
+            "path": "app/routers/chat.py",
+            "batchIndex": 3,
+            "symbols": [
+              "ConnectionManager",
+              "get_chat_history",
+              "websocket_chat_endpoint"
+            ]
+          },
+          {
+            "path": "app/routers/listings.py",
+            "batchIndex": 4,
+            "symbols": [
+              "expire_stale_listings",
+              "get_listing_or_404",
+              "create_listing",
+              "list_listings",
+              "get_new_listing_page",
+              "get_listing",
+              "update_listing",
+              "cancel_listing",
+              "claim_listing",
+              "complete_listing"
+            ]
+          },
+          {
+            "path": "app/routers/pages.py",
+            "batchIndex": 3,
+            "symbols": [
+              "_set_auth_cookie",
+              "_get_current_user_from_cookie",
+              "_fetch_user",
+              "_require_login",
+              "landing_page",
+              "signup_page",
+              "login_page",
+              "login_submit",
+              "logout",
+              "donor_dashboard",
+              "browse_listings",
+              "listing_detail",
+              "notifications_page"
+            ]
+          },
+          {
+            "path": "app/schemas/user.py",
+            "batchIndex": 4,
+            "symbols": [
+              "UserBase",
+              "UserCreate",
+              "UserUpdate",
+              "UserRead",
+              "UserPublic"
+            ]
+          },
+          {
+            "path": "scripts/seed_admin.py",
+            "batchIndex": 3,
+            "symbols": [
+              "seed_admin"
+            ]
+          },
+          {
+            "path": "tests/conftest.py",
+            "batchIndex": 3,
+            "symbols": [
+              "setup_test_db",
+              "db_session",
+              "mock_external_services",
+              "client",
+              "_create_test_user",
+              "donor_user",
+              "receiver_user",
+              "other_donor_user",
+              "other_receiver_user",
+              "admin_user"
+            ]
+          },
+          {
+            "path": "tests/test_edge_cases.py",
+            "batchIndex": 4,
+            "symbols": [
+              "test_create_listing_invalid_quantity",
+              "test_create_listing_invalid_pickup_window",
+              "test_create_listing_invalid_coordinates",
+              "test_expired_token_returns_401",
+              "test_malformed_token_returns_401",
+              "test_haversine_distance_computation",
+              "test_expire_stale_listings_background_job"
+            ]
+          }
+        ],
+        "app/routers/admin.py": [
+          {
+            "path": "app/core/dependencies.py",
+            "batchIndex": 3,
+            "symbols": [
+              "get_current_user",
+              "require_role"
+            ]
+          },
+          {
+            "path": "app/db/database.py",
+            "batchIndex": 3,
+            "symbols": [
+              "get_db"
+            ]
+          },
+          {
+            "path": "app/models/food_listing.py",
+            "batchIndex": 4,
+            "symbols": [
+              "FoodType",
+              "ListingStatus",
+              "FoodListing"
+            ]
+          },
+          {
+            "path": "app/main.py",
+            "batchIndex": 3,
+            "symbols": [
+              "lifespan",
+              "health_check"
+            ]
+          }
+        ],
+        "app/routers/connections.py": [
+          {
+            "path": "app/core/dependencies.py",
+            "batchIndex": 3,
+            "symbols": [
+              "get_current_user",
+              "require_role"
+            ]
+          },
+          {
+            "path": "app/db/database.py",
+            "batchIndex": 3,
+            "symbols": [
+              "get_db"
+            ]
+          },
+          {
+            "path": "app/main.py",
+            "batchIndex": 3,
+            "symbols": [
+              "lifespan",
+              "health_check"
+            ]
+          }
+        ],
+        "app/schemas/connection.py": [
+          {
+            "path": "app/schemas/user.py",
+            "batchIndex": 4,
+            "symbols": [
+              "UserBase",
+              "UserCreate",
+              "UserUpdate",
+              "UserRead",
+              "UserPublic"
+            ]
+          },
+          {
+            "path": "app/schemas/__init__.py",
+            "batchIndex": 4,
+            "symbols": []
+          }
+        ],
+        "migrations/env.py": [
+          {
+            "path": "app/core/config.py",
+            "batchIndex": 3,
+            "symbols": [
+              "Settings"
+            ]
+          }
+        ],
+        "tests/test_listings.py": [
+          {
+            "path": "app/models/food_listing.py",
+            "batchIndex": 4,
+            "symbols": [
+              "FoodType",
+              "ListingStatus",
+              "FoodListing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "frontend/src/App.jsx",
+          "language": "javascript",
+          "sizeLines": 70,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/components/Chat/UnifiedChatWidget.jsx",
+          "language": "javascript",
+          "sizeLines": 367,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/components/Connections/ConnectionsModal.jsx",
+          "language": "javascript",
+          "sizeLines": 246,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/components/DonationMapView.jsx",
+          "language": "javascript",
+          "sizeLines": 153,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/components/FaqSection.jsx",
+          "language": "javascript",
+          "sizeLines": 232,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/components/Footer.jsx",
+          "language": "javascript",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/components/LocationPickerModal.jsx",
+          "language": "javascript",
+          "sizeLines": 357,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/components/Navbar.jsx",
+          "language": "javascript",
+          "sizeLines": 257,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/components/ProtectedRoute.jsx",
+          "language": "javascript",
+          "sizeLines": 39,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/context/AuthContext.jsx",
+          "language": "javascript",
+          "sizeLines": 80,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/main.jsx",
+          "language": "javascript",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.jsx",
+          "language": "javascript",
+          "sizeLines": 189,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/pages/BrowsePage.jsx",
+          "language": "javascript",
+          "sizeLines": 373,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/pages/CreateListingPage.jsx",
+          "language": "javascript",
+          "sizeLines": 265,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/pages/DonorDashboardPage.jsx",
+          "language": "javascript",
+          "sizeLines": 185,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/pages/HomePage.jsx",
+          "language": "javascript",
+          "sizeLines": 120,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/pages/ListingDetailPage.jsx",
+          "language": "javascript",
+          "sizeLines": 324,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/pages/LoginPage.jsx",
+          "language": "javascript",
+          "sizeLines": 93,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/pages/SignupPage.jsx",
+          "language": "javascript",
+          "sizeLines": 145,
+          "fileCategory": "code"
+        },
+        {
+          "path": "frontend/src/services/api.js",
+          "language": "javascript",
+          "sizeLines": 186,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "frontend/src/App.jsx": [
+          "frontend/src/components/Chat/UnifiedChatWidget.jsx",
+          "frontend/src/components/Footer.jsx",
+          "frontend/src/components/Navbar.jsx",
+          "frontend/src/components/ProtectedRoute.jsx",
+          "frontend/src/context/AuthContext.jsx",
+          "frontend/src/pages/AdminDashboardPage.jsx",
+          "frontend/src/pages/BrowsePage.jsx",
+          "frontend/src/pages/CreateListingPage.jsx",
+          "frontend/src/pages/DonorDashboardPage.jsx",
+          "frontend/src/pages/HomePage.jsx",
+          "frontend/src/pages/ListingDetailPage.jsx",
+          "frontend/src/pages/LoginPage.jsx",
+          "frontend/src/pages/SignupPage.jsx"
+        ],
+        "frontend/src/components/Chat/UnifiedChatWidget.jsx": [
+          "frontend/src/components/Chat/UnifiedChatWidget.css",
+          "frontend/src/context/AuthContext.jsx",
+          "frontend/src/services/api.js"
+        ],
+        "frontend/src/components/Connections/ConnectionsModal.jsx": [
+          "frontend/src/components/Connections/ConnectionsModal.css",
+          "frontend/src/context/AuthContext.jsx",
+          "frontend/src/services/api.js"
+        ],
+        "frontend/src/components/DonationMapView.jsx": [],
+        "frontend/src/components/FaqSection.jsx": [],
+        "frontend/src/components/Footer.jsx": [
+          "frontend/src/components/Footer.css"
+        ],
+        "frontend/src/components/LocationPickerModal.jsx": [],
+        "frontend/src/components/Navbar.jsx": [
+          "frontend/src/components/Connections/ConnectionsModal.jsx",
+          "frontend/src/components/Navbar.css",
+          "frontend/src/context/AuthContext.jsx",
+          "frontend/src/services/api.js"
+        ],
+        "frontend/src/components/ProtectedRoute.jsx": [
+          "frontend/src/context/AuthContext.jsx"
+        ],
+        "frontend/src/context/AuthContext.jsx": [
+          "frontend/src/services/api.js"
+        ],
+        "frontend/src/main.jsx": [
+          "frontend/src/App.jsx",
+          "frontend/src/index.css"
+        ],
+        "frontend/src/pages/AdminDashboardPage.jsx": [
+          "frontend/src/services/api.js"
+        ],
+        "frontend/src/pages/BrowsePage.jsx": [
+          "frontend/src/components/DonationMapView.jsx",
+          "frontend/src/components/LocationPickerModal.jsx",
+          "frontend/src/context/AuthContext.jsx",
+          "frontend/src/services/api.js"
+        ],
+        "frontend/src/pages/CreateListingPage.jsx": [
+          "frontend/src/components/LocationPickerModal.jsx",
+          "frontend/src/context/AuthContext.jsx",
+          "frontend/src/services/api.js"
+        ],
+        "frontend/src/pages/DonorDashboardPage.jsx": [
+          "frontend/src/components/LocationPickerModal.jsx",
+          "frontend/src/context/AuthContext.jsx",
+          "frontend/src/services/api.js"
+        ],
+        "frontend/src/pages/HomePage.jsx": [
+          "frontend/src/components/FaqSection.jsx",
+          "frontend/src/context/AuthContext.jsx"
+        ],
+        "frontend/src/pages/ListingDetailPage.jsx": [
+          "frontend/src/context/AuthContext.jsx",
+          "frontend/src/services/api.js"
+        ],
+        "frontend/src/pages/LoginPage.jsx": [
+          "frontend/src/context/AuthContext.jsx"
+        ],
+        "frontend/src/pages/SignupPage.jsx": [
+          "frontend/src/context/AuthContext.jsx"
+        ],
+        "frontend/src/services/api.js": []
+      },
+      "neighborMap": {
+        "frontend/src/components/Chat/UnifiedChatWidget.jsx": [
+          {
+            "path": "frontend/src/components/Chat/UnifiedChatWidget.css",
+            "batchIndex": 10,
+            "symbols": []
+          }
+        ],
+        "frontend/src/components/Connections/ConnectionsModal.jsx": [
+          {
+            "path": "frontend/src/components/Connections/ConnectionsModal.css",
+            "batchIndex": 10,
+            "symbols": []
+          }
+        ],
+        "frontend/src/components/Footer.jsx": [
+          {
+            "path": "frontend/src/components/Footer.css",
+            "batchIndex": 10,
+            "symbols": []
+          }
+        ],
+        "frontend/src/components/Navbar.jsx": [
+          {
+            "path": "frontend/src/components/Navbar.css",
+            "batchIndex": 10,
+            "symbols": []
+          }
+        ],
+        "frontend/src/main.jsx": [
+          {
+            "path": "frontend/src/index.css",
+            "batchIndex": 10,
+            "symbols": []
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": "app/core/config.py",
+          "language": "python",
+          "sizeLines": 119,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/core/dependencies.py",
+          "language": "python",
+          "sizeLines": 212,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/core/security.py",
+          "language": "python",
+          "sizeLines": 138,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/db/database.py",
+          "language": "python",
+          "sizeLines": 75,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/main.py",
+          "language": "python",
+          "sizeLines": 224,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/routers/__init__.py",
+          "language": "python",
+          "sizeLines": 20,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/routers/auth.py",
+          "language": "python",
+          "sizeLines": 177,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/routers/chat.py",
+          "language": "python",
+          "sizeLines": 206,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/routers/notifications.py",
+          "language": "python",
+          "sizeLines": 146,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/routers/pages.py",
+          "language": "python",
+          "sizeLines": 456,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/schemas/chat.py",
+          "language": "python",
+          "sizeLines": 25,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/schemas/token.py",
+          "language": "python",
+          "sizeLines": 60,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/seed_admin.py",
+          "language": "python",
+          "sizeLines": 136,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/conftest.py",
+          "language": "python",
+          "sizeLines": 225,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "app/core/config.py": [],
+        "app/core/dependencies.py": [
+          "app/core/security.py",
+          "app/db/database.py",
+          "app/models/user.py",
+          "app/schemas/token.py"
+        ],
+        "app/core/security.py": [
+          "app/core/config.py"
+        ],
+        "app/db/database.py": [
+          "app/core/config.py"
+        ],
+        "app/main.py": [
+          "app/core/config.py",
+          "app/db/database.py",
+          "app/routers/__init__.py",
+          "app/routers/admin.py",
+          "app/routers/auth.py",
+          "app/routers/chat.py",
+          "app/routers/connections.py",
+          "app/routers/listings.py",
+          "app/routers/notifications.py",
+          "app/routers/pages.py"
+        ],
+        "app/routers/__init__.py": [],
+        "app/routers/auth.py": [
+          "app/core/dependencies.py",
+          "app/core/security.py",
+          "app/db/database.py",
+          "app/models/user.py",
+          "app/schemas/token.py",
+          "app/schemas/user.py"
+        ],
+        "app/routers/chat.py": [
+          "app/core/security.py",
+          "app/db/database.py",
+          "app/models/chat_message.py",
+          "app/models/connection.py",
+          "app/models/user.py",
+          "app/schemas/chat.py"
+        ],
+        "app/routers/notifications.py": [
+          "app/core/dependencies.py",
+          "app/db/database.py",
+          "app/models/notification.py",
+          "app/schemas/notification.py"
+        ],
+        "app/routers/pages.py": [
+          "app/core/config.py",
+          "app/core/security.py",
+          "app/db/database.py",
+          "app/models/claim.py",
+          "app/models/food_listing.py",
+          "app/models/notification.py",
+          "app/models/user.py",
+          "app/schemas/token.py"
+        ],
+        "app/schemas/chat.py": [],
+        "app/schemas/token.py": [],
+        "scripts/seed_admin.py": [
+          "app/core/security.py",
+          "app/db/database.py",
+          "app/models/user.py"
+        ],
+        "tests/conftest.py": [
+          "app/core/scheduler.py",
+          "app/core/security.py",
+          "app/db/base.py",
+          "app/db/database.py",
+          "app/main.py",
+          "app/models/user.py",
+          "app/routers/listings.py"
+        ]
+      },
+      "neighborMap": {
+        "app/core/config.py": [
+          {
+            "path": "app/core/cloudinary_service.py",
+            "batchIndex": 4,
+            "symbols": [
+              "_configure_cloudinary",
+              "_validate_image_file",
+              "upload_image"
+            ]
+          },
+          {
+            "path": "app/core/email_service.py",
+            "batchIndex": 1,
+            "symbols": [
+              "render_claim_notification",
+              "render_expiry_warning",
+              "send_email"
+            ]
+          },
+          {
+            "path": "migrations/env.py",
+            "batchIndex": 1,
+            "symbols": [
+              "run_migrations_offline",
+              "do_run_migrations",
+              "run_async_migrations",
+              "run_migrations_online"
+            ]
+          }
+        ],
+        "app/core/dependencies.py": [
+          {
+            "path": "app/models/user.py",
+            "batchIndex": 1,
+            "symbols": [
+              "UserRole",
+              "User"
+            ]
+          },
+          {
+            "path": "app/routers/admin.py",
+            "batchIndex": 1,
+            "symbols": [
+              "_gather_stats",
+              "get_admin_stats",
+              "admin_dashboard"
+            ]
+          },
+          {
+            "path": "app/routers/connections.py",
+            "batchIndex": 1,
+            "symbols": [
+              "send_connection_request",
+              "accept_connection",
+              "decline_connection",
+              "list_connections",
+              "get_connection_status_with_peer"
+            ]
+          },
+          {
+            "path": "app/routers/listings.py",
+            "batchIndex": 4,
+            "symbols": [
+              "expire_stale_listings",
+              "get_listing_or_404",
+              "create_listing",
+              "list_listings",
+              "get_new_listing_page",
+              "get_listing",
+              "update_listing",
+              "cancel_listing",
+              "claim_listing",
+              "complete_listing"
+            ]
+          }
+        ],
+        "app/core/security.py": [
+          {
+            "path": "tests/test_edge_cases.py",
+            "batchIndex": 4,
+            "symbols": [
+              "test_create_listing_invalid_quantity",
+              "test_create_listing_invalid_pickup_window",
+              "test_create_listing_invalid_coordinates",
+              "test_expired_token_returns_401",
+              "test_malformed_token_returns_401",
+              "test_haversine_distance_computation",
+              "test_expire_stale_listings_background_job"
+            ]
+          }
+        ],
+        "app/db/database.py": [
+          {
+            "path": "app/core/scheduler.py",
+            "batchIndex": 1,
+            "symbols": [
+              "check_expiring_listings",
+              "_warn_donor_for_listing"
+            ]
+          },
+          {
+            "path": "app/routers/admin.py",
+            "batchIndex": 1,
+            "symbols": [
+              "_gather_stats",
+              "get_admin_stats",
+              "admin_dashboard"
+            ]
+          },
+          {
+            "path": "app/routers/connections.py",
+            "batchIndex": 1,
+            "symbols": [
+              "send_connection_request",
+              "accept_connection",
+              "decline_connection",
+              "list_connections",
+              "get_connection_status_with_peer"
+            ]
+          },
+          {
+            "path": "app/routers/listings.py",
+            "batchIndex": 4,
+            "symbols": [
+              "expire_stale_listings",
+              "get_listing_or_404",
+              "create_listing",
+              "list_listings",
+              "get_new_listing_page",
+              "get_listing",
+              "update_listing",
+              "cancel_listing",
+              "claim_listing",
+              "complete_listing"
+            ]
+          }
+        ],
+        "app/main.py": [
+          {
+            "path": "app/routers/admin.py",
+            "batchIndex": 1,
+            "symbols": [
+              "_gather_stats",
+              "get_admin_stats",
+              "admin_dashboard"
+            ]
+          },
+          {
+            "path": "app/routers/connections.py",
+            "batchIndex": 1,
+            "symbols": [
+              "send_connection_request",
+              "accept_connection",
+              "decline_connection",
+              "list_connections",
+              "get_connection_status_with_peer"
+            ]
+          },
+          {
+            "path": "app/routers/listings.py",
+            "batchIndex": 4,
+            "symbols": [
+              "expire_stale_listings",
+              "get_listing_or_404",
+              "create_listing",
+              "list_listings",
+              "get_new_listing_page",
+              "get_listing",
+              "update_listing",
+              "cancel_listing",
+              "claim_listing",
+              "complete_listing"
+            ]
+          }
+        ],
+        "app/routers/auth.py": [
+          {
+            "path": "app/models/user.py",
+            "batchIndex": 1,
+            "symbols": [
+              "UserRole",
+              "User"
+            ]
+          },
+          {
+            "path": "app/schemas/user.py",
+            "batchIndex": 4,
+            "symbols": [
+              "UserBase",
+              "UserCreate",
+              "UserUpdate",
+              "UserRead",
+              "UserPublic"
+            ]
+          }
+        ],
+        "app/routers/chat.py": [
+          {
+            "path": "app/models/chat_message.py",
+            "batchIndex": 1,
+            "symbols": [
+              "ChatMessage"
+            ]
+          },
+          {
+            "path": "app/models/connection.py",
+            "batchIndex": 1,
+            "symbols": [
+              "ConnectionStatus",
+              "Connection"
+            ]
+          },
+          {
+            "path": "app/models/user.py",
+            "batchIndex": 1,
+            "symbols": [
+              "UserRole",
+              "User"
+            ]
+          }
+        ],
+        "app/routers/notifications.py": [
+          {
+            "path": "app/models/notification.py",
+            "batchIndex": 1,
+            "symbols": [
+              "Notification"
+            ]
+          },
+          {
+            "path": "app/schemas/notification.py",
+            "batchIndex": 4,
+            "symbols": [
+              "NotificationRead",
+              "NotificationCreate",
+              "NotificationUpdate"
+            ]
+          }
+        ],
+        "app/routers/pages.py": [
+          {
+            "path": "app/models/claim.py",
+            "batchIndex": 1,
+            "symbols": [
+              "ClaimStatus",
+              "Claim"
+            ]
+          },
+          {
+            "path": "app/models/food_listing.py",
+            "batchIndex": 4,
+            "symbols": [
+              "FoodType",
+              "ListingStatus",
+              "FoodListing"
+            ]
+          },
+          {
+            "path": "app/models/notification.py",
+            "batchIndex": 1,
+            "symbols": [
+              "Notification"
+            ]
+          },
+          {
+            "path": "app/models/user.py",
+            "batchIndex": 1,
+            "symbols": [
+              "UserRole",
+              "User"
+            ]
+          }
+        ],
+        "scripts/seed_admin.py": [
+          {
+            "path": "app/models/user.py",
+            "batchIndex": 1,
+            "symbols": [
+              "UserRole",
+              "User"
+            ]
+          }
+        ],
+        "tests/conftest.py": [
+          {
+            "path": "app/core/scheduler.py",
+            "batchIndex": 1,
+            "symbols": [
+              "check_expiring_listings",
+              "_warn_donor_for_listing"
+            ]
+          },
+          {
+            "path": "app/db/base.py",
+            "batchIndex": 1,
+            "symbols": [
+              "Base"
+            ]
+          },
+          {
+            "path": "app/models/user.py",
+            "batchIndex": 1,
+            "symbols": [
+              "UserRole",
+              "User"
+            ]
+          },
+          {
+            "path": "app/routers/listings.py",
+            "batchIndex": 4,
+            "symbols": [
+              "expire_stale_listings",
+              "get_listing_or_404",
+              "create_listing",
+              "list_listings",
+              "get_new_listing_page",
+              "get_listing",
+              "update_listing",
+              "cancel_listing",
+              "claim_listing",
+              "complete_listing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 4,
+      "files": [
+        {
+          "path": "app/core/cloudinary_service.py",
+          "language": "python",
+          "sizeLines": 239,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/core/utils.py",
+          "language": "python",
+          "sizeLines": 146,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/models/food_listing.py",
+          "language": "python",
+          "sizeLines": 145,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/routers/listings.py",
+          "language": "python",
+          "sizeLines": 768,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/schemas/__init__.py",
+          "language": "python",
+          "sizeLines": 45,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/schemas/claim.py",
+          "language": "python",
+          "sizeLines": 77,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/schemas/food_listing.py",
+          "language": "python",
+          "sizeLines": 140,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/schemas/notification.py",
+          "language": "python",
+          "sizeLines": 45,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/schemas/user.py",
+          "language": "python",
+          "sizeLines": 100,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_edge_cases.py",
+          "language": "python",
+          "sizeLines": 150,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "app/core/cloudinary_service.py": [
+          "app/core/config.py"
+        ],
+        "app/core/utils.py": [],
+        "app/models/food_listing.py": [
+          "app/db/base.py"
+        ],
+        "app/routers/listings.py": [
+          "app/core/cloudinary_service.py",
+          "app/core/dependencies.py",
+          "app/core/email_service.py",
+          "app/core/notification_service.py",
+          "app/core/utils.py",
+          "app/db/database.py",
+          "app/models/claim.py",
+          "app/models/connection.py",
+          "app/models/food_listing.py",
+          "app/models/user.py",
+          "app/schemas/claim.py",
+          "app/schemas/food_listing.py"
+        ],
+        "app/schemas/__init__.py": [
+          "app/schemas/claim.py",
+          "app/schemas/connection.py",
+          "app/schemas/food_listing.py",
+          "app/schemas/notification.py",
+          "app/schemas/user.py"
+        ],
+        "app/schemas/claim.py": [
+          "app/models/claim.py",
+          "app/schemas/user.py"
+        ],
+        "app/schemas/food_listing.py": [
+          "app/models/food_listing.py",
+          "app/schemas/user.py"
+        ],
+        "app/schemas/notification.py": [],
+        "app/schemas/user.py": [
+          "app/models/user.py"
+        ],
+        "tests/test_edge_cases.py": [
+          "app/core/security.py",
+          "app/core/utils.py",
+          "app/models/food_listing.py",
+          "app/models/user.py",
+          "app/routers/listings.py"
+        ]
+      },
+      "neighborMap": {
+        "app/core/cloudinary_service.py": [
+          {
+            "path": "app/core/config.py",
+            "batchIndex": 3,
+            "symbols": [
+              "Settings"
+            ]
+          }
+        ],
+        "app/models/food_listing.py": [
+          {
+            "path": "app/db/base.py",
+            "batchIndex": 1,
+            "symbols": [
+              "Base"
+            ]
+          },
+          {
+            "path": "app/core/scheduler.py",
+            "batchIndex": 1,
+            "symbols": [
+              "check_expiring_listings",
+              "_warn_donor_for_listing"
+            ]
+          },
+          {
+            "path": "app/models/__init__.py",
+            "batchIndex": 1,
+            "symbols": []
+          },
+          {
+            "path": "app/routers/admin.py",
+            "batchIndex": 1,
+            "symbols": [
+              "_gather_stats",
+              "get_admin_stats",
+              "admin_dashboard"
+            ]
+          },
+          {
+            "path": "app/routers/pages.py",
+            "batchIndex": 3,
+            "symbols": [
+              "_set_auth_cookie",
+              "_get_current_user_from_cookie",
+              "_fetch_user",
+              "_require_login",
+              "landing_page",
+              "signup_page",
+              "login_page",
+              "login_submit",
+              "logout",
+              "donor_dashboard",
+              "browse_listings",
+              "listing_detail",
+              "notifications_page"
+            ]
+          },
+          {
+            "path": "tests/test_listings.py",
+            "batchIndex": 1,
+            "symbols": [
+              "_create_accepted_connection",
+              "_create_sample_listing",
+              "test_create_listing_donor_success",
+              "test_create_listing_rejected_for_receiver",
+              "test_create_listing_unauthenticated",
+              "test_list_listings_public",
+              "test_list_listings_filter_food_type_and_status",
+              "test_list_listings_proximity_filter",
+              "test_get_listing_by_id_success",
+              "test_get_listing_not_found",
+              "test_claim_listing_receiver_success",
+              "test_claim_listing_prevent_double_claim",
+              "test_claim_listing_rejected_for_donor",
+              "test_update_listing_owner_donor_success",
+              "test_update_listing_forbidden_for_other_donor",
+              "test_update_listing_forbidden_when_claimed",
+              "test_cancel_listing_soft_delete",
+              "test_cancel_listing_forbidden_for_other_donor",
+              "test_complete_listing_by_donor",
+              "test_complete_listing_by_receiver",
+              "test_complete_listing_unauthorized_user"
+            ]
+          }
+        ],
+        "app/routers/listings.py": [
+          {
+            "path": "app/core/dependencies.py",
+            "batchIndex": 3,
+            "symbols": [
+              "get_current_user",
+              "require_role"
+            ]
+          },
+          {
+            "path": "app/core/email_service.py",
+            "batchIndex": 1,
+            "symbols": [
+              "render_claim_notification",
+              "render_expiry_warning",
+              "send_email"
+            ]
+          },
+          {
+            "path": "app/core/notification_service.py",
+            "batchIndex": 1,
+            "symbols": [
+              "create_notification"
+            ]
+          },
+          {
+            "path": "app/db/database.py",
+            "batchIndex": 3,
+            "symbols": [
+              "get_db"
+            ]
+          },
+          {
+            "path": "app/models/claim.py",
+            "batchIndex": 1,
+            "symbols": [
+              "ClaimStatus",
+              "Claim"
+            ]
+          },
+          {
+            "path": "app/models/connection.py",
+            "batchIndex": 1,
+            "symbols": [
+              "ConnectionStatus",
+              "Connection"
+            ]
+          },
+          {
+            "path": "app/models/user.py",
+            "batchIndex": 1,
+            "symbols": [
+              "UserRole",
+              "User"
+            ]
+          },
+          {
+            "path": "app/main.py",
+            "batchIndex": 3,
+            "symbols": [
+              "lifespan",
+              "health_check"
+            ]
+          },
+          {
+            "path": "tests/conftest.py",
+            "batchIndex": 3,
+            "symbols": [
+              "setup_test_db",
+              "db_session",
+              "mock_external_services",
+              "client",
+              "_create_test_user",
+              "donor_user",
+              "receiver_user",
+              "other_donor_user",
+              "other_receiver_user",
+              "admin_user"
+            ]
+          }
+        ],
+        "app/schemas/__init__.py": [
+          {
+            "path": "app/schemas/connection.py",
+            "batchIndex": 1,
+            "symbols": [
+              "ConnectionCreate",
+              "ConnectionUpdate",
+              "ConnectionRead",
+              "ConnectionStatusResponse"
+            ]
+          }
+        ],
+        "app/schemas/claim.py": [
+          {
+            "path": "app/models/claim.py",
+            "batchIndex": 1,
+            "symbols": [
+              "ClaimStatus",
+              "Claim"
+            ]
+          }
+        ],
+        "app/schemas/notification.py": [
+          {
+            "path": "app/routers/notifications.py",
+            "batchIndex": 3,
+            "symbols": [
+              "list_notifications",
+              "mark_notification_read"
+            ]
+          }
+        ],
+        "app/schemas/user.py": [
+          {
+            "path": "app/models/user.py",
+            "batchIndex": 1,
+            "symbols": [
+              "UserRole",
+              "User"
+            ]
+          },
+          {
+            "path": "app/routers/auth.py",
+            "batchIndex": 3,
+            "symbols": [
+              "signup",
+              "login",
+              "get_me",
+              "update_me"
+            ]
+          },
+          {
+            "path": "app/schemas/connection.py",
+            "batchIndex": 1,
+            "symbols": [
+              "ConnectionCreate",
+              "ConnectionUpdate",
+              "ConnectionRead",
+              "ConnectionStatusResponse"
+            ]
+          }
+        ],
+        "tests/test_edge_cases.py": [
+          {
+            "path": "app/core/security.py",
+            "batchIndex": 3,
+            "symbols": [
+              "hash_password",
+              "verify_password",
+              "create_access_token",
+              "create_refresh_token",
+              "decode_access_token"
+            ]
+          },
+          {
+            "path": "app/models/user.py",
+            "batchIndex": 1,
+            "symbols": [
+              "UserRole",
+              "User"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 5,
+      "files": [
+        {
+          "path": ".dockerignore",
+          "language": "unknown",
+          "sizeLines": 34,
+          "fileCategory": "infra"
+        },
+        {
+          "path": "Dockerfile",
+          "language": "dockerfile",
+          "sizeLines": 67,
+          "fileCategory": "infra"
+        },
+        {
+          "path": "docker-compose.yml",
+          "language": "yaml",
+          "sizeLines": 69,
+          "fileCategory": "infra"
+        }
+      ],
+      "batchImportData": {
+        ".dockerignore": [],
+        "Dockerfile": [],
+        "docker-compose.yml": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 6,
+      "files": [
+        {
+          "path": ".github/workflows/tests.yml",
+          "language": "yaml",
+          "sizeLines": 58,
+          "fileCategory": "infra"
+        }
+      ],
+      "batchImportData": {
+        ".github/workflows/tests.yml": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 7,
+      "files": [
+        {
+          "path": ".env.example",
+          "language": "config",
+          "sizeLines": 99,
+          "fileCategory": "config"
+        },
+        {
+          "path": "DEPLOYMENT.md",
+          "language": "markdown",
+          "sizeLines": 95,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "INTERVIEW_QUESTIONS.md",
+          "language": "markdown",
+          "sizeLines": 458,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 246,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "alembic.ini",
+          "language": "config",
+          "sizeLines": 151,
+          "fileCategory": "config"
+        },
+        {
+          "path": "pyproject.toml",
+          "language": "toml",
+          "sizeLines": 29,
+          "fileCategory": "config"
+        },
+        {
+          "path": "pytest.ini",
+          "language": "config",
+          "sizeLines": 11,
+          "fileCategory": "config"
+        },
+        {
+          "path": "render.yaml",
+          "language": "yaml",
+          "sizeLines": 32,
+          "fileCategory": "config"
+        },
+        {
+          "path": "requirements.txt",
+          "language": "txt",
+          "sizeLines": 63,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        ".env.example": [],
+        "DEPLOYMENT.md": [],
+        "INTERVIEW_QUESTIONS.md": [],
+        "README.md": [],
+        "alembic.ini": [],
+        "pyproject.toml": [],
+        "pytest.ini": [],
+        "render.yaml": [],
+        "requirements.txt": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 8,
+      "files": [
+        {
+          "path": "app/templates/base.html",
+          "language": "html",
+          "sizeLines": 155,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "app/templates/browse.html",
+          "language": "html",
+          "sizeLines": 266,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "app/templates/index.html",
+          "language": "html",
+          "sizeLines": 118,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "app/templates/listing_detail.html",
+          "language": "html",
+          "sizeLines": 442,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "app/templates/notifications.html",
+          "language": "html",
+          "sizeLines": 66,
+          "fileCategory": "markup"
+        }
+      ],
+      "batchImportData": {
+        "app/templates/base.html": [],
+        "app/templates/browse.html": [],
+        "app/templates/index.html": [],
+        "app/templates/listing_detail.html": [],
+        "app/templates/notifications.html": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 9,
+      "files": [
+        {
+          "path": "docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+          "language": "markdown",
+          "sizeLines": 182,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+          "language": "markdown",
+          "sizeLines": 203,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+          "language": "markdown",
+          "sizeLines": 89,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/stqa/IEEE_829_TEST_PLAN.md",
+          "language": "markdown",
+          "sizeLines": 161,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+          "language": "markdown",
+          "sizeLines": 310,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+          "language": "markdown",
+          "sizeLines": 209,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "docs/stqa/BLACK_BOX_TEST_DESIGN.md": [],
+        "docs/stqa/DEFECT_REPORTING_AND_METRICS.md": [],
+        "docs/stqa/FINAL_TEST_SUMMARY_REPORT.md": [],
+        "docs/stqa/IEEE_829_TEST_PLAN.md": [],
+        "docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md": [],
+        "docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 10,
+      "files": [
+        {
+          "path": ".python-version",
+          "language": "unknown",
+          "sizeLines": 1,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/__init__.py",
+          "language": "python",
+          "sizeLines": 3,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/core/__init__.py",
+          "language": "python",
+          "sizeLines": 3,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/db/__init__.py",
+          "language": "python",
+          "sizeLines": 3,
+          "fileCategory": "code"
+        },
+        {
+          "path": "app/static/css/main.css",
+          "language": "css",
+          "sizeLines": 918,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "app/templates/admin/dashboard.html",
+          "language": "html",
+          "sizeLines": 522,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "app/templates/auth/login.html",
+          "language": "html",
+          "sizeLines": 87,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "app/templates/auth/signup.html",
+          "language": "html",
+          "sizeLines": 172,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "app/templates/donor/dashboard.html",
+          "language": "html",
+          "sizeLines": 324,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "app/templates/errors/404.html",
+          "language": "html",
+          "sizeLines": 18,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "frontend/index.html",
+          "language": "html",
+          "sizeLines": 21,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "frontend/package.json",
+          "language": "json",
+          "sizeLines": 26,
+          "fileCategory": "config"
+        },
+        {
+          "path": "frontend/src/components/Chat/UnifiedChatWidget.css",
+          "language": "css",
+          "sizeLines": 452,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "frontend/src/components/Connections/ConnectionsModal.css",
+          "language": "css",
+          "sizeLines": 242,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "frontend/src/components/Footer.css",
+          "language": "css",
+          "sizeLines": 74,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "frontend/src/components/Navbar.css",
+          "language": "css",
+          "sizeLines": 69,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "frontend/src/index.css",
+          "language": "css",
+          "sizeLines": 245,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "frontend/vite.config.js",
+          "language": "javascript",
+          "sizeLines": 18,
+          "fileCategory": "code"
+        },
+        {
+          "path": "main.py",
+          "language": "python",
+          "sizeLines": 6,
+          "fileCategory": "code"
+        },
+        {
+          "path": "migrations/README",
+          "language": "unknown",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "migrations/script.py.mako",
+          "language": "mako",
+          "sizeLines": 28,
+          "fileCategory": "code"
+        },
+        {
+          "path": "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+          "language": "python",
+          "sizeLines": 282,
+          "fileCategory": "code"
+        },
+        {
+          "path": "migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+          "language": "python",
+          "sizeLines": 87,
+          "fileCategory": "code"
+        },
+        {
+          "path": "migrations/versions/d8e9012345ab_add_connections_table.py",
+          "language": "python",
+          "sizeLines": 101,
+          "fileCategory": "code"
+        },
+        {
+          "path": "migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+          "language": "python",
+          "sizeLines": 46,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        ".python-version": [],
+        "app/__init__.py": [],
+        "app/core/__init__.py": [],
+        "app/db/__init__.py": [],
+        "app/static/css/main.css": [],
+        "app/templates/admin/dashboard.html": [],
+        "app/templates/auth/login.html": [],
+        "app/templates/auth/signup.html": [],
+        "app/templates/donor/dashboard.html": [],
+        "app/templates/errors/404.html": [],
+        "frontend/index.html": [],
+        "frontend/package.json": [],
+        "frontend/src/components/Chat/UnifiedChatWidget.css": [],
+        "frontend/src/components/Connections/ConnectionsModal.css": [],
+        "frontend/src/components/Footer.css": [],
+        "frontend/src/components/Navbar.css": [],
+        "frontend/src/index.css": [],
+        "frontend/vite.config.js": [],
+        "main.py": [],
+        "migrations/README": [],
+        "migrations/script.py.mako": [],
+        "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py": [],
+        "migrations/versions/c7e3f89012ab_add_chat_messages_table.py": [],
+        "migrations/versions/d8e9012345ab_add_connections_table.py": [],
+        "migrations/versions/e8a9012345ef_add_location_to_users_table.py": []
+      },
+      "neighborMap": {
+        "frontend/src/components/Chat/UnifiedChatWidget.css": [
+          {
+            "path": "frontend/src/components/Chat/UnifiedChatWidget.jsx",
+            "batchIndex": 2,
+            "symbols": [
+              "UnifiedChatWidget"
+            ]
+          }
+        ],
+        "frontend/src/components/Connections/ConnectionsModal.css": [
+          {
+            "path": "frontend/src/components/Connections/ConnectionsModal.jsx",
+            "batchIndex": 2,
+            "symbols": [
+              "ConnectionsModal"
+            ]
+          }
+        ],
+        "frontend/src/components/Footer.css": [
+          {
+            "path": "frontend/src/components/Footer.jsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Footer"
+            ]
+          }
+        ],
+        "frontend/src/components/Navbar.css": [
+          {
+            "path": "frontend/src/components/Navbar.jsx",
+            "batchIndex": 2,
+            "symbols": [
+              "Navbar"
+            ]
+          }
+        ],
+        "frontend/src/index.css": [
+          {
+            "path": "frontend/src/main.jsx",
+            "batchIndex": 2,
+            "symbols": []
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 11,
+      "files": [
+        {
+          "path": "scripts/__init__.py",
+          "language": "python",
+          "sizeLines": 2,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/start.sh",
+          "language": "shell",
+          "sizeLines": 55,
+          "fileCategory": "script"
+        },
+        {
+          "path": "scripts/stqa_labs/ieee829_test_plan.md",
+          "language": "markdown",
+          "sizeLines": 161,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "scripts/stqa_labs/lab1_fault_error_failure.py",
+          "language": "python",
+          "sizeLines": 127,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/stqa_labs/lab5_6_metrics_calculator.py",
+          "language": "python",
+          "sizeLines": 77,
+          "fileCategory": "code"
+        },
+        {
+          "path": "scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+          "language": "python",
+          "sizeLines": 150,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/test_health.py",
+          "language": "python",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "scripts/__init__.py": [],
+        "scripts/start.sh": [],
+        "scripts/stqa_labs/ieee829_test_plan.md": [],
+        "scripts/stqa_labs/lab1_fault_error_failure.py": [],
+        "scripts/stqa_labs/lab5_6_metrics_calculator.py": [],
+        "scripts/stqa_labs/lab8_whitebox_cyclomatic.py": [],
+        "tests/test_health.py": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

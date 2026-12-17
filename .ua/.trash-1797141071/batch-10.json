@@ -1,0 +1,699 @@
+{
+  "nodes": [
+    {
+      "id": "file:.python-version",
+      "type": "file",
+      "name": ".python-version",
+      "filePath": ".python-version",
+      "summary": "Selects Python 3.12 for tools that honor a project Python version file.",
+      "tags": [
+        "source-code",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "app/__init__.py",
+      "summary": "Marks the app directory as the backend Python package.",
+      "tags": [
+        "source-code",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/core/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "app/core/__init__.py",
+      "summary": "Marks the shared core utilities directory as a Python package.",
+      "tags": [
+        "source-code",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/db/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "app/db/__init__.py",
+      "summary": "Marks the database infrastructure directory as a Python package.",
+      "tags": [
+        "source-code",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/static/css/main.css",
+      "type": "file",
+      "name": "main.css",
+      "filePath": "app/static/css/main.css",
+      "summary": "Defines the legacy server-rendered interface design tokens, typography, navigation, layout, forms, cards, buttons, badges, and responsive presentation.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/admin/dashboard.html",
+      "type": "file",
+      "name": "dashboard.html",
+      "filePath": "app/templates/admin/dashboard.html",
+      "summary": "Renders server-provided admin analytics and creates Chart.js food-type and time-series charts from JSON embedded by Jinja.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/auth/login.html",
+      "type": "file",
+      "name": "login.html",
+      "filePath": "app/templates/auth/login.html",
+      "summary": "Renders the legacy login form for the server-side login/cookie flow with status feedback.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/templates/auth/signup.html",
+      "type": "file",
+      "name": "signup.html",
+      "filePath": "app/templates/auth/signup.html",
+      "summary": "Renders donor/receiver registration and submits validated JSON to the authentication API before guiding the user to login.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/templates/donor/dashboard.html",
+      "type": "file",
+      "name": "dashboard.html",
+      "filePath": "app/templates/donor/dashboard.html",
+      "summary": "Renders a donor listing dashboard and a multipart creation form that can submit food details and an optional image.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/errors/404.html",
+      "type": "file",
+      "name": "404.html",
+      "filePath": "app/templates/errors/404.html",
+      "summary": "Provides a standalone legacy page for a missing resource.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "frontend/index.html",
+      "summary": "Provides the AaharSetu browser document and React mounting container, loading the frontend entry module.",
+      "tags": [
+        "interface",
+        "presentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:frontend/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "frontend/package.json",
+      "summary": "Declares React/Vite development and build scripts plus router, icon, map, and chart dependencies for the AaharSetu frontend.",
+      "tags": [
+        "configuration",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/components/Chat/UnifiedChatWidget.css",
+      "type": "file",
+      "name": "UnifiedChatWidget.css",
+      "filePath": "frontend/src/components/Chat/UnifiedChatWidget.css",
+      "summary": "Styles the floating chat launcher, conversation panel, message timeline, and channel controls.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/Connections/ConnectionsModal.css",
+      "type": "file",
+      "name": "ConnectionsModal.css",
+      "filePath": "frontend/src/components/Connections/ConnectionsModal.css",
+      "summary": "Styles the connections modal, peer cards, pending/accepted tabs, and accept/decline/chat actions.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/Footer.css",
+      "type": "file",
+      "name": "Footer.css",
+      "filePath": "frontend/src/components/Footer.css",
+      "summary": "Styles the React footer layout, links, and responsive presentation.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/Navbar.css",
+      "type": "file",
+      "name": "Navbar.css",
+      "filePath": "frontend/src/components/Navbar.css",
+      "summary": "Styles the React navigation bar and its responsive interface.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "frontend/src/index.css",
+      "summary": "Defines global React design tokens, layout utilities, cards, buttons, form controls, status badges, alerts, and tables.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "frontend/vite.config.js",
+      "summary": "Enables React development on port 5173 and proxies HTTP/WebSocket /api requests to FastAPI on port 8000 while stripping the /api prefix.",
+      "tags": [
+        "source-code",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "main.py",
+      "summary": "Contains a placeholder console greeting. The actual web application entry point is app.main:app.",
+      "tags": [
+        "source-code",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:main.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "main.py",
+      "lineRange": [
+        1,
+        2
+      ],
+      "summary": "Prints the project placeholder greeting; it does not start FastAPI.",
+      "tags": [
+        "source-code",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/README",
+      "type": "file",
+      "name": "README",
+      "filePath": "migrations/README",
+      "summary": "Empty migration-directory placeholder; migration behavior is defined by env.py and the revision scripts.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/script.py.mako",
+      "type": "file",
+      "name": "script.py.mako",
+      "filePath": "migrations/script.py.mako",
+      "summary": "Templates the metadata, imports, upgrade, and downgrade functions for newly generated Alembic revision files.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "type": "file",
+      "name": "bdacd13bdd41_create_users_food_listings_claims_.py",
+      "filePath": "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "summary": "Introduces users, food listings, claims, and notifications with enum types, indexes, relationships, and reversible schema operations.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py:upgrade",
+      "type": "function",
+      "name": "upgrade",
+      "filePath": "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "lineRange": [
+        47,
+        267
+      ],
+      "summary": "Applies this Alembic revision: Introduces users, food listings, claims, and notifications with enum types, indexes, relationships, and reversible schema operations.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py:downgrade",
+      "type": "function",
+      "name": "downgrade",
+      "filePath": "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "lineRange": [
+        270,
+        282
+      ],
+      "summary": "Reverses this Alembic revision: Introduces users, food listings, claims, and notifications with enum types, indexes, relationships, and reversible schema operations.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "type": "file",
+      "name": "c7e3f89012ab_add_chat_messages_table.py",
+      "filePath": "migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "summary": "Adds persistent chat messages, sender references, channel identifiers, timestamps, and indexes after the initial application schema.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:migrations/versions/c7e3f89012ab_add_chat_messages_table.py:upgrade",
+      "type": "function",
+      "name": "upgrade",
+      "filePath": "migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "lineRange": [
+        24,
+        71
+      ],
+      "summary": "Applies this Alembic revision: Adds persistent chat messages, sender references, channel identifiers, timestamps, and indexes after the initial application schema.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:migrations/versions/c7e3f89012ab_add_chat_messages_table.py:downgrade",
+      "type": "function",
+      "name": "downgrade",
+      "filePath": "migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "lineRange": [
+        74,
+        87
+      ],
+      "summary": "Reverses this Alembic revision: Adds persistent chat messages, sender references, channel identifiers, timestamps, and indexes after the initial application schema.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "type": "file",
+      "name": "d8e9012345ab_add_connections_table.py",
+      "filePath": "migrations/versions/d8e9012345ab_add_connections_table.py",
+      "summary": "Adds donor/receiver connections with request status and requester tracking after the chat migration.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:migrations/versions/d8e9012345ab_add_connections_table.py:upgrade",
+      "type": "function",
+      "name": "upgrade",
+      "filePath": "migrations/versions/d8e9012345ab_add_connections_table.py",
+      "lineRange": [
+        24,
+        85
+      ],
+      "summary": "Applies this Alembic revision: Adds donor/receiver connections with request status and requester tracking after the chat migration.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:migrations/versions/d8e9012345ab_add_connections_table.py:downgrade",
+      "type": "function",
+      "name": "downgrade",
+      "filePath": "migrations/versions/d8e9012345ab_add_connections_table.py",
+      "lineRange": [
+        88,
+        101
+      ],
+      "summary": "Reverses this Alembic revision: Adds donor/receiver connections with request status and requester tracking after the chat migration.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "type": "file",
+      "name": "e8a9012345ef_add_location_to_users_table.py",
+      "filePath": "migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "summary": "Adds optional latitude, longitude, and address fields to user profiles, with reversible column operations.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:migrations/versions/e8a9012345ef_add_location_to_users_table.py:upgrade",
+      "type": "function",
+      "name": "upgrade",
+      "filePath": "migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "lineRange": [
+        23,
+        33
+      ],
+      "summary": "Applies this Alembic revision: Adds optional latitude, longitude, and address fields to user profiles, with reversible column operations.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:migrations/versions/e8a9012345ef_add_location_to_users_table.py:downgrade",
+      "type": "function",
+      "name": "downgrade",
+      "filePath": "migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "lineRange": [
+        36,
+        46
+      ],
+      "summary": "Reverses this Alembic revision: Adds optional latitude, longitude, and address fields to user profiles, with reversible column operations.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:main.py",
+      "target": "function:main.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "function:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py:upgrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "function:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py:upgrade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "function:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py:downgrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "function:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py:downgrade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "target": "function:migrations/versions/c7e3f89012ab_add_chat_messages_table.py:upgrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "target": "function:migrations/versions/c7e3f89012ab_add_chat_messages_table.py:upgrade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "target": "function:migrations/versions/c7e3f89012ab_add_chat_messages_table.py:downgrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "target": "function:migrations/versions/c7e3f89012ab_add_chat_messages_table.py:downgrade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "target": "function:migrations/versions/d8e9012345ab_add_connections_table.py:upgrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "target": "function:migrations/versions/d8e9012345ab_add_connections_table.py:upgrade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "target": "function:migrations/versions/d8e9012345ab_add_connections_table.py:downgrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "target": "function:migrations/versions/d8e9012345ab_add_connections_table.py:downgrade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "target": "function:migrations/versions/e8a9012345ef_add_location_to_users_table.py:upgrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "target": "function:migrations/versions/e8a9012345ef_add_location_to_users_table.py:upgrade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "target": "function:migrations/versions/e8a9012345ef_add_location_to_users_table.py:downgrade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "target": "function:migrations/versions/e8a9012345ef_add_location_to_users_table.py:downgrade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:frontend/package.json",
+      "target": "file:frontend/src/main.jsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/index.html",
+      "target": "file:frontend/src/main.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/vite.config.js",
+      "target": "file:app/main.py",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "file:app/models/user.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "file:app/models/claim.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "file:app/models/notification.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "target": "file:app/models/chat_message.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "target": "file:app/models/connection.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "target": "file:app/models/user.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/templates/admin/dashboard.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/auth/login.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/auth/signup.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/donor/dashboard.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

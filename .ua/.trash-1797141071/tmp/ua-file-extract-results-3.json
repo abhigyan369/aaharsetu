@@ -1,0 +1,2604 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 14,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 14,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "app/core/config.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 119,
+      "nonEmptyLines": 104,
+      "classes": [
+        {
+          "name": "Settings",
+          "startLine": 22,
+          "endLine": 113,
+          "methods": [
+            "assemble_cors_origins",
+            "assemble_db_connection"
+          ],
+          "properties": [
+            "APP_NAME",
+            "APP_ENV",
+            "DEBUG",
+            "CORS_ORIGINS",
+            "DATABASE_URL",
+            "SECRET_KEY",
+            "ALGORITHM",
+            "ACCESS_TOKEN_EXPIRE_MINUTES",
+            "REFRESH_TOKEN_EXPIRE_DAYS",
+            "EMAILS_ENABLED",
+            "SMTP_HOST",
+            "SMTP_PORT",
+            "SMTP_USE_TLS",
+            "SMTP_USER",
+            "SMTP_PASSWORD",
+            "EMAILS_FROM_EMAIL",
+            "EMAILS_FROM_NAME",
+            "CLOUDINARY_CLOUD_NAME",
+            "CLOUDINARY_API_KEY",
+            "CLOUDINARY_API_SECRET",
+            "CLOUDINARY_UPLOAD_FOLDER"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Settings",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "assemble_cors_origins",
+          "callee": "isinstance",
+          "lineNumber": 37
+        },
+        {
+          "caller": "assemble_cors_origins",
+          "callee": "v.startswith",
+          "lineNumber": 38
+        },
+        {
+          "caller": "assemble_cors_origins",
+          "callee": "v.endswith",
+          "lineNumber": 38
+        },
+        {
+          "caller": "assemble_cors_origins",
+          "callee": "json.loads",
+          "lineNumber": 41
+        },
+        {
+          "caller": "assemble_cors_origins",
+          "callee": "i.strip",
+          "lineNumber": 44
+        },
+        {
+          "caller": "assemble_cors_origins",
+          "callee": "v.split",
+          "lineNumber": 44
+        },
+        {
+          "caller": "assemble_cors_origins",
+          "callee": "i.strip",
+          "lineNumber": 44
+        },
+        {
+          "caller": "assemble_db_connection",
+          "callee": "isinstance",
+          "lineNumber": 59
+        },
+        {
+          "caller": "assemble_db_connection",
+          "callee": "v.startswith",
+          "lineNumber": 60
+        },
+        {
+          "caller": "assemble_db_connection",
+          "callee": "v.replace",
+          "lineNumber": 61
+        },
+        {
+          "caller": "assemble_db_connection",
+          "callee": "v.startswith",
+          "lineNumber": 62
+        },
+        {
+          "caller": "assemble_db_connection",
+          "callee": "v.replace",
+          "lineNumber": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "app/core/dependencies.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 212,
+      "nonEmptyLines": 179,
+      "functions": [
+        {
+          "name": "get_current_user",
+          "startLine": 56,
+          "endLine": 136,
+          "params": [
+            "request",
+            "header_token",
+            "db"
+          ]
+        },
+        {
+          "name": "require_role",
+          "startLine": 140,
+          "endLine": 198,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "get_current_user",
+          "line": 56,
+          "isDefault": false
+        },
+        {
+          "name": "require_role",
+          "line": 140,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_current_user",
+          "callee": "Depends",
+          "lineNumber": 58
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "Depends",
+          "lineNumber": 59
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "HTTPException",
+          "lineNumber": 93
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "request.cookies.get",
+          "lineNumber": 102
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "decode_access_token",
+          "lineNumber": 107
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "payload.get",
+          "lineNumber": 115
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "TokenData",
+          "lineNumber": 120
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "int",
+          "lineNumber": 120
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "db.execute",
+          "lineNumber": 129
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "select(User).where",
+          "lineNumber": 129
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "select",
+          "lineNumber": 129
+        },
+        {
+          "caller": "get_current_user",
+          "callee": "result.scalar_one_or_none",
+          "lineNumber": 130
+        },
+        {
+          "caller": "require_role",
+          "callee": "isinstance",
+          "lineNumber": 175
+        },
+        {
+          "caller": "_check_role",
+          "callee": "Depends",
+          "lineNumber": 178
+        },
+        {
+          "caller": "_check_role",
+          "callee": "HTTPException",
+          "lineNumber": 189
+        },
+        {
+          "caller": "_check_role",
+          "callee": "', '.join",
+          "lineNumber": 192
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/core/security.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 138,
+      "nonEmptyLines": 113,
+      "functions": [
+        {
+          "name": "hash_password",
+          "startLine": 34,
+          "endLine": 42,
+          "params": [
+            "plain_password"
+          ]
+        },
+        {
+          "name": "verify_password",
+          "startLine": 45,
+          "endLine": 50,
+          "params": [
+            "plain_password",
+            "hashed_password"
+          ]
+        },
+        {
+          "name": "create_access_token",
+          "startLine": 55,
+          "endLine": 83,
+          "params": [
+            "subject",
+            "expires_delta"
+          ]
+        },
+        {
+          "name": "create_refresh_token",
+          "startLine": 86,
+          "endLine": 117,
+          "params": [
+            "subject",
+            "expires_delta"
+          ]
+        },
+        {
+          "name": "decode_access_token",
+          "startLine": 120,
+          "endLine": 138,
+          "params": [
+            "token"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "hash_password",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "verify_password",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "create_access_token",
+          "line": 55,
+          "isDefault": false
+        },
+        {
+          "name": "create_refresh_token",
+          "line": 86,
+          "isDefault": false
+        },
+        {
+          "name": "decode_access_token",
+          "line": 120,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hash_password",
+          "callee": "pwd_context.hash",
+          "lineNumber": 42
+        },
+        {
+          "caller": "verify_password",
+          "callee": "pwd_context.verify",
+          "lineNumber": 50
+        },
+        {
+          "caller": "create_access_token",
+          "callee": "datetime.now",
+          "lineNumber": 75
+        },
+        {
+          "caller": "create_access_token",
+          "callee": "timedelta",
+          "lineNumber": 76
+        },
+        {
+          "caller": "create_access_token",
+          "callee": "str",
+          "lineNumber": 79
+        },
+        {
+          "caller": "create_access_token",
+          "callee": "jwt.encode",
+          "lineNumber": 83
+        },
+        {
+          "caller": "create_refresh_token",
+          "callee": "datetime.now",
+          "lineNumber": 106
+        },
+        {
+          "caller": "create_refresh_token",
+          "callee": "timedelta",
+          "lineNumber": 107
+        },
+        {
+          "caller": "create_refresh_token",
+          "callee": "str",
+          "lineNumber": 110
+        },
+        {
+          "caller": "create_refresh_token",
+          "callee": "jwt.encode",
+          "lineNumber": 117
+        },
+        {
+          "caller": "decode_access_token",
+          "callee": "jwt.decode",
+          "lineNumber": 131
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/db/database.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 75,
+      "nonEmptyLines": 63,
+      "functions": [
+        {
+          "name": "get_db",
+          "startLine": 55,
+          "endLine": 75,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "get_db",
+          "line": 55,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_db",
+          "callee": "AsyncSessionLocal",
+          "lineNumber": 71
+        },
+        {
+          "caller": "get_db",
+          "callee": "session.close",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/main.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 224,
+      "nonEmptyLines": 188,
+      "functions": [
+        {
+          "name": "lifespan",
+          "startLine": 36,
+          "endLine": 92,
+          "params": [
+            "app"
+          ]
+        },
+        {
+          "name": "health_check",
+          "startLine": 180,
+          "endLine": 199,
+          "params": [
+            "db"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "lifespan",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "health_check",
+          "line": 179,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "lifespan",
+          "callee": "print",
+          "lineNumber": 40
+        },
+        {
+          "caller": "lifespan",
+          "callee": "scheduler.add_job",
+          "lineNumber": 58
+        },
+        {
+          "caller": "lifespan",
+          "callee": "scheduler.add_job",
+          "lineNumber": 70
+        },
+        {
+          "caller": "lifespan",
+          "callee": "scheduler.start",
+          "lineNumber": 77
+        },
+        {
+          "caller": "lifespan",
+          "callee": "print",
+          "lineNumber": 78
+        },
+        {
+          "caller": "lifespan",
+          "callee": "scheduler.shutdown",
+          "lineNumber": 91
+        },
+        {
+          "caller": "lifespan",
+          "callee": "print",
+          "lineNumber": 92
+        },
+        {
+          "caller": "health_check",
+          "callee": "Depends",
+          "lineNumber": 180
+        },
+        {
+          "caller": "health_check",
+          "callee": "db.execute",
+          "lineNumber": 183
+        },
+        {
+          "caller": "health_check",
+          "callee": "text",
+          "lineNumber": 183
+        },
+        {
+          "caller": "health_check",
+          "callee": "JSONResponse",
+          "lineNumber": 191
+        },
+        {
+          "caller": "health_check",
+          "callee": "str",
+          "lineNumber": 195
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "full_path.startswith",
+          "lineNumber": 209
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "full_path.startswith",
+          "lineNumber": 209
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "full_path.startswith",
+          "lineNumber": 209
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "os.path.join",
+          "lineNumber": 210
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "os.path.isfile",
+          "lineNumber": 211
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "FileResponse",
+          "lineNumber": 212
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "JSONResponse",
+          "lineNumber": 213
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "os.path.join",
+          "lineNumber": 215
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "os.path.isfile",
+          "lineNumber": 216
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "FileResponse",
+          "lineNumber": 217
+        },
+        {
+          "caller": "serve_spa_route",
+          "callee": "FileResponse",
+          "lineNumber": 218
+        },
+        {
+          "caller": "serve_spa_root",
+          "callee": "FileResponse",
+          "lineNumber": 222
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/routers/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 17,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/routers/auth.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 177,
+      "nonEmptyLines": 151,
+      "functions": [
+        {
+          "name": "signup",
+          "startLine": 52,
+          "endLine": 100,
+          "params": [
+            "user_in",
+            "db"
+          ]
+        },
+        {
+          "name": "login",
+          "startLine": 109,
+          "endLine": 135,
+          "params": [
+            "form_data",
+            "db"
+          ]
+        },
+        {
+          "name": "get_me",
+          "startLine": 144,
+          "endLine": 145,
+          "params": [
+            "current_user"
+          ]
+        },
+        {
+          "name": "update_me",
+          "startLine": 154,
+          "endLine": 176,
+          "params": [
+            "payload",
+            "current_user",
+            "db"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "signup",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "login",
+          "line": 104,
+          "isDefault": false
+        },
+        {
+          "name": "get_me",
+          "line": 139,
+          "isDefault": false
+        },
+        {
+          "name": "update_me",
+          "line": 149,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "signup",
+          "callee": "Depends",
+          "lineNumber": 54
+        },
+        {
+          "caller": "signup",
+          "callee": "HTTPException",
+          "lineNumber": 60
+        },
+        {
+          "caller": "signup",
+          "callee": "db.execute",
+          "lineNumber": 68
+        },
+        {
+          "caller": "signup",
+          "callee": "select(User).where",
+          "lineNumber": 68
+        },
+        {
+          "caller": "signup",
+          "callee": "select",
+          "lineNumber": 68
+        },
+        {
+          "caller": "signup",
+          "callee": "existing.scalar_one_or_none",
+          "lineNumber": 69
+        },
+        {
+          "caller": "signup",
+          "callee": "HTTPException",
+          "lineNumber": 70
+        },
+        {
+          "caller": "signup",
+          "callee": "hash_password",
+          "lineNumber": 75
+        },
+        {
+          "caller": "signup",
+          "callee": "User",
+          "lineNumber": 77
+        },
+        {
+          "caller": "signup",
+          "callee": "db.add",
+          "lineNumber": 89
+        },
+        {
+          "caller": "signup",
+          "callee": "db.commit",
+          "lineNumber": 91
+        },
+        {
+          "caller": "signup",
+          "callee": "db.rollback",
+          "lineNumber": 93
+        },
+        {
+          "caller": "signup",
+          "callee": "HTTPException",
+          "lineNumber": 94
+        },
+        {
+          "caller": "signup",
+          "callee": "db.refresh",
+          "lineNumber": 98
+        },
+        {
+          "caller": "login",
+          "callee": "Depends",
+          "lineNumber": 110
+        },
+        {
+          "caller": "login",
+          "callee": "Depends",
+          "lineNumber": 111
+        },
+        {
+          "caller": "login",
+          "callee": "db.execute",
+          "lineNumber": 113
+        },
+        {
+          "caller": "login",
+          "callee": "select(User).where",
+          "lineNumber": 113
+        },
+        {
+          "caller": "login",
+          "callee": "select",
+          "lineNumber": 113
+        },
+        {
+          "caller": "login",
+          "callee": "result.scalar_one_or_none",
+          "lineNumber": 114
+        },
+        {
+          "caller": "login",
+          "callee": "verify_password",
+          "lineNumber": 117
+        },
+        {
+          "caller": "login",
+          "callee": "HTTPException",
+          "lineNumber": 123
+        },
+        {
+          "caller": "login",
+          "callee": "create_access_token",
+          "lineNumber": 129
+        },
+        {
+          "caller": "login",
+          "callee": "create_refresh_token",
+          "lineNumber": 130
+        },
+        {
+          "caller": "login",
+          "callee": "TokenResponse",
+          "lineNumber": 132
+        },
+        {
+          "caller": "update_me",
+          "callee": "Depends",
+          "lineNumber": 157
+        },
+        {
+          "caller": "update_me",
+          "callee": "db.add",
+          "lineNumber": 173
+        },
+        {
+          "caller": "update_me",
+          "callee": "db.commit",
+          "lineNumber": 174
+        },
+        {
+          "caller": "update_me",
+          "callee": "db.refresh",
+          "lineNumber": 175
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/routers/chat.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 206,
+      "nonEmptyLines": 171,
+      "functions": [
+        {
+          "name": "get_chat_history",
+          "startLine": 77,
+          "endLine": 109,
+          "params": [
+            "channel_id",
+            "limit",
+            "db"
+          ]
+        },
+        {
+          "name": "websocket_chat_endpoint",
+          "startLine": 113,
+          "endLine": 206,
+          "params": [
+            "websocket",
+            "token"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConnectionManager",
+          "startLine": 27,
+          "endLine": 70,
+          "methods": [
+            "__init__",
+            "connect",
+            "disconnect",
+            "broadcast"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConnectionManager",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "get_chat_history",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "websocket_chat_endpoint",
+          "line": 112,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "connect",
+          "callee": "websocket.accept",
+          "lineNumber": 37
+        },
+        {
+          "caller": "broadcast",
+          "callee": "channel_id.startswith",
+          "lineNumber": 50
+        },
+        {
+          "caller": "broadcast",
+          "callee": "channel_id.split",
+          "lineNumber": 51
+        },
+        {
+          "caller": "broadcast",
+          "callee": "len",
+          "lineNumber": 52
+        },
+        {
+          "caller": "broadcast",
+          "callee": "int",
+          "lineNumber": 54
+        },
+        {
+          "caller": "broadcast",
+          "callee": "int",
+          "lineNumber": 54
+        },
+        {
+          "caller": "broadcast",
+          "callee": "list",
+          "lineNumber": 59
+        },
+        {
+          "caller": "broadcast",
+          "callee": "self.active_connections.items",
+          "lineNumber": 59
+        },
+        {
+          "caller": "broadcast",
+          "callee": "uinfo.get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "broadcast",
+          "callee": "connection.send_json",
+          "lineNumber": 65
+        },
+        {
+          "caller": "broadcast",
+          "callee": "disconnected.append",
+          "lineNumber": 67
+        },
+        {
+          "caller": "broadcast",
+          "callee": "self.disconnect",
+          "lineNumber": 70
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "Query",
+          "lineNumber": 78
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "Query",
+          "lineNumber": 79
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "Depends",
+          "lineNumber": 80
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "select(ChatMessage)\n        .options(selectinload(ChatMessage.sender))\n        .where(ChatMessage.channel_id == channel_id)\n        .order_by(ChatMessage.created_at.desc())\n        .limit",
+          "lineNumber": 86
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "select(ChatMessage)\n        .options(selectinload(ChatMessage.sender))\n        .where(ChatMessage.channel_id == channel_id)\n        .order_by",
+          "lineNumber": 86
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "select(ChatMessage)\n        .options(selectinload(ChatMessage.sender))\n        .where",
+          "lineNumber": 86
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "select(ChatMessage)\n        .options",
+          "lineNumber": 86
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "select",
+          "lineNumber": 86
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "selectinload",
+          "lineNumber": 87
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "ChatMessage.created_at.desc",
+          "lineNumber": 89
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "db.execute",
+          "lineNumber": 92
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "list",
+          "lineNumber": 93
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "result.scalars().all",
+          "lineNumber": 93
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "result.scalars",
+          "lineNumber": 93
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "messages.reverse",
+          "lineNumber": 94
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "out.append",
+          "lineNumber": 98
+        },
+        {
+          "caller": "get_chat_history",
+          "callee": "ChatMessageOut",
+          "lineNumber": 99
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "Query",
+          "lineNumber": 115
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "websocket.close",
+          "lineNumber": 122
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "decode_access_token",
+          "lineNumber": 125
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "websocket.close",
+          "lineNumber": 127
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "int",
+          "lineNumber": 131
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "websocket.close",
+          "lineNumber": 133
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "AsyncSessionLocal",
+          "lineNumber": 137
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "db.execute",
+          "lineNumber": 138
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "select(User).where",
+          "lineNumber": 138
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "select",
+          "lineNumber": 138
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "result.scalar_one_or_none",
+          "lineNumber": 139
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "websocket.close",
+          "lineNumber": 142
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "manager.connect",
+          "lineNumber": 152
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "websocket.send_json",
+          "lineNumber": 156
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "websocket.receive_text",
+          "lineNumber": 164
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "json.loads",
+          "lineNumber": 166
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "data.get(\"message\", \"\").strip",
+          "lineNumber": 170
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "data.get",
+          "lineNumber": 170
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "data.get(\"channel_id\", \"global\").strip",
+          "lineNumber": 171
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "data.get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "AsyncSessionLocal",
+          "lineNumber": 177
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "ChatMessage",
+          "lineNumber": 178
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "db.add",
+          "lineNumber": 183
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "db.commit",
+          "lineNumber": 184
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "db.refresh",
+          "lineNumber": 185
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "chat_msg.created_at.isoformat",
+          "lineNumber": 196
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "manager.broadcast",
+          "lineNumber": 201
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "manager.disconnect",
+          "lineNumber": 204
+        },
+        {
+          "caller": "websocket_chat_endpoint",
+          "callee": "manager.disconnect",
+          "lineNumber": 206
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "app/routers/notifications.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 146,
+      "nonEmptyLines": 121,
+      "functions": [
+        {
+          "name": "list_notifications",
+          "startLine": 50,
+          "endLine": 94,
+          "params": [
+            "current_user",
+            "db",
+            "limit",
+            "offset",
+            "unread_only"
+          ]
+        },
+        {
+          "name": "mark_notification_read",
+          "startLine": 105,
+          "endLine": 146,
+          "params": [
+            "notification_id",
+            "current_user",
+            "db"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "list_notifications",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "mark_notification_read",
+          "line": 100,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "list_notifications",
+          "callee": "Depends",
+          "lineNumber": 52
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "Query",
+          "lineNumber": 56
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "Query",
+          "lineNumber": 60
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "Query",
+          "lineNumber": 65
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "select(Notification)\n        .where(Notification.user_id == current_user.id)\n        .order_by",
+          "lineNumber": 81
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "select(Notification)\n        .where",
+          "lineNumber": 81
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "select",
+          "lineNumber": 81
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "Notification.created_at.desc",
+          "lineNumber": 83
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "query.where",
+          "lineNumber": 87
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "query.offset(offset).limit",
+          "lineNumber": 89
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "query.offset",
+          "lineNumber": 89
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "db.execute",
+          "lineNumber": 91
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "result.scalars().all",
+          "lineNumber": 92
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "result.scalars",
+          "lineNumber": 92
+        },
+        {
+          "caller": "list_notifications",
+          "callee": "list",
+          "lineNumber": 94
+        },
+        {
+          "caller": "mark_notification_read",
+          "callee": "Depends",
+          "lineNumber": 108
+        },
+        {
+          "caller": "mark_notification_read",
+          "callee": "db.execute",
+          "lineNumber": 124
+        },
+        {
+          "caller": "mark_notification_read",
+          "callee": "select(Notification).where",
+          "lineNumber": 125
+        },
+        {
+          "caller": "mark_notification_read",
+          "callee": "select",
+          "lineNumber": 125
+        },
+        {
+          "caller": "mark_notification_read",
+          "callee": "result.scalar_one_or_none",
+          "lineNumber": 130
+        },
+        {
+          "caller": "mark_notification_read",
+          "callee": "HTTPException",
+          "lineNumber": 135
+        },
+        {
+          "caller": "mark_notification_read",
+          "callee": "db.commit",
+          "lineNumber": 143
+        },
+        {
+          "caller": "mark_notification_read",
+          "callee": "db.refresh",
+          "lineNumber": 144
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/routers/pages.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 456,
+      "nonEmptyLines": 376,
+      "functions": [
+        {
+          "name": "_set_auth_cookie",
+          "startLine": 78,
+          "endLine": 91,
+          "params": [
+            "response",
+            "token"
+          ]
+        },
+        {
+          "name": "_get_current_user_from_cookie",
+          "startLine": 94,
+          "endLine": 110,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "_fetch_user",
+          "startLine": 113,
+          "endLine": 118,
+          "params": [
+            "token_data",
+            "db"
+          ]
+        },
+        {
+          "name": "_require_login",
+          "startLine": 121,
+          "endLine": 127,
+          "params": [
+            "request",
+            "token_data"
+          ]
+        },
+        {
+          "name": "landing_page",
+          "startLine": 133,
+          "endLine": 152,
+          "params": [
+            "request",
+            "db"
+          ]
+        },
+        {
+          "name": "signup_page",
+          "startLine": 158,
+          "endLine": 167,
+          "params": [
+            "request",
+            "role"
+          ]
+        },
+        {
+          "name": "login_page",
+          "startLine": 173,
+          "endLine": 179,
+          "params": [
+            "request",
+            "msg"
+          ]
+        },
+        {
+          "name": "login_submit",
+          "startLine": 185,
+          "endLine": 229,
+          "params": [
+            "request",
+            "db",
+            "email",
+            "password"
+          ]
+        },
+        {
+          "name": "logout",
+          "startLine": 235,
+          "endLine": 239,
+          "params": []
+        },
+        {
+          "name": "donor_dashboard",
+          "startLine": 245,
+          "endLine": 283,
+          "params": [
+            "request",
+            "db"
+          ]
+        },
+        {
+          "name": "browse_listings",
+          "startLine": 289,
+          "endLine": 344,
+          "params": [
+            "request",
+            "db",
+            "food_type",
+            "sort"
+          ]
+        },
+        {
+          "name": "listing_detail",
+          "startLine": 350,
+          "endLine": 416,
+          "params": [
+            "listing_id",
+            "request",
+            "db"
+          ]
+        },
+        {
+          "name": "notifications_page",
+          "startLine": 422,
+          "endLine": 455,
+          "params": [
+            "request",
+            "db"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_set_auth_cookie",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "_get_current_user_from_cookie",
+          "line": 94,
+          "isDefault": false
+        },
+        {
+          "name": "_fetch_user",
+          "line": 113,
+          "isDefault": false
+        },
+        {
+          "name": "_require_login",
+          "line": 121,
+          "isDefault": false
+        },
+        {
+          "name": "landing_page",
+          "line": 132,
+          "isDefault": false
+        },
+        {
+          "name": "signup_page",
+          "line": 157,
+          "isDefault": false
+        },
+        {
+          "name": "login_page",
+          "line": 172,
+          "isDefault": false
+        },
+        {
+          "name": "login_submit",
+          "line": 184,
+          "isDefault": false
+        },
+        {
+          "name": "logout",
+          "line": 234,
+          "isDefault": false
+        },
+        {
+          "name": "donor_dashboard",
+          "line": 244,
+          "isDefault": false
+        },
+        {
+          "name": "browse_listings",
+          "line": 288,
+          "isDefault": false
+        },
+        {
+          "name": "listing_detail",
+          "line": 349,
+          "isDefault": false
+        },
+        {
+          "name": "notifications_page",
+          "line": 421,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_set_auth_cookie",
+          "callee": "response.set_cookie",
+          "lineNumber": 83
+        },
+        {
+          "caller": "_get_current_user_from_cookie",
+          "callee": "request.cookies.get",
+          "lineNumber": 98
+        },
+        {
+          "caller": "_get_current_user_from_cookie",
+          "callee": "decode_access_token",
+          "lineNumber": 101
+        },
+        {
+          "caller": "_get_current_user_from_cookie",
+          "callee": "payload.get",
+          "lineNumber": 104
+        },
+        {
+          "caller": "_get_current_user_from_cookie",
+          "callee": "TokenData",
+          "lineNumber": 108
+        },
+        {
+          "caller": "_get_current_user_from_cookie",
+          "callee": "int",
+          "lineNumber": 108
+        },
+        {
+          "caller": "_fetch_user",
+          "callee": "db.execute",
+          "lineNumber": 117
+        },
+        {
+          "caller": "_fetch_user",
+          "callee": "select(User).where",
+          "lineNumber": 117
+        },
+        {
+          "caller": "_fetch_user",
+          "callee": "select",
+          "lineNumber": 117
+        },
+        {
+          "caller": "_fetch_user",
+          "callee": "result.scalar_one_or_none",
+          "lineNumber": 118
+        },
+        {
+          "caller": "_require_login",
+          "callee": "RedirectResponse",
+          "lineNumber": 126
+        },
+        {
+          "caller": "landing_page",
+          "callee": "Depends",
+          "lineNumber": 135
+        },
+        {
+          "caller": "landing_page",
+          "callee": "_get_current_user_from_cookie",
+          "lineNumber": 141
+        },
+        {
+          "caller": "landing_page",
+          "callee": "_fetch_user",
+          "lineNumber": 142
+        },
+        {
+          "caller": "landing_page",
+          "callee": "request.cookies.get",
+          "lineNumber": 143
+        },
+        {
+          "caller": "landing_page",
+          "callee": "templates.TemplateResponse",
+          "lineNumber": 144
+        },
+        {
+          "caller": "signup_page",
+          "callee": "templates.TemplateResponse",
+          "lineNumber": 163
+        },
+        {
+          "caller": "login_page",
+          "callee": "templates.TemplateResponse",
+          "lineNumber": 175
+        },
+        {
+          "caller": "login_submit",
+          "callee": "Depends",
+          "lineNumber": 187
+        },
+        {
+          "caller": "login_submit",
+          "callee": "Form",
+          "lineNumber": 188
+        },
+        {
+          "caller": "login_submit",
+          "callee": "Form",
+          "lineNumber": 189
+        },
+        {
+          "caller": "login_submit",
+          "callee": "db.execute",
+          "lineNumber": 205
+        },
+        {
+          "caller": "login_submit",
+          "callee": "select(User).where",
+          "lineNumber": 205
+        },
+        {
+          "caller": "login_submit",
+          "callee": "select",
+          "lineNumber": 205
+        },
+        {
+          "caller": "login_submit",
+          "callee": "result.scalar_one_or_none",
+          "lineNumber": 206
+        },
+        {
+          "caller": "login_submit",
+          "callee": "verify_password",
+          "lineNumber": 208
+        },
+        {
+          "caller": "login_submit",
+          "callee": "RedirectResponse",
+          "lineNumber": 214
+        },
+        {
+          "caller": "login_submit",
+          "callee": "create_access_token",
+          "lineNumber": 220
+        },
+        {
+          "caller": "login_submit",
+          "callee": "RedirectResponse",
+          "lineNumber": 227
+        },
+        {
+          "caller": "login_submit",
+          "callee": "_set_auth_cookie",
+          "lineNumber": 228
+        },
+        {
+          "caller": "logout",
+          "callee": "RedirectResponse",
+          "lineNumber": 237
+        },
+        {
+          "caller": "logout",
+          "callee": "response.delete_cookie",
+          "lineNumber": 238
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "Depends",
+          "lineNumber": 247
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "_get_current_user_from_cookie",
+          "lineNumber": 253
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "_require_login",
+          "lineNumber": 254
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "_fetch_user",
+          "lineNumber": 258
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "RedirectResponse",
+          "lineNumber": 260
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "db.execute",
+          "lineNumber": 263
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "select(FoodListing)\n        .where(FoodListing.donor_id == user.id)\n        .order_by",
+          "lineNumber": 264
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "select(FoodListing)\n        .where",
+          "lineNumber": 264
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "select",
+          "lineNumber": 264
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "FoodListing.created_at.desc",
+          "lineNumber": 266
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "list",
+          "lineNumber": 268
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "result.scalars().all",
+          "lineNumber": 268
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "result.scalars",
+          "lineNumber": 268
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "request.cookies.get",
+          "lineNumber": 272
+        },
+        {
+          "caller": "donor_dashboard",
+          "callee": "templates.TemplateResponse",
+          "lineNumber": 274
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "Depends",
+          "lineNumber": 291
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "_get_current_user_from_cookie",
+          "lineNumber": 303
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "_fetch_user",
+          "lineNumber": 304
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "expire_stale_listings",
+          "lineNumber": 307
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "datetime.now",
+          "lineNumber": 308
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "select(FoodListing).where",
+          "lineNumber": 311
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "select",
+          "lineNumber": 311
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "or_",
+          "lineNumber": 313
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "query.where",
+          "lineNumber": 317
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "query.order_by",
+          "lineNumber": 321
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "FoodListing.expiry_time.is_(None).asc",
+          "lineNumber": 322
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "FoodListing.expiry_time.is_",
+          "lineNumber": 322
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "FoodListing.expiry_time.asc",
+          "lineNumber": 323
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "query.order_by",
+          "lineNumber": 326
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "FoodListing.created_at.desc",
+          "lineNumber": 326
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "db.execute",
+          "lineNumber": 328
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "list",
+          "lineNumber": 329
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "result.scalars().all",
+          "lineNumber": 329
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "result.scalars",
+          "lineNumber": 329
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "request.cookies.get",
+          "lineNumber": 331
+        },
+        {
+          "caller": "browse_listings",
+          "callee": "templates.TemplateResponse",
+          "lineNumber": 333
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "Depends",
+          "lineNumber": 353
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "_get_current_user_from_cookie",
+          "lineNumber": 359
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "_fetch_user",
+          "lineNumber": 360
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "db.execute",
+          "lineNumber": 363
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "select(FoodListing)\n        .where(FoodListing.id == listing_id)\n        .options",
+          "lineNumber": 364
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "select(FoodListing)\n        .where",
+          "lineNumber": 364
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "select",
+          "lineNumber": 364
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "selectinload",
+          "lineNumber": 366
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "result.scalar_one_or_none",
+          "lineNumber": 368
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "RedirectResponse",
+          "lineNumber": 371
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "db.execute",
+          "lineNumber": 376
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "select(Claim).where",
+          "lineNumber": 377
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "select",
+          "lineNumber": 377
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "Claim.status.in_",
+          "lineNumber": 380
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "claim_result.scalar_one_or_none",
+          "lineNumber": 383
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "db.execute",
+          "lineNumber": 395
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "select(Claim).where",
+          "lineNumber": 396
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "select",
+          "lineNumber": 396
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "Claim.status.in_",
+          "lineNumber": 398
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "claim_result.scalar_one_or_none",
+          "lineNumber": 401
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "request.cookies.get",
+          "lineNumber": 403
+        },
+        {
+          "caller": "listing_detail",
+          "callee": "templates.TemplateResponse",
+          "lineNumber": 405
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "Depends",
+          "lineNumber": 424
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "_get_current_user_from_cookie",
+          "lineNumber": 429
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "_require_login",
+          "lineNumber": 430
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "_fetch_user",
+          "lineNumber": 434
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "RedirectResponse",
+          "lineNumber": 436
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "db.execute",
+          "lineNumber": 438
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "select(Notification)\n        .where(Notification.user_id == user.id)\n        .order_by",
+          "lineNumber": 439
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "select(Notification)\n        .where",
+          "lineNumber": 439
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "select",
+          "lineNumber": 439
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "Notification.created_at.desc",
+          "lineNumber": 441
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "list",
+          "lineNumber": 443
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "result.scalars().all",
+          "lineNumber": 443
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "result.scalars",
+          "lineNumber": 443
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "request.cookies.get",
+          "lineNumber": 445
+        },
+        {
+          "caller": "notifications_page",
+          "callee": "templates.TemplateResponse",
+          "lineNumber": 447
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 13,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/schemas/chat.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 19,
+      "classes": [
+        {
+          "name": "ChatMessageCreate",
+          "startLine": 10,
+          "endLine": 12,
+          "methods": [],
+          "properties": [
+            "channel_id",
+            "message"
+          ]
+        },
+        {
+          "name": "ChatMessageOut",
+          "startLine": 15,
+          "endLine": 25,
+          "methods": [],
+          "properties": [
+            "id",
+            "sender_id",
+            "sender_name",
+            "sender_role",
+            "channel_id",
+            "message",
+            "created_at"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ChatMessageCreate",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "ChatMessageOut",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "app/schemas/token.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 48,
+      "classes": [
+        {
+          "name": "TokenResponse",
+          "startLine": 21,
+          "endLine": 41,
+          "methods": [],
+          "properties": [
+            "access_token",
+            "refresh_token",
+            "token_type"
+          ]
+        },
+        {
+          "name": "TokenData",
+          "startLine": 45,
+          "endLine": 60,
+          "methods": [],
+          "properties": [
+            "user_id"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TokenResponse",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "TokenData",
+          "line": 45,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "scripts/seed_admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 136,
+      "nonEmptyLines": 114,
+      "functions": [
+        {
+          "name": "seed_admin",
+          "startLine": 47,
+          "endLine": 128,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "seed_admin",
+          "line": 47,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "seed_admin",
+          "callee": "os.getenv",
+          "lineNumber": 64
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "os.getenv",
+          "lineNumber": 65
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "print",
+          "lineNumber": 68
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "sys.exit",
+          "lineNumber": 76
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "len",
+          "lineNumber": 79
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "print",
+          "lineNumber": 80
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "sys.exit",
+          "lineNumber": 84
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "AsyncSessionLocal",
+          "lineNumber": 87
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "session.execute",
+          "lineNumber": 89
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "select(User).where",
+          "lineNumber": 90
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "select",
+          "lineNumber": 90
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "result.scalar_one_or_none",
+          "lineNumber": 92
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "print",
+          "lineNumber": 96
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "print",
+          "lineNumber": 100
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "sys.exit",
+          "lineNumber": 106
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "User",
+          "lineNumber": 110
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "hash_password",
+          "lineNumber": 113
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "session.add",
+          "lineNumber": 118
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "session.commit",
+          "lineNumber": 119
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "session.refresh",
+          "lineNumber": 120
+        },
+        {
+          "caller": "seed_admin",
+          "callee": "print",
+          "lineNumber": 122
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/conftest.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 225,
+      "nonEmptyLines": 187,
+      "functions": [
+        {
+          "name": "setup_test_db",
+          "startLine": 61,
+          "endLine": 91,
+          "params": []
+        },
+        {
+          "name": "db_session",
+          "startLine": 96,
+          "endLine": 99,
+          "params": []
+        },
+        {
+          "name": "mock_external_services",
+          "startLine": 104,
+          "endLine": 122,
+          "params": []
+        },
+        {
+          "name": "client",
+          "startLine": 127,
+          "endLine": 145,
+          "params": []
+        },
+        {
+          "name": "_create_test_user",
+          "startLine": 149,
+          "endLine": 170,
+          "params": [
+            "session",
+            "name",
+            "email",
+            "role",
+            "password"
+          ]
+        },
+        {
+          "name": "donor_user",
+          "startLine": 174,
+          "endLine": 181,
+          "params": [
+            "db_session"
+          ]
+        },
+        {
+          "name": "receiver_user",
+          "startLine": 185,
+          "endLine": 192,
+          "params": [
+            "db_session"
+          ]
+        },
+        {
+          "name": "other_donor_user",
+          "startLine": 196,
+          "endLine": 203,
+          "params": [
+            "db_session"
+          ]
+        },
+        {
+          "name": "other_receiver_user",
+          "startLine": 207,
+          "endLine": 214,
+          "params": [
+            "db_session"
+          ]
+        },
+        {
+          "name": "admin_user",
+          "startLine": 218,
+          "endLine": 225,
+          "params": [
+            "db_session"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "setup_test_db",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "db_session",
+          "line": 95,
+          "isDefault": false
+        },
+        {
+          "name": "mock_external_services",
+          "line": 103,
+          "isDefault": false
+        },
+        {
+          "name": "client",
+          "line": 126,
+          "isDefault": false
+        },
+        {
+          "name": "_create_test_user",
+          "line": 149,
+          "isDefault": false
+        },
+        {
+          "name": "donor_user",
+          "line": 173,
+          "isDefault": false
+        },
+        {
+          "name": "receiver_user",
+          "line": 184,
+          "isDefault": false
+        },
+        {
+          "name": "other_donor_user",
+          "line": 195,
+          "isDefault": false
+        },
+        {
+          "name": "other_receiver_user",
+          "line": 206,
+          "isDefault": false
+        },
+        {
+          "name": "admin_user",
+          "line": 217,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setup_test_db",
+          "callee": "test_engine.begin",
+          "lineNumber": 78
+        },
+        {
+          "caller": "setup_test_db",
+          "callee": "conn.run_sync",
+          "lineNumber": 79
+        },
+        {
+          "caller": "setup_test_db",
+          "callee": "test_engine.begin",
+          "lineNumber": 84
+        },
+        {
+          "caller": "setup_test_db",
+          "callee": "conn.run_sync",
+          "lineNumber": 85
+        },
+        {
+          "caller": "db_session",
+          "callee": "TestAsyncSessionLocal",
+          "lineNumber": 98
+        },
+        {
+          "caller": "mock_external_services",
+          "callee": "patch",
+          "lineNumber": 115
+        },
+        {
+          "caller": "mock_external_services",
+          "callee": "patch",
+          "lineNumber": 116
+        },
+        {
+          "caller": "mock_external_services",
+          "callee": "patch",
+          "lineNumber": 117
+        },
+        {
+          "caller": "mock_external_services",
+          "callee": "patch",
+          "lineNumber": 118
+        },
+        {
+          "caller": "mock_external_services",
+          "callee": "patch",
+          "lineNumber": 119
+        },
+        {
+          "caller": "mock_external_services",
+          "callee": "patch",
+          "lineNumber": 120
+        },
+        {
+          "caller": "override_get_db",
+          "callee": "TestAsyncSessionLocal",
+          "lineNumber": 133
+        },
+        {
+          "caller": "override_get_db",
+          "callee": "session.close",
+          "lineNumber": 137
+        },
+        {
+          "caller": "client",
+          "callee": "httpx.ASGITransport",
+          "lineNumber": 141
+        },
+        {
+          "caller": "client",
+          "callee": "httpx.AsyncClient",
+          "lineNumber": 142
+        },
+        {
+          "caller": "client",
+          "callee": "app.dependency_overrides.clear",
+          "lineNumber": 145
+        },
+        {
+          "caller": "_create_test_user",
+          "callee": "User",
+          "lineNumber": 157
+        },
+        {
+          "caller": "_create_test_user",
+          "callee": "hash_password",
+          "lineNumber": 160
+        },
+        {
+          "caller": "_create_test_user",
+          "callee": "session.add",
+          "lineNumber": 164
+        },
+        {
+          "caller": "_create_test_user",
+          "callee": "session.commit",
+          "lineNumber": 165
+        },
+        {
+          "caller": "_create_test_user",
+          "callee": "session.refresh",
+          "lineNumber": 166
+        },
+        {
+          "caller": "_create_test_user",
+          "callee": "create_access_token",
+          "lineNumber": 168
+        },
+        {
+          "caller": "donor_user",
+          "callee": "_create_test_user",
+          "lineNumber": 176
+        },
+        {
+          "caller": "receiver_user",
+          "callee": "_create_test_user",
+          "lineNumber": 187
+        },
+        {
+          "caller": "other_donor_user",
+          "callee": "_create_test_user",
+          "lineNumber": 198
+        },
+        {
+          "caller": "other_receiver_user",
+          "callee": "_create_test_user",
+          "lineNumber": 209
+        },
+        {
+          "caller": "admin_user",
+          "callee": "_create_test_user",
+          "lineNumber": 220
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 10,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    }
+  ]
+}

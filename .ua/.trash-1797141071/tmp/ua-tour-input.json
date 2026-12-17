@@ -1,0 +1,3561 @@
+{
+  "nodes": [
+    {
+      "id": "file:app/core/email_service.py",
+      "type": "file",
+      "name": "email_service.py",
+      "filePath": "app/core/email_service.py",
+      "summary": "Builds plain-text claim and expiry messages and sends mail asynchronously through configurable SMTP. Disabled email and SMTP/network failures return false instead of undoing food workflows.",
+      "tags": [
+        "service",
+        "email",
+        "notifications"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/core/notification_service.py",
+      "type": "file",
+      "name": "notification_service.py",
+      "filePath": "app/core/notification_service.py",
+      "summary": "Adds and flushes in-app notification records without committing, so the caller controls transaction boundaries independently of email delivery.",
+      "tags": [
+        "service",
+        "notifications",
+        "database",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/core/scheduler.py",
+      "type": "file",
+      "name": "scheduler.py",
+      "filePath": "app/core/scheduler.py",
+      "summary": "Uses APScheduler to warn donors about available listings expiring within an hour. Each job opens its own database session and deduplicates warnings with a listing-specific marker.",
+      "tags": [
+        "scheduler",
+        "notifications",
+        "expiry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/db/base.py",
+      "type": "file",
+      "name": "base.py",
+      "filePath": "app/db/base.py",
+      "summary": "Defines the shared SQLAlchemy DeclarativeBase whose metadata collects every mapped application table for persistence and Alembic migrations.",
+      "tags": [
+        "database",
+        "data-model",
+        "schema-definition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/models/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "app/models/__init__.py",
+      "summary": "Imports all six ORM models so SQLAlchemy relationships and Alembic metadata can discover users, food listings, claims, notifications, chat messages, and connections.",
+      "tags": [
+        "barrel",
+        "data-model",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/models/chat_message.py",
+      "type": "file",
+      "name": "chat_message.py",
+      "filePath": "app/models/chat_message.py",
+      "summary": "Maps persisted chat messages to a sender, conversation channel, message text, and creation timestamp. Live socket connections are managed separately by the chat router.",
+      "tags": [
+        "data-model",
+        "chat",
+        "database",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/models/claim.py",
+      "type": "file",
+      "name": "claim.py",
+      "filePath": "app/models/claim.py",
+      "summary": "Maps receiver reservations to food listings and tracks pending, confirmed, completed, or cancelled pickup status, optional notes, and claim time.",
+      "tags": [
+        "data-model",
+        "claims",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/models/connection.py",
+      "type": "file",
+      "name": "connection.py",
+      "filePath": "app/models/connection.py",
+      "summary": "Stores donor\u2013receiver relationship requests, separating sender/recipient from the pair\u2019s donor/receiver identities. A unique constraint permits one connection per donor\u2013receiver pair.",
+      "tags": [
+        "data-model",
+        "connections",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/models/notification.py",
+      "type": "file",
+      "name": "notification.py",
+      "filePath": "app/models/notification.py",
+      "summary": "Stores a user-owned notification message with read state and creation time. Its user/read index supports efficient unread notification queries.",
+      "tags": [
+        "data-model",
+        "notifications",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/models/user.py",
+      "type": "file",
+      "name": "user.py",
+      "filePath": "app/models/user.py",
+      "summary": "Defines donor, receiver, and admin identities with unique email, password hash, profile/location fields, and relationships to listings, claims, and notifications.",
+      "tags": [
+        "data-model",
+        "authentication",
+        "roles"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/routers/admin.py",
+      "type": "file",
+      "name": "admin.py",
+      "filePath": "app/routers/admin.py",
+      "summary": "Provides admin-only JSON analytics and an HTML dashboard endpoint. Aggregates listing counts, completed pickups, user roles, food categories, and a zero-filled 30-day activity series.",
+      "tags": [
+        "api-handler",
+        "analytics",
+        "authorization",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/routers/connections.py",
+      "type": "file",
+      "name": "connections.py",
+      "filePath": "app/routers/connections.py",
+      "summary": "Implements donor\u2013receiver connection requests, reciprocal-request auto-acceptance, accept/decline actions, participant-specific lists, and peer status. Connection events create in-app notifications.",
+      "tags": [
+        "api-handler",
+        "connections",
+        "authorization",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/schemas/connection.py",
+      "type": "file",
+      "name": "connection.py",
+      "filePath": "app/schemas/connection.py",
+      "summary": "Defines validated connection request/status payloads and ORM-readable responses containing relationship IDs, timestamps, status, and optional public user profiles.",
+      "tags": [
+        "validation",
+        "serialization",
+        "connections"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/env.py",
+      "type": "file",
+      "name": "env.py",
+      "filePath": "migrations/env.py",
+      "summary": "Connects Alembic to typed application settings and registered SQLAlchemy metadata. Supports offline SQL generation and async online migrations through a synchronous Alembic bridge.",
+      "tags": [
+        "migration",
+        "database",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_admin.py",
+      "type": "file",
+      "name": "test_admin.py",
+      "filePath": "tests/test_admin.py",
+      "summary": "Checks admin analytics access and dashboard responses for admins, donors, receivers, and unauthenticated clients.",
+      "tags": [
+        "test",
+        "analytics",
+        "authorization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_auth.py",
+      "type": "file",
+      "name": "test_auth.py",
+      "filePath": "tests/test_auth.py",
+      "summary": "Exercises donor/receiver registration, duplicate email and admin-signup rejection, password login, and authenticated profile retrieval using valid and invalid tokens.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_chat.py",
+      "type": "file",
+      "name": "test_chat.py",
+      "filePath": "tests/test_chat.py",
+      "summary": "Checks REST chat history for empty channels and persisted messages with sender profile information. These tests do not validate WebSocket behavior or private-channel authorization.",
+      "tags": [
+        "test",
+        "chat",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_connections.py",
+      "type": "file",
+      "name": "test_connections.py",
+      "filePath": "tests/test_connections.py",
+      "summary": "Tests the connection request, perspective-specific pending status, and acceptance flow; also verifies that claiming without an accepted donor connection returns 403.",
+      "tags": [
+        "test",
+        "connections",
+        "claims"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_listings.py",
+      "type": "file",
+      "name": "test_listings.py",
+      "filePath": "tests/test_listings.py",
+      "summary": "Exercises food creation, filtering, geographic lookup, claims, ownership guards, soft cancellation, and pickup completion. Its duplicate-claim scenario sends successive requests rather than proving concurrent PostgreSQL row-lock behavior.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/test_notifications.py",
+      "type": "file",
+      "name": "test_notifications.py",
+      "filePath": "tests/test_notifications.py",
+      "summary": "Checks user-scoped notification lists, unread filtering, marking notifications read, and rejection when another user attempts to read a notification.",
+      "tags": [
+        "test",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "frontend/src/App.jsx",
+      "summary": "Wires the React application shell, authentication provider, public pages, and donor/admin route guards. Keeps the global navigation, footer, and chat widget around every page.",
+      "tags": [
+        "entry-point",
+        "routing",
+        "authentication",
+        "component"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "type": "file",
+      "name": "UnifiedChatWidget.jsx",
+      "filePath": "frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "summary": "Provides the floating community and direct-message interface, loading channel history through REST and sending live messages over an authenticated WebSocket. It lists accepted connections for direct-message selection and responds to open_private_chat browser events.",
+      "tags": [
+        "component",
+        "websocket",
+        "chat",
+        "event-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "type": "file",
+      "name": "ConnectionsModal.jsx",
+      "filePath": "frontend/src/components/Connections/ConnectionsModal.jsx",
+      "summary": "Displays incoming requests, accepted donor\u2013receiver connections, and outgoing requests. Calls the connections API to accept or decline invitations and can open a conversation with a connected peer.",
+      "tags": [
+        "component",
+        "connections",
+        "event-handler",
+        "api-client"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/DonationMapView.jsx",
+      "type": "file",
+      "name": "DonationMapView.jsx",
+      "filePath": "frontend/src/components/DonationMapView.jsx",
+      "summary": "Displays donation and receiver markers on a Leaflet/OpenStreetMap map, fitting bounds to available coordinates. Rebuilds markers as listings or receiver location change and links donation popups to listing details.",
+      "tags": [
+        "component",
+        "geolocation",
+        "map",
+        "visualization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/FaqSection.jsx",
+      "type": "file",
+      "name": "FaqSection.jsx",
+      "filePath": "frontend/src/components/FaqSection.jsx",
+      "summary": "Renders the landing-page FAQ with category filters, keyword search, and expandable answers. Its text is static guidance rather than backend validation or enforcement of food safety requirements.",
+      "tags": [
+        "component",
+        "search",
+        "documentation",
+        "filtering"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/Footer.jsx",
+      "type": "file",
+      "name": "Footer.jsx",
+      "filePath": "frontend/src/components/Footer.jsx",
+      "summary": "Renders the shared AaharSetu footer with navigation links and a current-year copyright label. Styling is imported from Footer.css.",
+      "tags": [
+        "component",
+        "navigation",
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/components/LocationPickerModal.jsx",
+      "type": "file",
+      "name": "LocationPickerModal.jsx",
+      "filePath": "frontend/src/components/LocationPickerModal.jsx",
+      "summary": "Lets users select a location with a draggable Leaflet marker, map clicks, address search, or browser geolocation. Calls OpenStreetMap Nominatim to resolve coordinates and addresses, then returns the selection through onSave.",
+      "tags": [
+        "component",
+        "geolocation",
+        "map",
+        "event-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/Navbar.jsx",
+      "type": "file",
+      "name": "Navbar.jsx",
+      "filePath": "frontend/src/components/Navbar.jsx",
+      "summary": "Renders role-aware desktop/mobile navigation and login/logout controls. Polls connection requests every 15 seconds for a badge, opens the connection modal, and dispatches events to focus direct chats.",
+      "tags": [
+        "component",
+        "navigation",
+        "authentication",
+        "connections"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/ProtectedRoute.jsx",
+      "type": "file",
+      "name": "ProtectedRoute.jsx",
+      "filePath": "frontend/src/components/ProtectedRoute.jsx",
+      "summary": "Waits for auth initialization, redirects anonymous users to login while preserving the intended destination, and displays an access-denied message for the wrong role. This frontend guard complements the backend permission checks.",
+      "tags": [
+        "component",
+        "routing",
+        "authentication",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/context/AuthContext.jsx",
+      "type": "file",
+      "name": "AuthContext.jsx",
+      "filePath": "frontend/src/context/AuthContext.jsx",
+      "summary": "Shares the current user, access token, login/logout actions, and profile updates across the React tree. Persists the access token in localStorage and restores identity by calling auth/me; it does not implement automatic refresh-token renewal.",
+      "tags": [
+        "authentication",
+        "context",
+        "hook",
+        "state-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/main.jsx",
+      "type": "file",
+      "name": "main.jsx",
+      "filePath": "frontend/src/main.jsx",
+      "summary": "Mounts App into the HTML root with ReactDOM.createRoot and React.StrictMode. Imports the shared frontend stylesheet before bootstrapping the page.",
+      "tags": [
+        "entry-point",
+        "react",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/pages/AdminDashboardPage.jsx",
+      "type": "file",
+      "name": "AdminDashboardPage.jsx",
+      "filePath": "frontend/src/pages/AdminDashboardPage.jsx",
+      "summary": "Loads administrator statistics and displays totals, food-type distribution, and a 30-day listing time series. Uses Chart.js doughnut and line charts and shows loading/error states around the API request.",
+      "tags": [
+        "component",
+        "analytics",
+        "visualization",
+        "api-client"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/pages/BrowsePage.jsx",
+      "type": "file",
+      "name": "BrowsePage.jsx",
+      "filePath": "frontend/src/pages/BrowsePage.jsx",
+      "summary": "Fetches food listings using food-type, availability, location, and radius filters, with grid and map views. Provides GPS/map location selection, optionally saves the user location, and submits receiver claim actions; the backend enforces the required donor connection.",
+      "tags": [
+        "component",
+        "food-listings",
+        "geolocation",
+        "filtering"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/pages/CreateListingPage.jsx",
+      "type": "file",
+      "name": "CreateListingPage.jsx",
+      "filePath": "frontend/src/pages/CreateListingPage.jsx",
+      "summary": "Collects donation details, expiry, pickup location, and an optional image, then submits multipart FormData to the listings API. Uses the donor profile as a location default and can geocode the entered address before redirecting to the donor dashboard.",
+      "tags": [
+        "component",
+        "food-listings",
+        "file-upload",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "type": "file",
+      "name": "DonorDashboardPage.jsx",
+      "filePath": "frontend/src/pages/DonorDashboardPage.jsx",
+      "summary": "Fetches listings, filters the returned page to the signed-in donor, and displays totals and completion controls. Lets the donor update a saved pickup location and mark a claimed listing as picked up.",
+      "tags": [
+        "component",
+        "food-listings",
+        "dashboard",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/pages/HomePage.jsx",
+      "type": "file",
+      "name": "HomePage.jsx",
+      "filePath": "frontend/src/pages/HomePage.jsx",
+      "summary": "Introduces the food redistribution workflow with donor/receiver calls to action and a FAQ. Adapts its prominent navigation action to the authenticated user role.",
+      "tags": [
+        "component",
+        "landing-page",
+        "navigation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/pages/ListingDetailPage.jsx",
+      "type": "file",
+      "name": "ListingDetailPage.jsx",
+      "filePath": "frontend/src/pages/ListingDetailPage.jsx",
+      "summary": "Loads one food listing and its donor connection status, displaying food details and pickup information. Coordinates connection requests/acceptance, claim and pickup actions, and opening the donor\u2013receiver chat channel.",
+      "tags": [
+        "component",
+        "food-listings",
+        "connections",
+        "event-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/pages/LoginPage.jsx",
+      "type": "file",
+      "name": "LoginPage.jsx",
+      "filePath": "frontend/src/pages/LoginPage.jsx",
+      "summary": "Collects email/password credentials, calls the shared auth login action, and routes the signed-in user to the requested page or the appropriate donor/admin/browse destination. Shows submission and authentication error feedback.",
+      "tags": [
+        "component",
+        "authentication",
+        "form",
+        "routing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/pages/SignupPage.jsx",
+      "type": "file",
+      "name": "SignupPage.jsx",
+      "filePath": "frontend/src/pages/SignupPage.jsx",
+      "summary": "Collects donor/receiver registration details through the shared authentication context. After account creation, signs the user in and redirects to the role-appropriate destination, surfacing validation errors.",
+      "tags": [
+        "component",
+        "authentication",
+        "registration",
+        "form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/services/api.js",
+      "type": "file",
+      "name": "api.js",
+      "filePath": "frontend/src/services/api.js",
+      "summary": "Centralizes HTTP requests and feature endpoint wrappers for auth, listings, admin statistics, chat history, and connections. Attaches the localStorage Bearer token, handles JSON and multipart bodies, and turns FastAPI error details into readable messages.",
+      "tags": [
+        "api-client",
+        "authentication",
+        "serialization",
+        "error-handling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/core/config.py",
+      "type": "file",
+      "name": "config.py",
+      "filePath": "app/core/config.py",
+      "summary": "Loads and validates environment-backed application settings, including database URL normalization, JWT settings, CORS origins, email, and Cloudinary configuration.",
+      "tags": [
+        "configuration",
+        "security",
+        "singleton"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/core/dependencies.py",
+      "type": "file",
+      "name": "dependencies.py",
+      "filePath": "app/core/dependencies.py",
+      "summary": "Authenticates protected HTTP requests using a Bearer token or cookie, fetches the current database user, and builds reusable donor, receiver, and admin role checks.",
+      "tags": [
+        "authentication",
+        "authorization",
+        "dependency-injection",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/core/security.py",
+      "type": "file",
+      "name": "security.py",
+      "filePath": "app/core/security.py",
+      "summary": "Hashes and checks passwords with bcrypt and creates signed access/refresh JWTs; token decoding verifies signature and expiry.",
+      "tags": [
+        "authentication",
+        "password-hashing",
+        "jwt",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/db/database.py",
+      "type": "file",
+      "name": "database.py",
+      "filePath": "app/db/database.py",
+      "summary": "Creates the async SQLAlchemy engine and session factory and supplies one database session per HTTP request with guaranteed cleanup.",
+      "tags": [
+        "database",
+        "async",
+        "dependency-injection"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "app/main.py",
+      "summary": "Assembles FastAPI routers under both /api and legacy direct prefixes, mounts Jinja pages under /pages, and serves a built React frontend. Its lifespan starts expiry jobs at one-minute and fifteen-minute intervals.",
+      "tags": [
+        "entry-point",
+        "routing",
+        "scheduler",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/routers/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "app/routers/__init__.py",
+      "summary": "Marks the router package and documents the intended feature-oriented endpoint modules; application wiring imports those modules from app/main.py.",
+      "tags": [
+        "package",
+        "routing",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/routers/auth.py",
+      "type": "file",
+      "name": "auth.py",
+      "filePath": "app/routers/auth.py",
+      "summary": "Implements donor/receiver signup, password login returning JWTs, and current-user profile retrieval and editing. Self-signup cannot create admins.",
+      "tags": [
+        "api-handler",
+        "authentication",
+        "profile",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/routers/chat.py",
+      "type": "file",
+      "name": "chat.py",
+      "filePath": "app/routers/chat.py",
+      "summary": "Provides persisted chat history and JWT-authenticated WebSocket messaging with process-local socket management. Live delivery uses private channel participant IDs, but history and channel writes lack membership authorization.",
+      "tags": [
+        "api-handler",
+        "websocket",
+        "chat",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/routers/notifications.py",
+      "type": "file",
+      "name": "notifications.py",
+      "filePath": "app/routers/notifications.py",
+      "summary": "Lists only the current user's notifications with pagination/unread filtering and marks owned notifications read using an idempotent GET endpoint.",
+      "tags": [
+        "api-handler",
+        "notifications",
+        "authorization",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/routers/pages.py",
+      "type": "file",
+      "name": "pages.py",
+      "filePath": "app/routers/pages.py",
+      "summary": "Renders the legacy Jinja interface using cookie-based JWT login, donor listings, browsing, donation details, and notifications. Mounted under /pages, while several internal links retain older root URLs.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/schemas/chat.py",
+      "type": "file",
+      "name": "chat.py",
+      "filePath": "app/schemas/chat.py",
+      "summary": "Defines chat input fields and history response records with sender identity, channel, message text, and creation time. The WebSocket receive loop constructs records directly rather than validating ChatMessageCreate.",
+      "tags": [
+        "validation",
+        "serialization",
+        "chat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/schemas/token.py",
+      "type": "file",
+      "name": "token.py",
+      "filePath": "app/schemas/token.py",
+      "summary": "Defines the login response containing access and refresh JWTs plus bearer type, and the internal decoded user-ID model. A schema does not provide token refresh behavior by itself.",
+      "tags": [
+        "validation",
+        "serialization",
+        "jwt"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/seed_admin.py",
+      "type": "file",
+      "name": "seed_admin.py",
+      "filePath": "scripts/seed_admin.py",
+      "summary": "Creates an initial verified admin from environment-provided credentials, refusing missing/short credentials and conflicting non-admin accounts. Existing admin accounts are left unchanged.",
+      "tags": [
+        "script",
+        "administration",
+        "bootstrap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/conftest.py",
+      "type": "file",
+      "name": "conftest.py",
+      "filePath": "tests/conftest.py",
+      "summary": "Creates fresh in-memory SQLite tables for each test, overrides request and background-job sessions, mocks image/email services, and provides role-specific users and JWT headers.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/core/cloudinary_service.py",
+      "type": "file",
+      "name": "cloudinary_service.py",
+      "filePath": "app/core/cloudinary_service.py",
+      "summary": "Validates optional image extensions, content types, and a five-megabyte size limit, then uploads via Cloudinary in a thread executor. Missing images use a placeholder URL.",
+      "tags": [
+        "service",
+        "image-upload",
+        "async"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/core/utils.py",
+      "type": "file",
+      "name": "utils.py",
+      "filePath": "app/core/utils.py",
+      "summary": "Provides timezone-aware expiry checks and Haversine geographic distance calculation used by listing discovery. Missing coordinates are allowed by the radius helper.",
+      "tags": [
+        "utility",
+        "geolocation",
+        "expiry",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/models/food_listing.py",
+      "type": "file",
+      "name": "food_listing.py",
+      "filePath": "app/models/food_listing.py",
+      "summary": "Maps food donation offers to the food_listings table with donor ownership, quantity, category, pickup window/location, expiry, image URL, and status. Defines the food-category and listing-state enums.",
+      "tags": [
+        "data-model",
+        "database",
+        "donation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/routers/listings.py",
+      "type": "file",
+      "name": "listings.py",
+      "filePath": "app/routers/listings.py",
+      "summary": "Implements listing creation, filtered discovery, updates, cancellation, claiming, and pickup completion. Claims require an accepted donor/receiver connection and lock the listing row before changing availability; notifications are committed after the claim.",
+      "tags": [
+        "api-handler",
+        "transaction",
+        "workflow",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/schemas/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "app/schemas/__init__.py",
+      "summary": "Re-exports user, token, listing, claim, and notification Pydantic schemas as a shared import surface.",
+      "tags": [
+        "barrel",
+        "validation",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/schemas/claim.py",
+      "type": "file",
+      "name": "claim.py",
+      "filePath": "app/schemas/claim.py",
+      "summary": "Separates optional claim notes, future update fields, full claim responses with receiver details, and compact claim summaries. Claim identity and status are controlled by workflow endpoints rather than create input.",
+      "tags": [
+        "validation",
+        "serialization",
+        "claim"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/schemas/food_listing.py",
+      "type": "file",
+      "name": "food_listing.py",
+      "filePath": "app/schemas/food_listing.py",
+      "summary": "Defines validated donation fields, optional edit fields, full responses with donor details, lightweight listing summaries, and pagination envelopes. The shared base validates pickup-window ordering.",
+      "tags": [
+        "validation",
+        "serialization",
+        "donation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/schemas/notification.py",
+      "type": "file",
+      "name": "notification.py",
+      "filePath": "app/schemas/notification.py",
+      "summary": "Defines stored notification responses and internal create/read-state update contracts. Public routes expose listing and marking notifications read, rather than arbitrary client creation.",
+      "tags": [
+        "validation",
+        "serialization",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/schemas/user.py",
+      "type": "file",
+      "name": "user.py",
+      "filePath": "app/schemas/user.py",
+      "summary": "Defines profile, signup, partial update, authenticated response, and limited public user schemas. Passwords occur only in signup input and password hashes are excluded from responses.",
+      "tags": [
+        "validation",
+        "serialization",
+        "profile"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_edge_cases.py",
+      "type": "file",
+      "name": "test_edge_cases.py",
+      "filePath": "tests/test_edge_cases.py",
+      "summary": "Tests invalid listing quantity, pickup windows and coordinates, expired/malformed JWTs, Haversine calculations, and stale-listing cleanup.",
+      "tags": [
+        "test",
+        "validation",
+        "expiry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:.dockerignore",
+      "type": "service",
+      "name": ".dockerignore",
+      "filePath": ".dockerignore",
+      "summary": "Controls the Docker build context by excluding Git metadata, local secrets, Python environments, caches, and documentation.",
+      "tags": [
+        "infrastructure",
+        "deployment",
+        "containerization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "Dockerfile",
+      "summary": "Builds the React frontend and Python virtual environment in separate stages, then assembles a non-root FastAPI runtime that runs the startup script.",
+      "tags": [
+        "infrastructure",
+        "deployment",
+        "containerization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:docker-compose.yml",
+      "type": "service",
+      "name": "docker-compose.yml",
+      "filePath": "docker-compose.yml",
+      "summary": "Starts PostgreSQL 16 with a persistent volume and health check, then builds the application and runs migrations before a reload-enabled Uvicorn server.",
+      "tags": [
+        "infrastructure",
+        "deployment",
+        "orchestration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/tests.yml",
+      "type": "pipeline",
+      "name": "tests.yml",
+      "filePath": ".github/workflows/tests.yml",
+      "summary": "Runs the isolated SQLite pytest suite on pushes and pull requests, then triggers a configured Render deployment hook after successful main/master pushes.",
+      "tags": [
+        "infrastructure",
+        "deployment",
+        "ci-cd"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Documents environment variable names and example values for application settings, PostgreSQL, JWT signing, SMTP email, and Cloudinary. It is a configuration template rather than the local secrets file.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "settings"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:DEPLOYMENT.md",
+      "type": "document",
+      "name": "DEPLOYMENT.md",
+      "filePath": "DEPLOYMENT.md",
+      "summary": "Explains Render Blueprint/manual deployment, environment configuration, admin seeding, and the built React/FastAPI/PostgreSQL deployment architecture.",
+      "tags": [
+        "documentation",
+        "learning",
+        "deployment"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:INTERVIEW_QUESTIONS.md",
+      "type": "document",
+      "name": "INTERVIEW_QUESTIONS.md",
+      "filePath": "INTERVIEW_QUESTIONS.md",
+      "summary": "Provides architecture explanations, engineering tradeoffs, limitations, interview questions, and mock answers. Some descriptions and counts reflect earlier project versions.",
+      "tags": [
+        "documentation",
+        "learning",
+        "architecture"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Introduces the food redistribution project, setup, backend structure, Docker, deployment, and academic testing deliverables. Several frontend and authentication descriptions predate the current implementation.",
+      "tags": [
+        "documentation",
+        "learning",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:alembic.ini",
+      "type": "config",
+      "name": "alembic.ini",
+      "filePath": "alembic.ini",
+      "summary": "Configures Alembic migration locations, generated revision filenames, and logging. Database connection details are supplied by the migration environment and application settings.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "migration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:pyproject.toml",
+      "type": "config",
+      "name": "pyproject.toml",
+      "filePath": "pyproject.toml",
+      "summary": "Declares Python 3.12 and the backend runtime/testing dependencies, including FastAPI, SQLAlchemy, Alembic, JWT utilities, SMTP, image upload, and async database drivers.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "dependencies"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:pytest.ini",
+      "type": "config",
+      "name": "pytest.ini",
+      "filePath": "pytest.ini",
+      "summary": "Enables automatic asyncio test mode, configures test discovery and project imports, and selects verbose short-traceback output with selected warning filters.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:render.yaml",
+      "type": "config",
+      "name": "render.yaml",
+      "filePath": "render.yaml",
+      "summary": "Declares a Docker web service and PostgreSQL database for Render, wiring database credentials, a generated signing key, production flags, and the health-check path.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "deployment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "Lists the pip-installable backend, database, authentication, upload, email, scheduling, and test dependencies used by Docker and CI.",
+      "tags": [
+        "documentation",
+        "learning",
+        "dependencies"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/templates/base.html",
+      "type": "file",
+      "name": "base.html",
+      "filePath": "app/templates/base.html",
+      "summary": "Provides the legacy Jinja layout, navigation, shared styles, template blocks, and a helper exposing the server-provided access token to JavaScript API requests.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/templates/browse.html",
+      "type": "file",
+      "name": "browse.html",
+      "filePath": "app/templates/browse.html",
+      "summary": "Renders legacy food browsing with filters and listing cards, with JavaScript posting receiver claims to the listings API.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "app/templates/index.html",
+      "summary": "Renders the legacy landing page with donor/receiver signup calls to action and an explanation of food redistribution.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/templates/listing_detail.html",
+      "type": "file",
+      "name": "listing_detail.html",
+      "filePath": "app/templates/listing_detail.html",
+      "summary": "Renders a legacy listing detail page with role/status-dependent actions for claiming, editing, cancelling, and completing pickup through API requests.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/notifications.html",
+      "type": "file",
+      "name": "notifications.html",
+      "filePath": "app/templates/notifications.html",
+      "summary": "Displays a user notification inbox and read-state actions using the shared legacy layout.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "type": "document",
+      "name": "BLACK_BOX_TEST_DESIGN.md",
+      "filePath": "docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "summary": "Specifies verification checklists, login test cases, equivalence partitions, boundary values, claim decision tables, and listing lifecycle scenarios for academic testing labs.",
+      "tags": [
+        "documentation",
+        "learning",
+        "test-design"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "type": "document",
+      "name": "DEFECT_REPORTING_AND_METRICS.md",
+      "filePath": "docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "summary": "Documents a defect lifecycle, example defect reports, top-down integration testing, and quality/productivity formulas. Historical defect examples are not proof of current open defects.",
+      "tags": [
+        "documentation",
+        "learning",
+        "test-design"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "type": "document",
+      "name": "FINAL_TEST_SUMMARY_REPORT.md",
+      "filePath": "docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "summary": "Records an academic testing evaluation, module results, defect summaries, metrics, and sign-off recommendations. Recorded counts are historical rather than a live test run.",
+      "tags": [
+        "documentation",
+        "learning",
+        "test-design"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+      "type": "document",
+      "name": "IEEE_829_TEST_PLAN.md",
+      "filePath": "docs/stqa/IEEE_829_TEST_PLAN.md",
+      "summary": "Defines the academic IEEE 829 test plan: scope, risks, strategy, pass/fail criteria, deliverables, schedule, environment, and responsibilities.",
+      "tags": [
+        "documentation",
+        "learning",
+        "test-design"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "type": "document",
+      "name": "PRESENTATION_AND_VIVA_GUIDE.md",
+      "filePath": "docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "summary": "Offers a 12-slide presentation script, lab demonstrations, syllabus mapping, and viva answers for explaining testing and the application architecture.",
+      "tags": [
+        "documentation",
+        "learning",
+        "test-design"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "type": "document",
+      "name": "WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "filePath": "docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "summary": "Explains control-flow graphs, cyclomatic complexity, grade-calculation and Haversine examples, and coverage concepts. Coverage claims should be checked against actual instrumentation.",
+      "tags": [
+        "documentation",
+        "learning",
+        "test-design"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:.python-version",
+      "type": "file",
+      "name": ".python-version",
+      "filePath": ".python-version",
+      "summary": "Selects Python 3.12 for tools that honor a project Python version file.",
+      "tags": [
+        "source-code",
+        "python",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "app/__init__.py",
+      "summary": "Marks the app directory as the backend Python package.",
+      "tags": [
+        "source-code",
+        "python",
+        "package"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/core/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "app/core/__init__.py",
+      "summary": "Marks the shared core utilities directory as a Python package.",
+      "tags": [
+        "source-code",
+        "python",
+        "package"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/db/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "app/db/__init__.py",
+      "summary": "Marks the database infrastructure directory as a Python package.",
+      "tags": [
+        "source-code",
+        "python",
+        "package"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/static/css/main.css",
+      "type": "file",
+      "name": "main.css",
+      "filePath": "app/static/css/main.css",
+      "summary": "Defines the legacy server-rendered interface design tokens, typography, navigation, layout, forms, cards, buttons, badges, and responsive presentation.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/admin/dashboard.html",
+      "type": "file",
+      "name": "dashboard.html",
+      "filePath": "app/templates/admin/dashboard.html",
+      "summary": "Renders server-provided admin analytics and creates Chart.js food-type and time-series charts from JSON embedded by Jinja.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/auth/login.html",
+      "type": "file",
+      "name": "login.html",
+      "filePath": "app/templates/auth/login.html",
+      "summary": "Renders the legacy login form for the server-side login/cookie flow with status feedback.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/templates/auth/signup.html",
+      "type": "file",
+      "name": "signup.html",
+      "filePath": "app/templates/auth/signup.html",
+      "summary": "Renders donor/receiver registration and submits validated JSON to the authentication API before guiding the user to login.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/templates/donor/dashboard.html",
+      "type": "file",
+      "name": "dashboard.html",
+      "filePath": "app/templates/donor/dashboard.html",
+      "summary": "Renders a donor listing dashboard and a multipart creation form that can submit food details and an optional image.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/errors/404.html",
+      "type": "file",
+      "name": "404.html",
+      "filePath": "app/templates/errors/404.html",
+      "summary": "Provides a standalone legacy page for a missing resource.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "frontend/index.html",
+      "summary": "Provides the AaharSetu browser document and React mounting container, loading the frontend entry module.",
+      "tags": [
+        "interface",
+        "presentation",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:frontend/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "frontend/package.json",
+      "summary": "Declares React/Vite development and build scripts plus router, icon, map, and chart dependencies for the AaharSetu frontend.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "dependencies"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/components/Chat/UnifiedChatWidget.css",
+      "type": "file",
+      "name": "UnifiedChatWidget.css",
+      "filePath": "frontend/src/components/Chat/UnifiedChatWidget.css",
+      "summary": "Styles the floating chat launcher, conversation panel, message timeline, and channel controls.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/Connections/ConnectionsModal.css",
+      "type": "file",
+      "name": "ConnectionsModal.css",
+      "filePath": "frontend/src/components/Connections/ConnectionsModal.css",
+      "summary": "Styles the connections modal, peer cards, pending/accepted tabs, and accept/decline/chat actions.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/Footer.css",
+      "type": "file",
+      "name": "Footer.css",
+      "filePath": "frontend/src/components/Footer.css",
+      "summary": "Styles the React footer layout, links, and responsive presentation.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/Navbar.css",
+      "type": "file",
+      "name": "Navbar.css",
+      "filePath": "frontend/src/components/Navbar.css",
+      "summary": "Styles the React navigation bar and its responsive interface.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "frontend/src/index.css",
+      "summary": "Defines global React design tokens, layout utilities, cards, buttons, form controls, status badges, alerts, and tables.",
+      "tags": [
+        "stylesheet",
+        "design-tokens",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "frontend/vite.config.js",
+      "summary": "Enables React development on port 5173 and proxies HTTP/WebSocket /api requests to FastAPI on port 8000 while stripping the /api prefix.",
+      "tags": [
+        "configuration",
+        "javascript",
+        "vite",
+        "development-proxy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "main.py",
+      "summary": "Contains a placeholder console greeting. The actual web application entry point is app.main:app.",
+      "tags": [
+        "source-code",
+        "python",
+        "example"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/README",
+      "type": "file",
+      "name": "README",
+      "filePath": "migrations/README",
+      "summary": "Empty migration-directory placeholder; migration behavior is defined by env.py and the revision scripts.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/script.py.mako",
+      "type": "file",
+      "name": "script.py.mako",
+      "filePath": "migrations/script.py.mako",
+      "summary": "Templates the metadata, imports, upgrade, and downgrade functions for newly generated Alembic revision files.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "type": "file",
+      "name": "bdacd13bdd41_create_users_food_listings_claims_.py",
+      "filePath": "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "summary": "Introduces users, food listings, claims, and notifications with enum types, indexes, relationships, and reversible schema operations.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "type": "file",
+      "name": "c7e3f89012ab_add_chat_messages_table.py",
+      "filePath": "migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "summary": "Adds persistent chat messages, sender references, channel identifiers, timestamps, and indexes after the initial application schema.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "type": "file",
+      "name": "d8e9012345ab_add_connections_table.py",
+      "filePath": "migrations/versions/d8e9012345ab_add_connections_table.py",
+      "summary": "Adds donor/receiver connections with request status and requester tracking after the chat migration.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "type": "file",
+      "name": "e8a9012345ef_add_location_to_users_table.py",
+      "filePath": "migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "summary": "Adds optional latitude, longitude, and address fields to user profiles, with reversible column operations.",
+      "tags": [
+        "migration",
+        "database",
+        "alembic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "scripts/__init__.py",
+      "summary": "Marks operational scripts as a package so commands such as python -m scripts.seed_admin can run.",
+      "tags": [
+        "source-code",
+        "python",
+        "package"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/start.sh",
+      "type": "file",
+      "name": "start.sh",
+      "filePath": "scripts/start.sh",
+      "summary": "Waits for database readiness, applies Alembic migrations, optionally seeds an admin from environment values, and starts Uvicorn using the platform PORT.",
+      "tags": [
+        "startup",
+        "deployment",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:scripts/stqa_labs/ieee829_test_plan.md",
+      "type": "document",
+      "name": "ieee829_test_plan.md",
+      "filePath": "scripts/stqa_labs/ieee829_test_plan.md",
+      "summary": "Contains an academic IEEE 829 master test plan covering the food redistribution system and testing lab deliverables.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "type": "file",
+      "name": "lab1_fault_error_failure.py",
+      "filePath": "scripts/stqa_labs/lab1_fault_error_failure.py",
+      "summary": "Demonstrates intentionally faulty division versus a corrected implementation and prints Basic COCOMO effort/timeline estimates for Waterfall and Agile examples.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "type": "file",
+      "name": "lab5_6_metrics_calculator.py",
+      "filePath": "scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "summary": "Prints defect density, testing productivity, pass percentage, and other metrics for fixed syllabus and project sample datasets. It does not measure the repository automatically.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "type": "file",
+      "name": "lab8_whitebox_cyclomatic.py",
+      "filePath": "scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "summary": "Demonstrates grade branches and a separate Haversine implementation with sample basis-path checks. Printed coverage claims are illustrative rather than instrumented coverage.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_health.py",
+      "type": "file",
+      "name": "test_health.py",
+      "filePath": "tests/test_health.py",
+      "summary": "Exercises the health endpoint through the isolated API client and checks the reported application/database status.",
+      "tags": [
+        "test",
+        "health",
+        "api-handler"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app/core/email_service.py",
+      "target": "file:app/core/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/notification_service.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/scheduler.py",
+      "target": "file:app/core/email_service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/scheduler.py",
+      "target": "file:app/core/notification_service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/scheduler.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/scheduler.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/scheduler.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/scheduler.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/__init__.py",
+      "target": "file:app/models/chat_message.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/__init__.py",
+      "target": "file:app/models/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/__init__.py",
+      "target": "file:app/models/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/__init__.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/__init__.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/__init__.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/chat_message.py",
+      "target": "file:app/db/base.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/claim.py",
+      "target": "file:app/db/base.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/chat_message.py",
+      "target": "file:tests/test_chat.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/core/notification_service.py",
+      "target": "file:tests/test_listings.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/core/notification_service.py",
+      "target": "file:tests/test_notifications.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/routers/auth.py",
+      "target": "file:tests/test_auth.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/core/security.py",
+      "target": "file:tests/test_auth.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/core/dependencies.py",
+      "target": "file:tests/test_auth.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:tests/test_chat.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:tests/test_connections.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:tests/test_listings.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "file:tests/test_notifications.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/models/connection.py",
+      "target": "file:app/db/base.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/notification.py",
+      "target": "file:app/db/base.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/user.py",
+      "target": "file:app/db/base.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/admin.py",
+      "target": "file:app/core/dependencies.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/admin.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/admin.py",
+      "target": "file:app/models/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/admin.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/admin.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/connections.py",
+      "target": "file:app/core/dependencies.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/connections.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/connections.py",
+      "target": "file:app/models/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/connections.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/connections.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/connections.py",
+      "target": "file:app/schemas/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/connection.py",
+      "target": "file:app/models/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/connection.py",
+      "target": "file:app/schemas/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/env.py",
+      "target": "file:app/core/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/env.py",
+      "target": "file:app/db/base.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/env.py",
+      "target": "file:app/models/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/admin.py",
+      "target": "file:tests/test_admin.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/routers/connections.py",
+      "target": "file:tests/test_connections.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_chat.py",
+      "target": "file:app/models/chat_message.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_chat.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_connections.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_connections.py",
+      "target": "file:tests/test_listings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "file:app/core/notification_service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/components/Footer.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/components/Navbar.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/components/ProtectedRoute.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/AdminDashboardPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/BrowsePage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/CreateListingPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/HomePage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/ListingDetailPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/LoginPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/SignupPage.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "target": "file:frontend/src/components/Chat/UnifiedChatWidget.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "target": "file:frontend/src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "target": "file:frontend/src/components/Connections/ConnectionsModal.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "target": "file:frontend/src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/components/Footer.jsx",
+      "target": "file:frontend/src/components/Footer.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Navbar.jsx",
+      "target": "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Navbar.jsx",
+      "target": "file:frontend/src/components/Navbar.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Navbar.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Navbar.jsx",
+      "target": "file:frontend/src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/Navbar.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/components/ProtectedRoute.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/ProtectedRoute.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/context/AuthContext.jsx",
+      "target": "file:frontend/src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/components/Footer.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/components/Navbar.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/components/ProtectedRoute.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/AdminDashboardPage.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/BrowsePage.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/CreateListingPage.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/HomePage.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/ListingDetailPage.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/LoginPage.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/App.jsx",
+      "target": "file:frontend/src/pages/SignupPage.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/components/Navbar.jsx",
+      "target": "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/main.jsx",
+      "target": "file:frontend/src/App.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/main.jsx",
+      "target": "file:frontend/src/index.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/AdminDashboardPage.jsx",
+      "target": "file:frontend/src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/BrowsePage.jsx",
+      "target": "file:frontend/src/components/DonationMapView.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/BrowsePage.jsx",
+      "target": "file:frontend/src/components/LocationPickerModal.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/BrowsePage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/BrowsePage.jsx",
+      "target": "file:frontend/src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/BrowsePage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/pages/CreateListingPage.jsx",
+      "target": "file:frontend/src/components/LocationPickerModal.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/CreateListingPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/CreateListingPage.jsx",
+      "target": "file:frontend/src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/CreateListingPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "target": "file:frontend/src/components/LocationPickerModal.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "target": "file:frontend/src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/pages/HomePage.jsx",
+      "target": "file:frontend/src/components/FaqSection.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/HomePage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/HomePage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/pages/ListingDetailPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/ListingDetailPage.jsx",
+      "target": "file:frontend/src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/ListingDetailPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/pages/LoginPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/LoginPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/pages/SignupPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/pages/SignupPage.jsx",
+      "target": "file:frontend/src/context/AuthContext.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/src/main.jsx",
+      "target": "file:frontend/src/App.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/pages/BrowsePage.jsx",
+      "target": "file:frontend/src/components/DonationMapView.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/pages/BrowsePage.jsx",
+      "target": "file:frontend/src/components/LocationPickerModal.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/pages/CreateListingPage.jsx",
+      "target": "file:frontend/src/components/LocationPickerModal.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "target": "file:frontend/src/components/LocationPickerModal.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:frontend/src/pages/HomePage.jsx",
+      "target": "file:frontend/src/components/FaqSection.jsx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:app/core/dependencies.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/dependencies.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/dependencies.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/dependencies.py",
+      "target": "file:app/schemas/token.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/core/security.py",
+      "target": "file:app/core/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/db/database.py",
+      "target": "file:app/core/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/core/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/routers/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/routers/admin.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/routers/auth.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/routers/chat.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/routers/connections.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/routers/listings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/routers/notifications.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/routers/pages.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/auth.py",
+      "target": "file:app/core/dependencies.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/auth.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/auth.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/auth.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/auth.py",
+      "target": "file:app/schemas/token.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/auth.py",
+      "target": "file:app/schemas/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/core/scheduler.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:app/routers/pages.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:frontend/src/App.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/models/chat_message.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/models/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/schemas/chat.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "file:app/core/dependencies.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "file:app/schemas/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/core/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/models/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/schemas/token.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/seed_admin.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/seed_admin.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/seed_admin.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/core/scheduler.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/db/base.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/routers/listings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/index.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/auth/signup.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/auth/login.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/donor/dashboard.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/browse.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/listing_detail.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/notifications.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/core/cloudinary_service.py",
+      "target": "file:app/core/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/models/food_listing.py",
+      "target": "file:app/db/base.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/core/cloudinary_service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/core/dependencies.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/core/email_service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/core/notification_service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/core/utils.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/models/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/models/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/schemas/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:app/schemas/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/__init__.py",
+      "target": "file:app/schemas/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/__init__.py",
+      "target": "file:app/schemas/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/__init__.py",
+      "target": "file:app/schemas/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/__init__.py",
+      "target": "file:app/schemas/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/__init__.py",
+      "target": "file:app/schemas/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/listings.py",
+      "target": "file:tests/test_edge_cases.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/core/utils.py",
+      "target": "file:tests/test_edge_cases.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "file:app/models/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "file:app/schemas/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "file:app/schemas/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/core/utils.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/routers/listings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:app/main.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:frontend/src/main.jsx",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:scripts/start.sh",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "service:Dockerfile",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "file:app/db/database.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/tests.yml",
+      "target": "file:tests/conftest.py",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/tests.yml",
+      "target": "service:Dockerfile",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:app/core/config.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pyproject.toml",
+      "target": "file:app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pytest.ini",
+      "target": "file:tests/conftest.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:alembic.ini",
+      "target": "file:migrations/env.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:render.yaml",
+      "target": "service:Dockerfile",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW_QUESTIONS.md",
+      "target": "file:app/routers/listings.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DEPLOYMENT.md",
+      "target": "service:Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/templates/browse.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/index.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/listing_detail.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/notifications.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/browse.html",
+      "target": "file:app/routers/listings.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/listing_detail.html",
+      "target": "file:app/routers/listings.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/notifications.html",
+      "target": "file:app/routers/notifications.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "target": "file:tests/test_edge_cases.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "target": "file:tests/conftest.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "target": "file:tests/test_listings.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+      "target": "file:tests/conftest.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "target": "file:app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "target": "file:app/core/utils.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:frontend/package.json",
+      "target": "file:frontend/src/main.jsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/index.html",
+      "target": "file:frontend/src/main.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:frontend/vite.config.js",
+      "target": "file:app/main.py",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "file:app/models/user.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "file:app/models/claim.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "target": "file:app/models/notification.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "target": "file:app/models/chat_message.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "target": "file:app/models/connection.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "target": "file:app/models/user.py",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/templates/admin/dashboard.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/auth/login.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/auth/signup.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/donor/dashboard.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/start.sh",
+      "target": "file:migrations/env.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/start.sh",
+      "target": "file:scripts/seed_admin.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/start.sh",
+      "target": "file:app/main.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "document:scripts/stqa_labs/ieee829_test_plan.md",
+      "target": "file:tests/conftest.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:tests/test_health.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:react",
+      "name": "React Application",
+      "description": "React pages, reusable components, map and chat interfaces, authentication context, and API client implement the current user-facing experience."
+    },
+    {
+      "id": "layer:api",
+      "name": "HTTP And Workflow Handlers",
+      "description": "FastAPI application wiring and feature routers implement signup, donation discovery, connection requests, atomic claims, pickup completion, chat, notifications, and admin operations."
+    },
+    {
+      "id": "layer:shared",
+      "name": "Shared Services And Authentication",
+      "description": "Typed runtime settings, JWT/password utilities, role dependencies, image/email helpers, expiry jobs, and location utilities support the routers."
+    },
+    {
+      "id": "layer:persistence",
+      "name": "Database And Migrations",
+      "description": "SQLAlchemy tables, async sessions, and Alembic migration files persist users, donations, claims, connections, notifications, and chat history."
+    },
+    {
+      "id": "layer:contracts",
+      "name": "API Data Contracts",
+      "description": "Pydantic schemas define validated request fields, serialized responses, nested public profiles, and pagination contracts."
+    },
+    {
+      "id": "layer:legacy-ui",
+      "name": "Legacy Jinja Interface",
+      "description": "Cookie-authenticated page handlers, Jinja templates, and their stylesheet preserve the older server-rendered interface under /pages."
+    },
+    {
+      "id": "layer:tests",
+      "name": "Tests And Quality Exercises",
+      "description": "Isolated SQLite API tests, shared fixtures, pytest configuration, and academic testing/metrics scripts describe and verify expected behavior."
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Project And Study Guides",
+      "description": "Project overview, deployment and interview guides, and academic test-design documents explain the system and its evaluation."
+    },
+    {
+      "id": "layer:infrastructure",
+      "name": "Build And Deployment",
+      "description": "Dependency/runtime configuration, Vite build settings, Docker stages, Compose, CI, deployment settings, and startup/admin-seeding scripts package and launch the application."
+    }
+  ]
+}

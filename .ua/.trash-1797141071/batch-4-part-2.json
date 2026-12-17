@@ -1,0 +1,1024 @@
+{
+  "nodes": [
+    {
+      "id": "file:app/schemas/claim.py",
+      "type": "file",
+      "name": "claim.py",
+      "filePath": "app/schemas/claim.py",
+      "summary": "Separates optional claim notes, future update fields, full claim responses with receiver details, and compact claim summaries. Claim identity and status are controlled by workflow endpoints rather than create input.",
+      "tags": [
+        "validation",
+        "serialization",
+        "claim"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:app/schemas/claim.py:ClaimBase",
+      "type": "class",
+      "name": "ClaimBase",
+      "filePath": "app/schemas/claim.py",
+      "lineRange": [
+        25,
+        30
+      ],
+      "summary": "Shared optional pickup notes bounded to one thousand characters.",
+      "tags": [
+        "validation",
+        "serialization",
+        "claim"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/claim.py:ClaimCreate",
+      "type": "class",
+      "name": "ClaimCreate",
+      "filePath": "app/schemas/claim.py",
+      "lineRange": [
+        34,
+        40
+      ],
+      "summary": "Claim input containing only optional notes; listing and receiver identities are supplied by the path and authentication.",
+      "tags": [
+        "validation",
+        "serialization",
+        "claim"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/claim.py:ClaimUpdate",
+      "type": "class",
+      "name": "ClaimUpdate",
+      "filePath": "app/schemas/claim.py",
+      "lineRange": [
+        44,
+        51
+      ],
+      "summary": "Optional claim status and notes contract reserved for admin or future update usage.",
+      "tags": [
+        "validation",
+        "serialization",
+        "claim"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/claim.py:ClaimRead",
+      "type": "class",
+      "name": "ClaimRead",
+      "filePath": "app/schemas/claim.py",
+      "lineRange": [
+        55,
+        65
+      ],
+      "summary": "Full persisted claim response including listing/receiver IDs, status, time, notes, and optional public receiver profile.",
+      "tags": [
+        "validation",
+        "serialization",
+        "claim"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/claim.py:ClaimSummary",
+      "type": "class",
+      "name": "ClaimSummary",
+      "filePath": "app/schemas/claim.py",
+      "lineRange": [
+        69,
+        77
+      ],
+      "summary": "Compact claim identity, receiver, timestamp, and status for embedding in other responses.",
+      "tags": [
+        "validation",
+        "serialization",
+        "claim"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/schemas/food_listing.py",
+      "type": "file",
+      "name": "food_listing.py",
+      "filePath": "app/schemas/food_listing.py",
+      "summary": "Defines validated donation fields, optional edit fields, full responses with donor details, lightweight listing summaries, and pagination envelopes. The shared base validates pickup-window ordering.",
+      "tags": [
+        "validation",
+        "serialization",
+        "donation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:app/schemas/food_listing.py:FoodListingBase",
+      "type": "class",
+      "name": "FoodListingBase",
+      "filePath": "app/schemas/food_listing.py",
+      "lineRange": [
+        25,
+        51
+      ],
+      "summary": "Shared validated donation fields with a model-level validator that rejects reversed pickup windows.",
+      "tags": [
+        "validation",
+        "serialization",
+        "donation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/food_listing.py:FoodListingCreate",
+      "type": "class",
+      "name": "FoodListingCreate",
+      "filePath": "app/schemas/food_listing.py",
+      "lineRange": [
+        55,
+        61
+      ],
+      "summary": "Creation contract inheriting donation fields while keeping donor identity and status outside client control.",
+      "tags": [
+        "validation",
+        "serialization",
+        "donation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/food_listing.py:FoodListingUpdate",
+      "type": "class",
+      "name": "FoodListingUpdate",
+      "filePath": "app/schemas/food_listing.py",
+      "lineRange": [
+        65,
+        83
+      ],
+      "summary": "Optional donation edit fields excluding status; the router applies only explicitly supplied fields.",
+      "tags": [
+        "validation",
+        "serialization",
+        "donation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/food_listing.py:FoodListingRead",
+      "type": "class",
+      "name": "FoodListingRead",
+      "filePath": "app/schemas/food_listing.py",
+      "lineRange": [
+        87,
+        96
+      ],
+      "summary": "Full listing response adding database ID, donor ID, lifecycle status, timestamp, and optional public donor profile.",
+      "tags": [
+        "validation",
+        "serialization",
+        "donation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/food_listing.py:FoodListingSummary",
+      "type": "class",
+      "name": "FoodListingSummary",
+      "filePath": "app/schemas/food_listing.py",
+      "lineRange": [
+        100,
+        117
+      ],
+      "summary": "Lightweight listing response for discovery with optional computed distance in kilometres.",
+      "tags": [
+        "validation",
+        "serialization",
+        "donation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/food_listing.py:FoodListingListResponse",
+      "type": "class",
+      "name": "FoodListingListResponse",
+      "filePath": "app/schemas/food_listing.py",
+      "lineRange": [
+        121,
+        140
+      ],
+      "summary": "Pagination envelope containing total count, limit, offset, and listing summaries.",
+      "tags": [
+        "validation",
+        "serialization",
+        "donation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/schemas/notification.py",
+      "type": "file",
+      "name": "notification.py",
+      "filePath": "app/schemas/notification.py",
+      "summary": "Defines stored notification responses and internal create/read-state update contracts. Public routes expose listing and marking notifications read, rather than arbitrary client creation.",
+      "tags": [
+        "validation",
+        "serialization",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/notification.py:NotificationRead",
+      "type": "class",
+      "name": "NotificationRead",
+      "filePath": "app/schemas/notification.py",
+      "lineRange": [
+        17,
+        26
+      ],
+      "summary": "Notification response containing owner ID, message, read flag, and creation timestamp.",
+      "tags": [
+        "validation",
+        "serialization",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/notification.py:NotificationCreate",
+      "type": "class",
+      "name": "NotificationCreate",
+      "filePath": "app/schemas/notification.py",
+      "lineRange": [
+        30,
+        38
+      ],
+      "summary": "Internal contract for notification owner and message content.",
+      "tags": [
+        "validation",
+        "serialization",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/notification.py:NotificationUpdate",
+      "type": "class",
+      "name": "NotificationUpdate",
+      "filePath": "app/schemas/notification.py",
+      "lineRange": [
+        42,
+        45
+      ],
+      "summary": "Contract describing an is_read update.",
+      "tags": [
+        "validation",
+        "serialization",
+        "notifications"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/schemas/user.py",
+      "type": "file",
+      "name": "user.py",
+      "filePath": "app/schemas/user.py",
+      "summary": "Defines profile, signup, partial update, authenticated response, and limited public user schemas. Passwords occur only in signup input and password hashes are excluded from responses.",
+      "tags": [
+        "validation",
+        "serialization",
+        "profile"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:app/schemas/user.py:UserBase",
+      "type": "class",
+      "name": "UserBase",
+      "filePath": "app/schemas/user.py",
+      "lineRange": [
+        28,
+        37
+      ],
+      "summary": "Shared validated name, email, role, optional phone, and location fields.",
+      "tags": [
+        "validation",
+        "serialization",
+        "profile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/user.py:UserCreate",
+      "type": "class",
+      "name": "UserCreate",
+      "filePath": "app/schemas/user.py",
+      "lineRange": [
+        41,
+        54
+      ],
+      "summary": "Signup input extending profile data with an eight-to-one-hundred-character plaintext password.",
+      "tags": [
+        "validation",
+        "serialization",
+        "profile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/user.py:UserUpdate",
+      "type": "class",
+      "name": "UserUpdate",
+      "filePath": "app/schemas/user.py",
+      "lineRange": [
+        58,
+        69
+      ],
+      "summary": "Optional profile/location fields plus a verification field in the schema; the profile endpoint applies its own supported-field subset.",
+      "tags": [
+        "validation",
+        "serialization",
+        "profile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/user.py:UserRead",
+      "type": "class",
+      "name": "UserRead",
+      "filePath": "app/schemas/user.py",
+      "lineRange": [
+        73,
+        86
+      ],
+      "summary": "Authenticated profile response adding database identity, verification flag, and timestamp without password hashes.",
+      "tags": [
+        "validation",
+        "serialization",
+        "profile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/user.py:UserPublic",
+      "type": "class",
+      "name": "UserPublic",
+      "filePath": "app/schemas/user.py",
+      "lineRange": [
+        90,
+        100
+      ],
+      "summary": "Limited profile embedded in listings and claims, containing identity, name, role, and optional location.",
+      "tags": [
+        "validation",
+        "serialization",
+        "profile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_edge_cases.py",
+      "type": "file",
+      "name": "test_edge_cases.py",
+      "filePath": "tests/test_edge_cases.py",
+      "summary": "Tests invalid listing quantity, pickup windows and coordinates, expired/malformed JWTs, Haversine calculations, and stale-listing cleanup.",
+      "tags": [
+        "test",
+        "validation",
+        "expiry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_edge_cases.py:test_create_listing_invalid_quantity",
+      "type": "function",
+      "name": "test_create_listing_invalid_quantity",
+      "filePath": "tests/test_edge_cases.py",
+      "lineRange": [
+        34,
+        47
+      ],
+      "summary": "Asserts that a donor's listing request with negative quantity is rejected by validation.",
+      "tags": [
+        "test",
+        "validation",
+        "expiry"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_edge_cases.py:test_create_listing_invalid_pickup_window",
+      "type": "function",
+      "name": "test_create_listing_invalid_pickup_window",
+      "filePath": "tests/test_edge_cases.py",
+      "lineRange": [
+        50,
+        67
+      ],
+      "summary": "Asserts that a pickup window ending before it begins is rejected.",
+      "tags": [
+        "test",
+        "validation",
+        "expiry"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_edge_cases.py:test_create_listing_invalid_coordinates",
+      "type": "function",
+      "name": "test_create_listing_invalid_coordinates",
+      "filePath": "tests/test_edge_cases.py",
+      "lineRange": [
+        70,
+        85
+      ],
+      "summary": "Asserts that out-of-range latitude and longitude are rejected.",
+      "tags": [
+        "test",
+        "validation",
+        "expiry"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_edge_cases.py:test_expired_token_returns_401",
+      "type": "function",
+      "name": "test_expired_token_returns_401",
+      "filePath": "tests/test_edge_cases.py",
+      "lineRange": [
+        88,
+        99
+      ],
+      "summary": "Creates an already-expired JWT and checks that protected profile access returns 401.",
+      "tags": [
+        "test",
+        "validation",
+        "expiry"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_edge_cases.py:test_malformed_token_returns_401",
+      "type": "function",
+      "name": "test_malformed_token_returns_401",
+      "filePath": "tests/test_edge_cases.py",
+      "lineRange": [
+        102,
+        106
+      ],
+      "summary": "Checks that an invalid JWT string is rejected by the protected profile endpoint.",
+      "tags": [
+        "test",
+        "validation",
+        "expiry"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_edge_cases.py:test_haversine_distance_computation",
+      "type": "function",
+      "name": "test_haversine_distance_computation",
+      "filePath": "tests/test_edge_cases.py",
+      "lineRange": [
+        109,
+        121
+      ],
+      "summary": "Checks zero and intercity distances plus radius behavior with near, far, and missing coordinates.",
+      "tags": [
+        "test",
+        "validation",
+        "expiry"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_edge_cases.py:test_expire_stale_listings_background_job",
+      "type": "function",
+      "name": "test_expire_stale_listings_background_job",
+      "filePath": "tests/test_edge_cases.py",
+      "lineRange": [
+        124,
+        150
+      ],
+      "summary": "Persists an expired available listing, runs cleanup, and verifies that its status becomes expired.",
+      "tags": [
+        "test",
+        "validation",
+        "expiry"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimBase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimBase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimCreate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimCreate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimUpdate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimUpdate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimRead",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimSummary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "class:app/schemas/claim.py:ClaimSummary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "file:app/models/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/claim.py",
+      "target": "file:app/schemas/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingBase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingBase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingCreate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingCreate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingUpdate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingUpdate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingRead",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingSummary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingSummary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingListResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "class:app/schemas/food_listing.py:FoodListingListResponse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/food_listing.py",
+      "target": "file:app/schemas/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/notification.py",
+      "target": "class:app/schemas/notification.py:NotificationRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/notification.py",
+      "target": "class:app/schemas/notification.py:NotificationRead",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/notification.py",
+      "target": "class:app/schemas/notification.py:NotificationCreate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/notification.py",
+      "target": "class:app/schemas/notification.py:NotificationCreate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/notification.py",
+      "target": "class:app/schemas/notification.py:NotificationUpdate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/notification.py",
+      "target": "class:app/schemas/notification.py:NotificationUpdate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserBase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserBase",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserCreate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserCreate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserUpdate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserUpdate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserRead",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserRead",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserPublic",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "class:app/schemas/user.py:UserPublic",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/user.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_create_listing_invalid_quantity",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_create_listing_invalid_quantity",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_create_listing_invalid_pickup_window",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_create_listing_invalid_pickup_window",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_create_listing_invalid_coordinates",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_create_listing_invalid_coordinates",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_expired_token_returns_401",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_expired_token_returns_401",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_malformed_token_returns_401",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_malformed_token_returns_401",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_haversine_distance_computation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_haversine_distance_computation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_expire_stale_listings_background_job",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "function:tests/test_edge_cases.py:test_expire_stale_listings_background_job",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/core/utils.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_edge_cases.py",
+      "target": "file:app/routers/listings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:tests/test_edge_cases.py:test_expired_token_returns_401",
+      "target": "function:app/core/security.py:create_access_token",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_edge_cases.py:test_haversine_distance_computation",
+      "target": "function:app/core/utils.py:haversine",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_edge_cases.py:test_haversine_distance_computation",
+      "target": "function:app/core/utils.py:is_within_distance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_edge_cases.py:test_expire_stale_listings_background_job",
+      "target": "class:app/models/food_listing.py:FoodListing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_edge_cases.py:test_expire_stale_listings_background_job",
+      "target": "function:app/routers/listings.py:expire_stale_listings",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:app/schemas/claim.py:ClaimCreate",
+      "target": "class:app/schemas/claim.py:ClaimBase",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:app/schemas/claim.py:ClaimRead",
+      "target": "class:app/schemas/claim.py:ClaimBase",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:app/schemas/food_listing.py:FoodListingCreate",
+      "target": "class:app/schemas/food_listing.py:FoodListingBase",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:app/schemas/food_listing.py:FoodListingRead",
+      "target": "class:app/schemas/food_listing.py:FoodListingBase",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:app/schemas/user.py:UserCreate",
+      "target": "class:app/schemas/user.py:UserBase",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:app/schemas/user.py:UserRead",
+      "target": "class:app/schemas/user.py:UserBase",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    }
+  ]
+}

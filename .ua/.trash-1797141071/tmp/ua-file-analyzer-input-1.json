@@ -1,0 +1,654 @@
+{
+  "projectRoot": "/Users/abhigyankumar/food_waste_redistribution",
+  "batchFiles": [
+    {
+      "path": "app/core/email_service.py",
+      "language": "python",
+      "sizeLines": 206,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/core/notification_service.py",
+      "language": "python",
+      "sizeLines": 82,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/core/scheduler.py",
+      "language": "python",
+      "sizeLines": 214,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/db/base.py",
+      "language": "python",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/models/__init__.py",
+      "language": "python",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/models/chat_message.py",
+      "language": "python",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/models/claim.py",
+      "language": "python",
+      "sizeLines": 109,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/models/connection.py",
+      "language": "python",
+      "sizeLines": 86,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/models/notification.py",
+      "language": "python",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/models/user.py",
+      "language": "python",
+      "sizeLines": 130,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/routers/admin.py",
+      "language": "python",
+      "sizeLines": 278,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/routers/connections.py",
+      "language": "python",
+      "sizeLines": 277,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/schemas/connection.py",
+      "language": "python",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "migrations/env.py",
+      "language": "python",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_admin.py",
+      "language": "python",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_auth.py",
+      "language": "python",
+      "sizeLines": 201,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_chat.py",
+      "language": "python",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_connections.py",
+      "language": "python",
+      "sizeLines": 101,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_listings.py",
+      "language": "python",
+      "sizeLines": 507,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_notifications.py",
+      "language": "python",
+      "sizeLines": 101,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "app/core/email_service.py": [
+      "app/core/config.py"
+    ],
+    "app/core/notification_service.py": [
+      "app/models/notification.py"
+    ],
+    "app/core/scheduler.py": [
+      "app/core/email_service.py",
+      "app/core/notification_service.py",
+      "app/db/database.py",
+      "app/models/food_listing.py",
+      "app/models/notification.py",
+      "app/models/user.py"
+    ],
+    "app/db/base.py": [],
+    "app/models/__init__.py": [
+      "app/models/chat_message.py",
+      "app/models/claim.py",
+      "app/models/connection.py",
+      "app/models/food_listing.py",
+      "app/models/notification.py",
+      "app/models/user.py"
+    ],
+    "app/models/chat_message.py": [
+      "app/db/base.py"
+    ],
+    "app/models/claim.py": [
+      "app/db/base.py"
+    ],
+    "app/models/connection.py": [
+      "app/db/base.py"
+    ],
+    "app/models/notification.py": [
+      "app/db/base.py"
+    ],
+    "app/models/user.py": [
+      "app/db/base.py"
+    ],
+    "app/routers/admin.py": [
+      "app/core/dependencies.py",
+      "app/db/database.py",
+      "app/models/claim.py",
+      "app/models/food_listing.py",
+      "app/models/user.py"
+    ],
+    "app/routers/connections.py": [
+      "app/core/dependencies.py",
+      "app/db/database.py",
+      "app/models/connection.py",
+      "app/models/notification.py",
+      "app/models/user.py",
+      "app/schemas/connection.py"
+    ],
+    "app/schemas/connection.py": [
+      "app/models/connection.py",
+      "app/schemas/user.py"
+    ],
+    "migrations/env.py": [
+      "app/core/config.py",
+      "app/db/base.py",
+      "app/models/__init__.py"
+    ],
+    "tests/test_admin.py": [
+      "app/models/user.py"
+    ],
+    "tests/test_auth.py": [
+      "app/models/user.py"
+    ],
+    "tests/test_chat.py": [
+      "app/models/chat_message.py",
+      "app/models/user.py"
+    ],
+    "tests/test_connections.py": [
+      "app/models/user.py",
+      "tests/test_listings.py"
+    ],
+    "tests/test_listings.py": [
+      "app/models/claim.py",
+      "app/models/connection.py",
+      "app/models/food_listing.py",
+      "app/models/notification.py",
+      "app/models/user.py"
+    ],
+    "tests/test_notifications.py": [
+      "app/core/notification_service.py",
+      "app/models/user.py"
+    ]
+  },
+  "neighborMap": {
+    "app/core/email_service.py": [
+      {
+        "path": "app/core/config.py",
+        "batchIndex": 3,
+        "symbols": [
+          "Settings"
+        ]
+      },
+      {
+        "path": "app/routers/listings.py",
+        "batchIndex": 4,
+        "symbols": [
+          "expire_stale_listings",
+          "get_listing_or_404",
+          "create_listing",
+          "list_listings",
+          "get_new_listing_page",
+          "get_listing",
+          "update_listing",
+          "cancel_listing",
+          "claim_listing",
+          "complete_listing"
+        ]
+      }
+    ],
+    "app/core/notification_service.py": [
+      {
+        "path": "app/routers/listings.py",
+        "batchIndex": 4,
+        "symbols": [
+          "expire_stale_listings",
+          "get_listing_or_404",
+          "create_listing",
+          "list_listings",
+          "get_new_listing_page",
+          "get_listing",
+          "update_listing",
+          "cancel_listing",
+          "claim_listing",
+          "complete_listing"
+        ]
+      }
+    ],
+    "app/core/scheduler.py": [
+      {
+        "path": "app/db/database.py",
+        "batchIndex": 3,
+        "symbols": [
+          "get_db"
+        ]
+      },
+      {
+        "path": "app/models/food_listing.py",
+        "batchIndex": 4,
+        "symbols": [
+          "FoodType",
+          "ListingStatus",
+          "FoodListing"
+        ]
+      },
+      {
+        "path": "tests/conftest.py",
+        "batchIndex": 3,
+        "symbols": [
+          "setup_test_db",
+          "db_session",
+          "mock_external_services",
+          "client",
+          "_create_test_user",
+          "donor_user",
+          "receiver_user",
+          "other_donor_user",
+          "other_receiver_user",
+          "admin_user"
+        ]
+      }
+    ],
+    "app/db/base.py": [
+      {
+        "path": "app/models/food_listing.py",
+        "batchIndex": 4,
+        "symbols": [
+          "FoodType",
+          "ListingStatus",
+          "FoodListing"
+        ]
+      },
+      {
+        "path": "tests/conftest.py",
+        "batchIndex": 3,
+        "symbols": [
+          "setup_test_db",
+          "db_session",
+          "mock_external_services",
+          "client",
+          "_create_test_user",
+          "donor_user",
+          "receiver_user",
+          "other_donor_user",
+          "other_receiver_user",
+          "admin_user"
+        ]
+      }
+    ],
+    "app/models/__init__.py": [
+      {
+        "path": "app/models/food_listing.py",
+        "batchIndex": 4,
+        "symbols": [
+          "FoodType",
+          "ListingStatus",
+          "FoodListing"
+        ]
+      }
+    ],
+    "app/models/chat_message.py": [
+      {
+        "path": "app/routers/chat.py",
+        "batchIndex": 3,
+        "symbols": [
+          "ConnectionManager",
+          "get_chat_history",
+          "websocket_chat_endpoint"
+        ]
+      }
+    ],
+    "app/models/claim.py": [
+      {
+        "path": "app/routers/listings.py",
+        "batchIndex": 4,
+        "symbols": [
+          "expire_stale_listings",
+          "get_listing_or_404",
+          "create_listing",
+          "list_listings",
+          "get_new_listing_page",
+          "get_listing",
+          "update_listing",
+          "cancel_listing",
+          "claim_listing",
+          "complete_listing"
+        ]
+      },
+      {
+        "path": "app/routers/pages.py",
+        "batchIndex": 3,
+        "symbols": [
+          "_set_auth_cookie",
+          "_get_current_user_from_cookie",
+          "_fetch_user",
+          "_require_login",
+          "landing_page",
+          "signup_page",
+          "login_page",
+          "login_submit",
+          "logout",
+          "donor_dashboard",
+          "browse_listings",
+          "listing_detail",
+          "notifications_page"
+        ]
+      },
+      {
+        "path": "app/schemas/claim.py",
+        "batchIndex": 4,
+        "symbols": [
+          "ClaimBase",
+          "ClaimCreate",
+          "ClaimUpdate",
+          "ClaimRead",
+          "ClaimSummary"
+        ]
+      }
+    ],
+    "app/models/connection.py": [
+      {
+        "path": "app/routers/chat.py",
+        "batchIndex": 3,
+        "symbols": [
+          "ConnectionManager",
+          "get_chat_history",
+          "websocket_chat_endpoint"
+        ]
+      },
+      {
+        "path": "app/routers/listings.py",
+        "batchIndex": 4,
+        "symbols": [
+          "expire_stale_listings",
+          "get_listing_or_404",
+          "create_listing",
+          "list_listings",
+          "get_new_listing_page",
+          "get_listing",
+          "update_listing",
+          "cancel_listing",
+          "claim_listing",
+          "complete_listing"
+        ]
+      }
+    ],
+    "app/models/notification.py": [
+      {
+        "path": "app/routers/notifications.py",
+        "batchIndex": 3,
+        "symbols": [
+          "list_notifications",
+          "mark_notification_read"
+        ]
+      },
+      {
+        "path": "app/routers/pages.py",
+        "batchIndex": 3,
+        "symbols": [
+          "_set_auth_cookie",
+          "_get_current_user_from_cookie",
+          "_fetch_user",
+          "_require_login",
+          "landing_page",
+          "signup_page",
+          "login_page",
+          "login_submit",
+          "logout",
+          "donor_dashboard",
+          "browse_listings",
+          "listing_detail",
+          "notifications_page"
+        ]
+      }
+    ],
+    "app/models/user.py": [
+      {
+        "path": "app/core/dependencies.py",
+        "batchIndex": 3,
+        "symbols": [
+          "get_current_user",
+          "require_role"
+        ]
+      },
+      {
+        "path": "app/routers/auth.py",
+        "batchIndex": 3,
+        "symbols": [
+          "signup",
+          "login",
+          "get_me",
+          "update_me"
+        ]
+      },
+      {
+        "path": "app/routers/chat.py",
+        "batchIndex": 3,
+        "symbols": [
+          "ConnectionManager",
+          "get_chat_history",
+          "websocket_chat_endpoint"
+        ]
+      },
+      {
+        "path": "app/routers/listings.py",
+        "batchIndex": 4,
+        "symbols": [
+          "expire_stale_listings",
+          "get_listing_or_404",
+          "create_listing",
+          "list_listings",
+          "get_new_listing_page",
+          "get_listing",
+          "update_listing",
+          "cancel_listing",
+          "claim_listing",
+          "complete_listing"
+        ]
+      },
+      {
+        "path": "app/routers/pages.py",
+        "batchIndex": 3,
+        "symbols": [
+          "_set_auth_cookie",
+          "_get_current_user_from_cookie",
+          "_fetch_user",
+          "_require_login",
+          "landing_page",
+          "signup_page",
+          "login_page",
+          "login_submit",
+          "logout",
+          "donor_dashboard",
+          "browse_listings",
+          "listing_detail",
+          "notifications_page"
+        ]
+      },
+      {
+        "path": "app/schemas/user.py",
+        "batchIndex": 4,
+        "symbols": [
+          "UserBase",
+          "UserCreate",
+          "UserUpdate",
+          "UserRead",
+          "UserPublic"
+        ]
+      },
+      {
+        "path": "scripts/seed_admin.py",
+        "batchIndex": 3,
+        "symbols": [
+          "seed_admin"
+        ]
+      },
+      {
+        "path": "tests/conftest.py",
+        "batchIndex": 3,
+        "symbols": [
+          "setup_test_db",
+          "db_session",
+          "mock_external_services",
+          "client",
+          "_create_test_user",
+          "donor_user",
+          "receiver_user",
+          "other_donor_user",
+          "other_receiver_user",
+          "admin_user"
+        ]
+      },
+      {
+        "path": "tests/test_edge_cases.py",
+        "batchIndex": 4,
+        "symbols": [
+          "test_create_listing_invalid_quantity",
+          "test_create_listing_invalid_pickup_window",
+          "test_create_listing_invalid_coordinates",
+          "test_expired_token_returns_401",
+          "test_malformed_token_returns_401",
+          "test_haversine_distance_computation",
+          "test_expire_stale_listings_background_job"
+        ]
+      }
+    ],
+    "app/routers/admin.py": [
+      {
+        "path": "app/core/dependencies.py",
+        "batchIndex": 3,
+        "symbols": [
+          "get_current_user",
+          "require_role"
+        ]
+      },
+      {
+        "path": "app/db/database.py",
+        "batchIndex": 3,
+        "symbols": [
+          "get_db"
+        ]
+      },
+      {
+        "path": "app/models/food_listing.py",
+        "batchIndex": 4,
+        "symbols": [
+          "FoodType",
+          "ListingStatus",
+          "FoodListing"
+        ]
+      },
+      {
+        "path": "app/main.py",
+        "batchIndex": 3,
+        "symbols": [
+          "lifespan",
+          "health_check"
+        ]
+      }
+    ],
+    "app/routers/connections.py": [
+      {
+        "path": "app/core/dependencies.py",
+        "batchIndex": 3,
+        "symbols": [
+          "get_current_user",
+          "require_role"
+        ]
+      },
+      {
+        "path": "app/db/database.py",
+        "batchIndex": 3,
+        "symbols": [
+          "get_db"
+        ]
+      },
+      {
+        "path": "app/main.py",
+        "batchIndex": 3,
+        "symbols": [
+          "lifespan",
+          "health_check"
+        ]
+      }
+    ],
+    "app/schemas/connection.py": [
+      {
+        "path": "app/schemas/user.py",
+        "batchIndex": 4,
+        "symbols": [
+          "UserBase",
+          "UserCreate",
+          "UserUpdate",
+          "UserRead",
+          "UserPublic"
+        ]
+      },
+      {
+        "path": "app/schemas/__init__.py",
+        "batchIndex": 4,
+        "symbols": []
+      }
+    ],
+    "migrations/env.py": [
+      {
+        "path": "app/core/config.py",
+        "batchIndex": 3,
+        "symbols": [
+          "Settings"
+        ]
+      }
+    ],
+    "tests/test_listings.py": [
+      {
+        "path": "app/models/food_listing.py",
+        "batchIndex": 4,
+        "symbols": [
+          "FoodType",
+          "ListingStatus",
+          "FoodListing"
+        ]
+      }
+    ]
+  }
+}

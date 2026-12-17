@@ -1,0 +1,16 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "tagsRefined": 30,
+  "notes": [
+    "All 120 scan inventory paths have file-level nodes; no unscanned paths occur in the assembled graph.",
+    "All 172 importMap relationships have corresponding imports edges; no import recovery or dangling-edge drops were needed.",
+    "All nodes have required fields, valid complexity and line ranges; no duplicate IDs, self edges, or dangling references found.",
+    "Refined 30 under-specified tag lists, including replacing the incorrect python tag on the JavaScript Vite configuration.",
+    "The graph is a learning-oriented static/semantic map; call edges are selective rather than an exhaustive runtime call graph."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "id": "pipeline:.github/workflows/tests.yml",
+      "type": "pipeline",
+      "name": "tests.yml",
+      "filePath": ".github/workflows/tests.yml",
+      "summary": "Defines CI tests on pushes and pull requests and a Render deploy-hook job after successful main/master pushes. The unquoted SQLite URL causes the bundled YAML parser to fall back to regex extraction.",
+      "tags": [
+        "infrastructure",
+        "deployment"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "pipeline:.github/workflows/tests.yml",
+      "target": "file:tests/conftest.py",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/tests.yml",
+      "target": "service:Dockerfile",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

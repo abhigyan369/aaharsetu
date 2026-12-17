@@ -1,0 +1,209 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 2,
+  "filesSkipped": [
+    ".dockerignore"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 2,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": "Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 67,
+      "nonEmptyLines": 50,
+      "services": [
+        {
+          "name": "frontend-builder",
+          "image": "node:18-alpine",
+          "ports": [],
+          "startLine": 12,
+          "endLine": 21
+        },
+        {
+          "name": "py-builder",
+          "image": "python:3.12-slim",
+          "ports": [],
+          "startLine": 22,
+          "endLine": 38
+        },
+        {
+          "name": "runner",
+          "image": "python:3.12-slim",
+          "ports": [
+            8000
+          ],
+          "startLine": 39,
+          "endLine": 68
+        }
+      ],
+      "steps": [
+        {
+          "name": "FROM node:18-alpine AS frontend-builder",
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "WORKDIR /frontend",
+          "startLine": 13,
+          "endLine": 13
+        },
+        {
+          "name": "COPY frontend/package*.json ./",
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "RUN npm ci || npm install",
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "COPY frontend/ ./",
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "RUN npm run build",
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "FROM python:3.12-slim AS py-builder",
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "ENV PYTHONDONTWRITEBYTECODE=1 \\",
+          "startLine": 24,
+          "endLine": 24
+        },
+        {
+          "name": "WORKDIR /build",
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "name": "RUN python -m venv /opt/venv",
+          "startLine": 29,
+          "endLine": 29
+        },
+        {
+          "name": "ENV PATH=\"/opt/venv/bin:$PATH\"",
+          "startLine": 30,
+          "endLine": 30
+        },
+        {
+          "name": "COPY requirements.txt .",
+          "startLine": 32,
+          "endLine": 32
+        },
+        {
+          "name": "RUN pip install --no-cache-dir --upgrade pip && \\",
+          "startLine": 33,
+          "endLine": 33
+        },
+        {
+          "name": "FROM python:3.12-slim AS runner",
+          "startLine": 39,
+          "endLine": 39
+        },
+        {
+          "name": "ENV PYTHONDONTWRITEBYTECODE=1 \\",
+          "startLine": 41,
+          "endLine": 41
+        },
+        {
+          "name": "RUN groupadd -g 10001 appgroup && \\",
+          "startLine": 46,
+          "endLine": 46
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 49,
+          "endLine": 49
+        },
+        {
+          "name": "COPY --from=py-builder /opt/venv /opt/venv",
+          "startLine": 52,
+          "endLine": 52
+        },
+        {
+          "name": "COPY --chown=appuser:appgroup . /app",
+          "startLine": 55,
+          "endLine": 55
+        },
+        {
+          "name": "COPY --from=frontend-builder --chown=appuser:appgroup /frontend/d",
+          "startLine": 58,
+          "endLine": 58
+        },
+        {
+          "name": "RUN chmod +x /app/scripts/start.sh",
+          "startLine": 61,
+          "endLine": 61
+        },
+        {
+          "name": "USER appuser",
+          "startLine": 63,
+          "endLine": 63
+        },
+        {
+          "name": "EXPOSE 8000",
+          "startLine": 65,
+          "endLine": 65
+        },
+        {
+          "name": "CMD [\"/app/scripts/start.sh\"]",
+          "startLine": 67,
+          "endLine": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 3,
+        "stepCount": 24
+      }
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 69,
+      "nonEmptyLines": 66,
+      "sections": [
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 15
+        },
+        {
+          "heading": "volumes",
+          "level": 1,
+          "line": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    }
+  ]
+}

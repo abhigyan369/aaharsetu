@@ -1,0 +1,188 @@
+[
+  {
+    "id": "layer:react",
+    "name": "React Application",
+    "description": "React pages, reusable components, map and chat interfaces, authentication context, and API client implement the current user-facing experience.",
+    "nodeIds": [
+      "file:frontend/index.html",
+      "file:frontend/src/App.jsx",
+      "file:frontend/src/components/Chat/UnifiedChatWidget.css",
+      "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "file:frontend/src/components/Connections/ConnectionsModal.css",
+      "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "file:frontend/src/components/DonationMapView.jsx",
+      "file:frontend/src/components/FaqSection.jsx",
+      "file:frontend/src/components/Footer.css",
+      "file:frontend/src/components/Footer.jsx",
+      "file:frontend/src/components/LocationPickerModal.jsx",
+      "file:frontend/src/components/Navbar.css",
+      "file:frontend/src/components/Navbar.jsx",
+      "file:frontend/src/components/ProtectedRoute.jsx",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/index.css",
+      "file:frontend/src/main.jsx",
+      "file:frontend/src/pages/AdminDashboardPage.jsx",
+      "file:frontend/src/pages/BrowsePage.jsx",
+      "file:frontend/src/pages/CreateListingPage.jsx",
+      "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "file:frontend/src/pages/HomePage.jsx",
+      "file:frontend/src/pages/ListingDetailPage.jsx",
+      "file:frontend/src/pages/LoginPage.jsx",
+      "file:frontend/src/pages/SignupPage.jsx",
+      "file:frontend/src/services/api.js"
+    ]
+  },
+  {
+    "id": "layer:api",
+    "name": "HTTP And Workflow Handlers",
+    "description": "FastAPI application wiring and feature routers implement signup, donation discovery, connection requests, atomic claims, pickup completion, chat, notifications, and admin operations.",
+    "nodeIds": [
+      "file:app/__init__.py",
+      "file:app/main.py",
+      "file:app/routers/__init__.py",
+      "file:app/routers/admin.py",
+      "file:app/routers/auth.py",
+      "file:app/routers/chat.py",
+      "file:app/routers/connections.py",
+      "file:app/routers/listings.py",
+      "file:app/routers/notifications.py",
+      "file:main.py"
+    ]
+  },
+  {
+    "id": "layer:shared",
+    "name": "Shared Services And Authentication",
+    "description": "Typed runtime settings, JWT/password utilities, role dependencies, image/email helpers, expiry jobs, and location utilities support the routers.",
+    "nodeIds": [
+      "file:app/core/__init__.py",
+      "file:app/core/cloudinary_service.py",
+      "file:app/core/config.py",
+      "file:app/core/dependencies.py",
+      "file:app/core/email_service.py",
+      "file:app/core/notification_service.py",
+      "file:app/core/scheduler.py",
+      "file:app/core/security.py",
+      "file:app/core/utils.py"
+    ]
+  },
+  {
+    "id": "layer:persistence",
+    "name": "Database And Migrations",
+    "description": "SQLAlchemy tables, async sessions, and Alembic migration files persist users, donations, claims, connections, notifications, and chat history.",
+    "nodeIds": [
+      "config:alembic.ini",
+      "file:app/db/__init__.py",
+      "file:app/db/base.py",
+      "file:app/db/database.py",
+      "file:app/models/__init__.py",
+      "file:app/models/chat_message.py",
+      "file:app/models/claim.py",
+      "file:app/models/connection.py",
+      "file:app/models/food_listing.py",
+      "file:app/models/notification.py",
+      "file:app/models/user.py",
+      "file:migrations/README",
+      "file:migrations/env.py",
+      "file:migrations/script.py.mako",
+      "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py"
+    ]
+  },
+  {
+    "id": "layer:contracts",
+    "name": "API Data Contracts",
+    "description": "Pydantic schemas define validated request fields, serialized responses, nested public profiles, and pagination contracts.",
+    "nodeIds": [
+      "file:app/schemas/__init__.py",
+      "file:app/schemas/chat.py",
+      "file:app/schemas/claim.py",
+      "file:app/schemas/connection.py",
+      "file:app/schemas/food_listing.py",
+      "file:app/schemas/notification.py",
+      "file:app/schemas/token.py",
+      "file:app/schemas/user.py"
+    ]
+  },
+  {
+    "id": "layer:legacy-ui",
+    "name": "Legacy Jinja Interface",
+    "description": "Cookie-authenticated page handlers, Jinja templates, and their stylesheet preserve the older server-rendered interface under /pages.",
+    "nodeIds": [
+      "file:app/routers/pages.py",
+      "file:app/static/css/main.css",
+      "file:app/templates/admin/dashboard.html",
+      "file:app/templates/auth/login.html",
+      "file:app/templates/auth/signup.html",
+      "file:app/templates/base.html",
+      "file:app/templates/browse.html",
+      "file:app/templates/donor/dashboard.html",
+      "file:app/templates/errors/404.html",
+      "file:app/templates/index.html",
+      "file:app/templates/listing_detail.html",
+      "file:app/templates/notifications.html"
+    ]
+  },
+  {
+    "id": "layer:tests",
+    "name": "Tests And Quality Exercises",
+    "description": "Isolated SQLite API tests, shared fixtures, pytest configuration, and academic testing/metrics scripts describe and verify expected behavior.",
+    "nodeIds": [
+      "config:pytest.ini",
+      "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "file:scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "file:tests/conftest.py",
+      "file:tests/test_admin.py",
+      "file:tests/test_auth.py",
+      "file:tests/test_chat.py",
+      "file:tests/test_connections.py",
+      "file:tests/test_edge_cases.py",
+      "file:tests/test_health.py",
+      "file:tests/test_listings.py",
+      "file:tests/test_notifications.py"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Project And Study Guides",
+    "description": "Project overview, deployment and interview guides, and academic test-design documents explain the system and its evaluation.",
+    "nodeIds": [
+      "document:DEPLOYMENT.md",
+      "document:INTERVIEW_QUESTIONS.md",
+      "document:README.md",
+      "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+      "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "document:scripts/stqa_labs/ieee829_test_plan.md"
+    ]
+  },
+  {
+    "id": "layer:infrastructure",
+    "name": "Build And Deployment",
+    "description": "Dependency/runtime configuration, Vite build settings, Docker stages, Compose, CI, deployment settings, and startup/admin-seeding scripts package and launch the application.",
+    "nodeIds": [
+      "config:.env.example",
+      "config:frontend/package.json",
+      "config:pyproject.toml",
+      "config:render.yaml",
+      "document:requirements.txt",
+      "file:.python-version",
+      "file:frontend/vite.config.js",
+      "file:scripts/__init__.py",
+      "file:scripts/seed_admin.py",
+      "file:scripts/start.sh",
+      "pipeline:.github/workflows/tests.yml",
+      "service:.dockerignore",
+      "service:Dockerfile",
+      "service:Dockerfile:frontend-builder",
+      "service:Dockerfile:py-builder",
+      "service:Dockerfile:runner",
+      "service:docker-compose.yml"
+    ]
+  }
+]

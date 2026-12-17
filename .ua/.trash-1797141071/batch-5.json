@@ -1,0 +1,149 @@
+{
+  "nodes": [
+    {
+      "id": "service:.dockerignore",
+      "type": "service",
+      "name": ".dockerignore",
+      "filePath": ".dockerignore",
+      "summary": "Controls the Docker build context by excluding Git metadata, local secrets, Python environments, caches, and documentation.",
+      "tags": [
+        "infrastructure",
+        "deployment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "Dockerfile",
+      "summary": "Builds the React frontend and Python virtual environment in separate stages, then assembles a non-root FastAPI runtime that runs the startup script.",
+      "tags": [
+        "infrastructure",
+        "deployment"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:Dockerfile:frontend-builder",
+      "type": "service",
+      "name": "frontend-builder",
+      "filePath": "Dockerfile",
+      "lineRange": [
+        12,
+        21
+      ],
+      "summary": "Compiles the React frontend with Node and copies its built assets into the runtime image.",
+      "tags": [
+        "containerization",
+        "deployment",
+        "build-stage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:Dockerfile:py-builder",
+      "type": "service",
+      "name": "py-builder",
+      "filePath": "Dockerfile",
+      "lineRange": [
+        22,
+        38
+      ],
+      "summary": "Creates and installs the Python virtual environment that is copied into the runtime image.",
+      "tags": [
+        "containerization",
+        "deployment",
+        "build-stage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:Dockerfile:runner",
+      "type": "service",
+      "name": "runner",
+      "filePath": "Dockerfile",
+      "lineRange": [
+        39,
+        67
+      ],
+      "summary": "Runs the built frontend and Python backend as appuser through the database/migration startup script.",
+      "tags": [
+        "containerization",
+        "deployment",
+        "build-stage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:docker-compose.yml",
+      "type": "service",
+      "name": "docker-compose.yml",
+      "filePath": "docker-compose.yml",
+      "summary": "Starts PostgreSQL 16 with a persistent volume and health check, then builds the application and runs migrations before a reload-enabled Uvicorn server.",
+      "tags": [
+        "infrastructure",
+        "deployment"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "service:Dockerfile",
+      "target": "service:Dockerfile:frontend-builder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "service:Dockerfile:py-builder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "service:Dockerfile:runner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:app/main.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:frontend/src/main.jsx",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:scripts/start.sh",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "service:Dockerfile",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "file:app/db/database.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

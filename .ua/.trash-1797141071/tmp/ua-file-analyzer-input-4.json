@@ -1,0 +1,114 @@
+{
+  "projectRoot": "/Users/abhigyankumar/food_waste_redistribution",
+  "batchFiles": [
+    {
+      "path": "app/core/cloudinary_service.py",
+      "language": "python",
+      "sizeLines": 239,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/core/utils.py",
+      "language": "python",
+      "sizeLines": 146,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/models/food_listing.py",
+      "language": "python",
+      "sizeLines": 145,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/routers/listings.py",
+      "language": "python",
+      "sizeLines": 768,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/schemas/__init__.py",
+      "language": "python",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/schemas/claim.py",
+      "language": "python",
+      "sizeLines": 77,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/schemas/food_listing.py",
+      "language": "python",
+      "sizeLines": 140,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/schemas/notification.py",
+      "language": "python",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/schemas/user.py",
+      "language": "python",
+      "sizeLines": 100,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_edge_cases.py",
+      "language": "python",
+      "sizeLines": 150,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "app/core/cloudinary_service.py": [
+      "app/core/config.py"
+    ],
+    "app/core/utils.py": [],
+    "app/models/food_listing.py": [
+      "app/db/base.py"
+    ],
+    "app/routers/listings.py": [
+      "app/core/cloudinary_service.py",
+      "app/core/dependencies.py",
+      "app/core/email_service.py",
+      "app/core/notification_service.py",
+      "app/core/utils.py",
+      "app/db/database.py",
+      "app/models/claim.py",
+      "app/models/connection.py",
+      "app/models/food_listing.py",
+      "app/models/user.py",
+      "app/schemas/claim.py",
+      "app/schemas/food_listing.py"
+    ],
+    "app/schemas/__init__.py": [
+      "app/schemas/claim.py",
+      "app/schemas/connection.py",
+      "app/schemas/food_listing.py",
+      "app/schemas/notification.py",
+      "app/schemas/user.py"
+    ],
+    "app/schemas/claim.py": [
+      "app/models/claim.py",
+      "app/schemas/user.py"
+    ],
+    "app/schemas/food_listing.py": [
+      "app/models/food_listing.py",
+      "app/schemas/user.py"
+    ],
+    "app/schemas/notification.py": [],
+    "app/schemas/user.py": [
+      "app/models/user.py"
+    ],
+    "tests/test_edge_cases.py": [
+      "app/core/security.py",
+      "app/core/utils.py",
+      "app/models/food_listing.py",
+      "app/models/user.py",
+      "app/routers/listings.py"
+    ]
+  }
+}

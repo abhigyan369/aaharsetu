@@ -1,0 +1,1804 @@
+{
+  "nodes": [
+    {
+      "id": "file:tests/test_admin.py",
+      "type": "file",
+      "name": "test_admin.py",
+      "filePath": "tests/test_admin.py",
+      "summary": "Checks admin analytics access and dashboard responses for admins, donors, receivers, and unauthenticated clients.",
+      "tags": [
+        "test",
+        "analytics",
+        "authorization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_admin.py:test_admin_stats_as_admin",
+      "type": "function",
+      "name": "test_admin_stats_as_admin",
+      "filePath": "tests/test_admin.py",
+      "lineRange": [
+        21,
+        38
+      ],
+      "summary": "Verifies an authenticated admin can retrieve platform metric keys and chart arrays.",
+      "tags": [
+        "test",
+        "analytics",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_admin.py:test_admin_stats_as_donor_forbidden",
+      "type": "function",
+      "name": "test_admin_stats_as_donor_forbidden",
+      "filePath": "tests/test_admin.py",
+      "lineRange": [
+        41,
+        48
+      ],
+      "summary": "Verifies a donor receives 403 when requesting admin-only platform statistics.",
+      "tags": [
+        "test",
+        "analytics",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_admin.py:test_admin_stats_unauthenticated",
+      "type": "function",
+      "name": "test_admin_stats_unauthenticated",
+      "filePath": "tests/test_admin.py",
+      "lineRange": [
+        51,
+        54
+      ],
+      "summary": "Verifies an unauthenticated statistics request receives 401.",
+      "tags": [
+        "test",
+        "analytics",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_admin.py:test_admin_dashboard_html_as_admin",
+      "type": "function",
+      "name": "test_admin_dashboard_html_as_admin",
+      "filePath": "tests/test_admin.py",
+      "lineRange": [
+        57,
+        67
+      ],
+      "summary": "Verifies an authenticated admin can load the analytics dashboard response.",
+      "tags": [
+        "test",
+        "analytics",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_admin.py:test_admin_dashboard_html_as_receiver_forbidden",
+      "type": "function",
+      "name": "test_admin_dashboard_html_as_receiver_forbidden",
+      "filePath": "tests/test_admin.py",
+      "lineRange": [
+        70,
+        78
+      ],
+      "summary": "Verifies a receiver cannot load the admin dashboard.",
+      "tags": [
+        "test",
+        "analytics",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_auth.py",
+      "type": "file",
+      "name": "test_auth.py",
+      "filePath": "tests/test_auth.py",
+      "summary": "Exercises donor/receiver registration, duplicate email and admin-signup rejection, password login, and authenticated profile retrieval using valid and invalid tokens.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_signup_donor_success",
+      "type": "function",
+      "name": "test_signup_donor_success",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        33,
+        60
+      ],
+      "summary": "Registers a donor and checks the returned public profile and persisted password hash.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_signup_receiver_success",
+      "type": "function",
+      "name": "test_signup_receiver_success",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        63,
+        75
+      ],
+      "summary": "Registers a receiver and verifies the returned account role and identity.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_signup_duplicate_email",
+      "type": "function",
+      "name": "test_signup_duplicate_email",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        78,
+        92
+      ],
+      "summary": "Checks that registering an existing email address is rejected.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_signup_admin_blocked",
+      "type": "function",
+      "name": "test_signup_admin_blocked",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        95,
+        105
+      ],
+      "summary": "Checks that public signup cannot create an admin account.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_signup_validation_error",
+      "type": "function",
+      "name": "test_signup_validation_error",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        108,
+        116
+      ],
+      "summary": "Checks invalid signup input produces a validation error response.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_login_success",
+      "type": "function",
+      "name": "test_login_success",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        120,
+        139
+      ],
+      "summary": "Posts valid form credentials and checks that login returns access and refresh tokens.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_login_wrong_password",
+      "type": "function",
+      "name": "test_login_wrong_password",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        142,
+        157
+      ],
+      "summary": "Checks that a known email with an incorrect password receives 401.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_login_nonexistent_user",
+      "type": "function",
+      "name": "test_login_nonexistent_user",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        160,
+        170
+      ],
+      "summary": "Checks login for an unknown email receives the same unauthorized status.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_get_me_unauthenticated",
+      "type": "function",
+      "name": "test_get_me_unauthenticated",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        174,
+        178
+      ],
+      "summary": "Checks profile retrieval without credentials receives 401.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_get_me_invalid_token",
+      "type": "function",
+      "name": "test_get_me_invalid_token",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        181,
+        185
+      ],
+      "summary": "Checks profile retrieval with a malformed access token receives 401.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_auth.py:test_get_me_success",
+      "type": "function",
+      "name": "test_get_me_success",
+      "filePath": "tests/test_auth.py",
+      "lineRange": [
+        188,
+        201
+      ],
+      "summary": "Checks a valid token returns the matching donor’s public profile without the password hash.",
+      "tags": [
+        "test",
+        "authentication",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_chat.py",
+      "type": "file",
+      "name": "test_chat.py",
+      "filePath": "tests/test_chat.py",
+      "summary": "Checks REST chat history for empty channels and persisted messages with sender profile information. These tests do not validate WebSocket behavior or private-channel authorization.",
+      "tags": [
+        "test",
+        "chat",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_chat.py:test_get_chat_history_empty",
+      "type": "function",
+      "name": "test_get_chat_history_empty",
+      "filePath": "tests/test_chat.py",
+      "lineRange": [
+        15,
+        21
+      ],
+      "summary": "Checks an empty chat history request succeeds with an empty message array.",
+      "tags": [
+        "test",
+        "chat",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_chat.py:test_get_chat_history_with_messages",
+      "type": "function",
+      "name": "test_get_chat_history_with_messages",
+      "filePath": "tests/test_chat.py",
+      "lineRange": [
+        25,
+        46
+      ],
+      "summary": "Persists a chat message and checks history includes its sender profile and message content.",
+      "tags": [
+        "test",
+        "chat",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_connections.py",
+      "type": "file",
+      "name": "test_connections.py",
+      "filePath": "tests/test_connections.py",
+      "summary": "Tests the connection request, perspective-specific pending status, and acceptance flow; also verifies that claiming without an accepted donor connection returns 403.",
+      "tags": [
+        "test",
+        "connections",
+        "claims"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_connections.py:test_connection_workflow_success",
+      "type": "function",
+      "name": "test_connection_workflow_success",
+      "filePath": "tests/test_connections.py",
+      "lineRange": [
+        20,
+        76
+      ],
+      "summary": "Exercises receiver request creation, pending status from both perspectives, donor acceptance, and accepted status retrieval.",
+      "tags": [
+        "test",
+        "connections",
+        "claims"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_connections.py:test_claim_food_without_connection_returns_403",
+      "type": "function",
+      "name": "test_claim_food_without_connection_returns_403",
+      "filePath": "tests/test_connections.py",
+      "lineRange": [
+        80,
+        100
+      ],
+      "summary": "Creates food and verifies a receiver without an accepted donor connection cannot claim it.",
+      "tags": [
+        "test",
+        "connections",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_listings.py",
+      "type": "file",
+      "name": "test_listings.py",
+      "filePath": "tests/test_listings.py",
+      "summary": "Exercises food creation, filtering, geographic lookup, claims, ownership guards, soft cancellation, and pickup completion. Its duplicate-claim scenario sends successive requests rather than proving concurrent PostgreSQL row-lock behavior.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/test_listings.py:_create_accepted_connection",
+      "type": "function",
+      "name": "_create_accepted_connection",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        49,
+        59
+      ],
+      "summary": "Creates and commits an accepted donor–receiver connection so listing lifecycle tests satisfy the claim prerequisite.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "function",
+      "name": "_create_sample_listing",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        64,
+        94
+      ],
+      "summary": "Posts multipart sample donation data through the test client and returns the created listing JSON for lifecycle scenarios.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_create_listing_donor_success",
+      "type": "function",
+      "name": "test_create_listing_donor_success",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        98,
+        111
+      ],
+      "summary": "Checks an authenticated donor creates a donation with an available state and matching fields.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_create_listing_rejected_for_receiver",
+      "type": "function",
+      "name": "test_create_listing_rejected_for_receiver",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        114,
+        128
+      ],
+      "summary": "Checks that a receiver cannot publish a donor-only food listing.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_create_listing_unauthenticated",
+      "type": "function",
+      "name": "test_create_listing_unauthenticated",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        131,
+        140
+      ],
+      "summary": "Checks anonymous creation is rejected before a listing is created.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_list_listings_public",
+      "type": "function",
+      "name": "test_list_listings_public",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        144,
+        159
+      ],
+      "summary": "Creates sample food and checks unauthenticated listing discovery returns paginated records.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_list_listings_filter_food_type_and_status",
+      "type": "function",
+      "name": "test_list_listings_filter_food_type_and_status",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        162,
+        176
+      ],
+      "summary": "Checks food category and listing state filters return matching donations.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_list_listings_proximity_filter",
+      "type": "function",
+      "name": "test_list_listings_proximity_filter",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        179,
+        202
+      ],
+      "summary": "Creates donations at different locations and checks geographic radius lookup returns the nearby item.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_get_listing_by_id_success",
+      "type": "function",
+      "name": "test_get_listing_by_id_success",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        205,
+        219
+      ],
+      "summary": "Checks a created listing can be retrieved with matching donation details.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_get_listing_not_found",
+      "type": "function",
+      "name": "test_get_listing_not_found",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        222,
+        226
+      ],
+      "summary": "Checks requesting an absent listing ID returns 404.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_claim_listing_receiver_success",
+      "type": "function",
+      "name": "test_claim_listing_receiver_success",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        230,
+        273
+      ],
+      "summary": "Creates an accepted connection, claims available food, checks the listing state change, and verifies a donor notification.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_claim_listing_prevent_double_claim",
+      "type": "function",
+      "name": "test_claim_listing_prevent_double_claim",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        276,
+        310
+      ],
+      "summary": "Issues successive claims from two connected receivers and checks the second request receives 409 after the first succeeds.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_claim_listing_rejected_for_donor",
+      "type": "function",
+      "name": "test_claim_listing_rejected_for_donor",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        313,
+        326
+      ],
+      "summary": "Checks donors cannot invoke the receiver-only claim endpoint.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_update_listing_owner_donor_success",
+      "type": "function",
+      "name": "test_update_listing_owner_donor_success",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        330,
+        347
+      ],
+      "summary": "Checks a donor can update their own available listing.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_update_listing_forbidden_for_other_donor",
+      "type": "function",
+      "name": "test_update_listing_forbidden_for_other_donor",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        350,
+        367
+      ],
+      "summary": "Checks another donor cannot edit a listing they do not own.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_update_listing_forbidden_when_claimed",
+      "type": "function",
+      "name": "test_update_listing_forbidden_when_claimed",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        370,
+        398
+      ],
+      "summary": "Claims food and checks subsequent editing is rejected by its state guard.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_cancel_listing_soft_delete",
+      "type": "function",
+      "name": "test_cancel_listing_soft_delete",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        401,
+        415
+      ],
+      "summary": "Checks cancellation preserves the listing record while changing its status to cancelled.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_cancel_listing_forbidden_for_other_donor",
+      "type": "function",
+      "name": "test_cancel_listing_forbidden_for_other_donor",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        418,
+        430
+      ],
+      "summary": "Checks cancellation rejects a donor who does not own the listing.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_complete_listing_by_donor",
+      "type": "function",
+      "name": "test_complete_listing_by_donor",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        434,
+        459
+      ],
+      "summary": "Claims food then checks its owning donor can mark the reservation completed and listing picked_up.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_complete_listing_by_receiver",
+      "type": "function",
+      "name": "test_complete_listing_by_receiver",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        462,
+        482
+      ],
+      "summary": "Claims food then checks its claiming receiver can complete pickup.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_listings.py:test_complete_listing_unauthorized_user",
+      "type": "function",
+      "name": "test_complete_listing_unauthorized_user",
+      "filePath": "tests/test_listings.py",
+      "lineRange": [
+        485,
+        506
+      ],
+      "summary": "Checks an unrelated donor cannot complete another donor’s claimed listing.",
+      "tags": [
+        "test",
+        "listings",
+        "claims"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_notifications.py",
+      "type": "file",
+      "name": "test_notifications.py",
+      "filePath": "tests/test_notifications.py",
+      "summary": "Checks user-scoped notification lists, unread filtering, marking notifications read, and rejection when another user attempts to read a notification.",
+      "tags": [
+        "test",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/test_notifications.py:test_list_notifications_empty",
+      "type": "function",
+      "name": "test_list_notifications_empty",
+      "filePath": "tests/test_notifications.py",
+      "lineRange": [
+        24,
+        32
+      ],
+      "summary": "Checks an authenticated user with no notifications receives an empty result.",
+      "tags": [
+        "test",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_notifications.py:test_list_notifications_returns_rows",
+      "type": "function",
+      "name": "test_list_notifications_returns_rows",
+      "filePath": "tests/test_notifications.py",
+      "lineRange": [
+        35,
+        51
+      ],
+      "summary": "Creates notifications for a donor and checks the endpoint returns the saved rows.",
+      "tags": [
+        "test",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_notifications.py:test_list_notifications_unread_only",
+      "type": "function",
+      "name": "test_list_notifications_unread_only",
+      "filePath": "tests/test_notifications.py",
+      "lineRange": [
+        54,
+        70
+      ],
+      "summary": "Creates read and unread notifications and checks unread filtering excludes read messages.",
+      "tags": [
+        "test",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_notifications.py:test_mark_notification_read_success",
+      "type": "function",
+      "name": "test_mark_notification_read_success",
+      "filePath": "tests/test_notifications.py",
+      "lineRange": [
+        73,
+        85
+      ],
+      "summary": "Checks the owning user can mark a notification as read.",
+      "tags": [
+        "test",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_notifications.py:test_mark_notification_read_other_user_404",
+      "type": "function",
+      "name": "test_mark_notification_read_other_user_404",
+      "filePath": "tests/test_notifications.py",
+      "lineRange": [
+        88,
+        101
+      ],
+      "summary": "Checks a different user cannot mark another user’s notification read and receives 404.",
+      "tags": [
+        "test",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_stats_as_admin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_stats_as_admin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_stats_as_donor_forbidden",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_stats_as_donor_forbidden",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_stats_unauthenticated",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_stats_unauthenticated",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_dashboard_html_as_admin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_dashboard_html_as_admin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_dashboard_html_as_receiver_forbidden",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_admin.py",
+      "target": "function:tests/test_admin.py:test_admin_dashboard_html_as_receiver_forbidden",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_donor_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_donor_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_receiver_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_receiver_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_duplicate_email",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_duplicate_email",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_admin_blocked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_admin_blocked",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_validation_error",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_signup_validation_error",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_login_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_login_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_login_wrong_password",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_login_wrong_password",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_login_nonexistent_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_login_nonexistent_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_get_me_unauthenticated",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_get_me_unauthenticated",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_get_me_invalid_token",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_get_me_invalid_token",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_get_me_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_auth.py",
+      "target": "function:tests/test_auth.py:test_get_me_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_chat.py",
+      "target": "file:app/models/chat_message.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_chat.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_chat.py",
+      "target": "function:tests/test_chat.py:test_get_chat_history_empty",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_chat.py",
+      "target": "function:tests/test_chat.py:test_get_chat_history_empty",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_chat.py",
+      "target": "function:tests/test_chat.py:test_get_chat_history_with_messages",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_chat.py",
+      "target": "function:tests/test_chat.py:test_get_chat_history_with_messages",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_connections.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_connections.py",
+      "target": "file:tests/test_listings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_connections.py",
+      "target": "function:tests/test_connections.py:test_connection_workflow_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_connections.py",
+      "target": "function:tests/test_connections.py:test_connection_workflow_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_connections.py",
+      "target": "function:tests/test_connections.py:test_claim_food_without_connection_returns_403",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_connections.py",
+      "target": "function:tests/test_connections.py:test_claim_food_without_connection_returns_403",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:_create_accepted_connection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:_create_accepted_connection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_create_listing_donor_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_create_listing_donor_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_create_listing_rejected_for_receiver",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_create_listing_rejected_for_receiver",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_create_listing_unauthenticated",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_create_listing_unauthenticated",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_list_listings_public",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_list_listings_public",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_list_listings_filter_food_type_and_status",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_list_listings_filter_food_type_and_status",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_list_listings_proximity_filter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_list_listings_proximity_filter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_get_listing_by_id_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_get_listing_by_id_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_get_listing_not_found",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_get_listing_not_found",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_claim_listing_receiver_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_claim_listing_receiver_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_claim_listing_prevent_double_claim",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_claim_listing_prevent_double_claim",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_claim_listing_rejected_for_donor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_claim_listing_rejected_for_donor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_update_listing_owner_donor_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_update_listing_owner_donor_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_update_listing_forbidden_for_other_donor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_update_listing_forbidden_for_other_donor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_update_listing_forbidden_when_claimed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_update_listing_forbidden_when_claimed",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_cancel_listing_soft_delete",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_cancel_listing_soft_delete",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_cancel_listing_forbidden_for_other_donor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_cancel_listing_forbidden_for_other_donor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_complete_listing_by_donor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_complete_listing_by_donor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_complete_listing_by_receiver",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_complete_listing_by_receiver",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_complete_listing_unauthorized_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_listings.py",
+      "target": "function:tests/test_listings.py:test_complete_listing_unauthorized_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "file:app/core/notification_service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_list_notifications_empty",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_list_notifications_empty",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_list_notifications_returns_rows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_list_notifications_returns_rows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_list_notifications_unread_only",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_list_notifications_unread_only",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_mark_notification_read_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_mark_notification_read_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_mark_notification_read_other_user_404",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_notifications.py",
+      "target": "function:tests/test_notifications.py:test_mark_notification_read_other_user_404",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_chat.py:test_get_chat_history_with_messages",
+      "target": "class:app/models/chat_message.py:ChatMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_connections.py:test_claim_food_without_connection_returns_403",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:_create_accepted_connection",
+      "target": "class:app/models/connection.py:Connection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_create_listing_donor_success",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_list_listings_public",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_list_listings_filter_food_type_and_status",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_list_listings_proximity_filter",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_get_listing_by_id_success",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_claim_listing_receiver_success",
+      "target": "function:tests/test_listings.py:_create_accepted_connection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_claim_listing_receiver_success",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_claim_listing_prevent_double_claim",
+      "target": "function:tests/test_listings.py:_create_accepted_connection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_claim_listing_prevent_double_claim",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_claim_listing_rejected_for_donor",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_update_listing_owner_donor_success",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_update_listing_forbidden_for_other_donor",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_update_listing_forbidden_when_claimed",
+      "target": "function:tests/test_listings.py:_create_accepted_connection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_update_listing_forbidden_when_claimed",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_cancel_listing_soft_delete",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_cancel_listing_forbidden_for_other_donor",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_complete_listing_by_donor",
+      "target": "function:tests/test_listings.py:_create_accepted_connection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_complete_listing_by_donor",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_complete_listing_by_receiver",
+      "target": "function:tests/test_listings.py:_create_accepted_connection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_complete_listing_by_receiver",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_complete_listing_unauthorized_user",
+      "target": "function:tests/test_listings.py:_create_accepted_connection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_listings.py:test_complete_listing_unauthorized_user",
+      "target": "function:tests/test_listings.py:_create_sample_listing",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_notifications.py:test_list_notifications_returns_rows",
+      "target": "function:app/core/notification_service.py:create_notification",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_notifications.py:test_list_notifications_unread_only",
+      "target": "function:app/core/notification_service.py:create_notification",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_notifications.py:test_mark_notification_read_success",
+      "target": "function:app/core/notification_service.py:create_notification",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/test_notifications.py:test_mark_notification_read_other_user_404",
+      "target": "function:app/core/notification_service.py:create_notification",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,3653 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 20,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 20,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 20,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/src/App.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 65,
+      "functions": [
+        {
+          "name": "App",
+          "startLine": 18,
+          "endLine": 68,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "App",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 13,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 367,
+      "nonEmptyLines": 331,
+      "functions": [
+        {
+          "name": "UnifiedChatWidget",
+          "startLine": 20,
+          "endLine": 367,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "UnifiedChatWidget",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useAuth",
+          "lineNumber": 21
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useState",
+          "lineNumber": 22
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useState",
+          "lineNumber": 23
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useState",
+          "lineNumber": 27
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useRef",
+          "lineNumber": 31
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useRef",
+          "lineNumber": 32
+        },
+        {
+          "caller": "scrollToBottom",
+          "callee": "messagesEndRef.current?.scrollIntoView",
+          "lineNumber": 35
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useEffect",
+          "lineNumber": 39
+        },
+        {
+          "caller": "handleOpenPrivateChat",
+          "callee": "setIsOpen",
+          "lineNumber": 43
+        },
+        {
+          "caller": "handleOpenPrivateChat",
+          "callee": "setActiveChannel",
+          "lineNumber": 44
+        },
+        {
+          "caller": "handleOpenPrivateChat",
+          "callee": "setPrivatePeerName",
+          "lineNumber": 45
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "window.addEventListener",
+          "lineNumber": 49
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "window.removeEventListener",
+          "lineNumber": 50
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useEffect",
+          "lineNumber": 54
+        },
+        {
+          "caller": "loadConnectedUsers",
+          "callee": "connectionsApi.getConnections",
+          "lineNumber": 59
+        },
+        {
+          "caller": "loadConnectedUsers",
+          "callee": "setConnectedUsers",
+          "lineNumber": 60
+        },
+        {
+          "caller": "loadConnectedUsers",
+          "callee": "console.error",
+          "lineNumber": 62
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "loadConnectedUsers",
+          "lineNumber": 65
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useEffect",
+          "lineNumber": 70
+        },
+        {
+          "caller": "loadHistory",
+          "callee": "chatApi.getHistory",
+          "lineNumber": 75
+        },
+        {
+          "caller": "loadHistory",
+          "callee": "setMessages",
+          "lineNumber": 76
+        },
+        {
+          "caller": "loadHistory",
+          "callee": "console.error",
+          "lineNumber": 78
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "loadHistory",
+          "lineNumber": 82
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useEffect",
+          "lineNumber": 86
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "socketRef.current.close",
+          "lineNumber": 89
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setWsStatus",
+          "lineNumber": 92
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "encodeURIComponent",
+          "lineNumber": 100
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "encodeURIComponent",
+          "lineNumber": 112
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setWsStatus",
+          "lineNumber": 115
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setWsStatus",
+          "lineNumber": 120
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "JSON.parse",
+          "lineNumber": 125
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setMessages",
+          "lineNumber": 128
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "prev.some",
+          "lineNumber": 129
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setUnreadCount",
+          "lineNumber": 134
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "console.error",
+          "lineNumber": 138
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "console.error",
+          "lineNumber": 143
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setWsStatus",
+          "lineNumber": 147
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "ws.close",
+          "lineNumber": 153
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "useEffect",
+          "lineNumber": 158
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "scrollToBottom",
+          "lineNumber": 160
+        },
+        {
+          "caller": "handleToggle",
+          "callee": "setUnreadCount",
+          "lineNumber": 166
+        },
+        {
+          "caller": "handleToggle",
+          "callee": "setIsOpen",
+          "lineNumber": 168
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "e.preventDefault",
+          "lineNumber": 172
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "inputMessage.trim",
+          "lineNumber": 173
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "inputMessage.trim",
+          "lineNumber": 176
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "socketRef.current.send",
+          "lineNumber": 180
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "JSON.stringify",
+          "lineNumber": 180
+        },
+        {
+          "caller": "handleSendMessage",
+          "callee": "setInputMessage",
+          "lineNumber": 181
+        },
+        {
+          "caller": "getRoleBadge",
+          "callee": "role?.toLowerCase",
+          "lineNumber": 185
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "messages.filter",
+          "lineNumber": 196
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "activeChannel.startsWith",
+          "lineNumber": 197
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setIsOpen",
+          "lineNumber": 225
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "PUBLIC_CHANNELS.map",
+          "lineNumber": 238
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setActiveChannel",
+          "lineNumber": 245
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setPrivatePeerName",
+          "lineNumber": 246
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "connectedUsers.map",
+          "lineNumber": 267
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setActiveChannel",
+          "lineNumber": 277
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setPrivatePeerName",
+          "lineNumber": 278
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "peer?.name?.charAt(0).toUpperCase",
+          "lineNumber": 281
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "peer?.name?.charAt",
+          "lineNumber": 281
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setActiveChannel",
+          "lineNumber": 297
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "filteredMessages.map",
+          "lineNumber": 315
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "new Date(msg.created_at).toLocaleTimeString",
+          "lineNumber": 317
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "getRoleBadge",
+          "lineNumber": 329
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "setInputMessage",
+          "lineNumber": 352
+        },
+        {
+          "caller": "UnifiedChatWidget",
+          "callee": "inputMessage.trim",
+          "lineNumber": 355
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/components/Connections/ConnectionsModal.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 246,
+      "nonEmptyLines": 231,
+      "functions": [
+        {
+          "name": "ConnectionsModal",
+          "startLine": 7,
+          "endLine": 246,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConnectionsModal",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ConnectionsModal",
+          "callee": "useAuth",
+          "lineNumber": 8
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "useState",
+          "lineNumber": 9
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "useState",
+          "lineNumber": 10
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "useState",
+          "lineNumber": 11
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "useState",
+          "lineNumber": 12
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "fetchConnections",
+          "callee": "setLoading",
+          "lineNumber": 18
+        },
+        {
+          "caller": "fetchConnections",
+          "callee": "setError",
+          "lineNumber": 19
+        },
+        {
+          "caller": "fetchConnections",
+          "callee": "connectionsApi.getConnections",
+          "lineNumber": 20
+        },
+        {
+          "caller": "fetchConnections",
+          "callee": "setConnections",
+          "lineNumber": 21
+        },
+        {
+          "caller": "fetchConnections",
+          "callee": "setError",
+          "lineNumber": 23
+        },
+        {
+          "caller": "fetchConnections",
+          "callee": "setLoading",
+          "lineNumber": 25
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "useEffect",
+          "lineNumber": 29
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "fetchConnections",
+          "lineNumber": 31
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "setActionLoadingId",
+          "lineNumber": 39
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "connectionsApi.acceptRequest",
+          "lineNumber": 40
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "fetchConnections",
+          "lineNumber": 41
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "alert",
+          "lineNumber": 43
+        },
+        {
+          "caller": "handleAccept",
+          "callee": "setActionLoadingId",
+          "lineNumber": 45
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "setActionLoadingId",
+          "lineNumber": 51
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "connectionsApi.declineRequest",
+          "lineNumber": 52
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "fetchConnections",
+          "lineNumber": 53
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "alert",
+          "lineNumber": 55
+        },
+        {
+          "caller": "handleDecline",
+          "callee": "setActionLoadingId",
+          "lineNumber": 57
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "connections.filter",
+          "lineNumber": 61
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "connections.filter",
+          "lineNumber": 65
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "connections.filter",
+          "lineNumber": 69
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "setActiveTab",
+          "lineNumber": 88
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "setActiveTab",
+          "lineNumber": 94
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "setActiveTab",
+          "lineNumber": 100
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "incomingRequests.map",
+          "lineNumber": 122
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "peer?.name?.charAt(0).toUpperCase",
+          "lineNumber": 128
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "peer?.name?.charAt",
+          "lineNumber": 128
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "handleAccept",
+          "lineNumber": 140
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "handleDecline",
+          "lineNumber": 147
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "acceptedConnections.map",
+          "lineNumber": 174
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "peer?.name?.charAt(0).toUpperCase",
+          "lineNumber": 183
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "peer?.name?.charAt",
+          "lineNumber": 183
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "onClose",
+          "lineNumber": 195
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "onOpenPrivateChat",
+          "lineNumber": 197
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "outgoingRequests.map",
+          "lineNumber": 218
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "peer?.name?.charAt(0).toUpperCase",
+          "lineNumber": 224
+        },
+        {
+          "caller": "ConnectionsModal",
+          "callee": "peer?.name?.charAt",
+          "lineNumber": 224
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/components/DonationMapView.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 153,
+      "nonEmptyLines": 134,
+      "functions": [
+        {
+          "name": "DonationMapView",
+          "startLine": 25,
+          "endLine": 153,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DonationMapView",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DonationMapView",
+          "callee": "useRef",
+          "lineNumber": 32
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "useRef",
+          "lineNumber": 33
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "useRef",
+          "lineNumber": 34
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "useEffect",
+          "lineNumber": 36
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 40
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 41
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "isNaN",
+          "lineNumber": 43
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "isNaN",
+          "lineNumber": 43
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "listings.find",
+          "lineNumber": 44
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 46
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 47
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "L.map(mapContainerRef.current).setView",
+          "lineNumber": 55
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "L.map",
+          "lineNumber": 55
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {\n        attribution: '&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',\n        maxZoom: 19,\n      }).addTo",
+          "lineNumber": 57
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "L.tileLayer",
+          "lineNumber": 57
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "L.featureGroup().addTo",
+          "lineNumber": 62
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "L.featureGroup",
+          "lineNumber": 62
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "leafletMapRef.current.setView",
+          "lineNumber": 65
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "markersGroupRef.current.clearLayers",
+          "lineNumber": 70
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "L.latLngBounds",
+          "lineNumber": 73
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "isNaN",
+          "lineNumber": 76
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 76
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "isNaN",
+          "lineNumber": 76
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 76
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 77
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 78
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "L.marker",
+          "lineNumber": 79
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "receiverMarker.bindPopup",
+          "lineNumber": 80
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "rLat.toFixed",
+          "lineNumber": 84
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "rLng.toFixed",
+          "lineNumber": 84
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "markersGroupRef.current.addLayer",
+          "lineNumber": 88
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "bounds.extend",
+          "lineNumber": 89
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "listings.forEach",
+          "lineNumber": 93
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 95
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "parseFloat",
+          "lineNumber": 96
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "L.marker",
+          "lineNumber": 98
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "marker.bindPopup",
+          "lineNumber": 125
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "markersGroupRef.current.addLayer",
+          "lineNumber": 126
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "bounds.extend",
+          "lineNumber": 127
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "markersGroupRef.current.getLayers",
+          "lineNumber": 132
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "leafletMapRef.current.fitBounds",
+          "lineNumber": 133
+        },
+        {
+          "caller": "DonationMapView",
+          "callee": "markersGroupRef.current.getBounds",
+          "lineNumber": 133
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/components/FaqSection.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 232,
+      "nonEmptyLines": 220,
+      "functions": [
+        {
+          "name": "FaqSection",
+          "startLine": 74,
+          "endLine": 232,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "FaqSection",
+          "line": 74,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "FaqSection",
+          "callee": "useState",
+          "lineNumber": 75
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "useState",
+          "lineNumber": 76
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "useState",
+          "lineNumber": 77
+        },
+        {
+          "caller": "toggleFaq",
+          "callee": "setOpenId",
+          "lineNumber": 80
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "FAQ_DATA.filter",
+          "lineNumber": 83
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "faq.question.toLowerCase().includes",
+          "lineNumber": 86
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "faq.question.toLowerCase",
+          "lineNumber": 86
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "searchQuery.toLowerCase",
+          "lineNumber": 86
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "faq.answer.toLowerCase().includes",
+          "lineNumber": 87
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "faq.answer.toLowerCase",
+          "lineNumber": 87
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "searchQuery.toLowerCase",
+          "lineNumber": 87
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "setSearchQuery",
+          "lineNumber": 116
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "setSearchQuery",
+          "lineNumber": 121
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "CATEGORIES.map",
+          "lineNumber": 131
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "setActiveCategory",
+          "lineNumber": 134
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "filteredFaqs.map",
+          "lineNumber": 150
+        },
+        {
+          "caller": "FaqSection",
+          "callee": "toggleFaq",
+          "lineNumber": 164
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/components/Footer.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 37,
+      "functions": [
+        {
+          "name": "Footer",
+          "startLine": 5,
+          "endLine": 39,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Footer",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Footer",
+          "callee": "new Date().getFullYear",
+          "lineNumber": 11
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/components/LocationPickerModal.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 357,
+      "nonEmptyLines": 325,
+      "functions": [
+        {
+          "name": "LocationPickerModal",
+          "startLine": 13,
+          "endLine": 357,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LocationPickerModal",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useRef",
+          "lineNumber": 22
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useRef",
+          "lineNumber": 23
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useRef",
+          "lineNumber": 24
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "parseFloat",
+          "lineNumber": 27
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "parseFloat",
+          "lineNumber": 28
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useState",
+          "lineNumber": 32
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useState",
+          "lineNumber": 33
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useState",
+          "lineNumber": 34
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useState",
+          "lineNumber": 35
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useEffect",
+          "lineNumber": 37
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "isNaN",
+          "lineNumber": 38
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "parseFloat",
+          "lineNumber": 38
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setLat",
+          "lineNumber": 38
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "parseFloat",
+          "lineNumber": 38
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "isNaN",
+          "lineNumber": 39
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "parseFloat",
+          "lineNumber": 39
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setLng",
+          "lineNumber": 39
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "parseFloat",
+          "lineNumber": 39
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setAddress",
+          "lineNumber": 40
+        },
+        {
+          "caller": "reverseGeocode",
+          "callee": "setGeocoding",
+          "lineNumber": 46
+        },
+        {
+          "caller": "reverseGeocode",
+          "callee": "fetch",
+          "lineNumber": 47
+        },
+        {
+          "caller": "reverseGeocode",
+          "callee": "response.json",
+          "lineNumber": 51
+        },
+        {
+          "caller": "reverseGeocode",
+          "callee": "setAddress",
+          "lineNumber": 53
+        },
+        {
+          "caller": "reverseGeocode",
+          "callee": "console.warn",
+          "lineNumber": 57
+        },
+        {
+          "caller": "reverseGeocode",
+          "callee": "setGeocoding",
+          "lineNumber": 59
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "useEffect",
+          "lineNumber": 64
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "L.map(mapRef.current).setView",
+          "lineNumber": 68
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "L.map",
+          "lineNumber": 68
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {\n        attribution: '&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',\n        maxZoom: 19,\n      }).addTo",
+          "lineNumber": 71
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "L.tileLayer",
+          "lineNumber": 71
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "L.marker([lat, lng], { draggable: true }).addTo",
+          "lineNumber": 76
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "L.marker",
+          "lineNumber": 76
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "marker.on",
+          "lineNumber": 78
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "marker.getLatLng",
+          "lineNumber": 79
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setLat",
+          "lineNumber": 80
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setLng",
+          "lineNumber": 81
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "reverseGeocode",
+          "lineNumber": 82
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "map.on",
+          "lineNumber": 85
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "marker.setLatLng",
+          "lineNumber": 87
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setLat",
+          "lineNumber": 88
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setLng",
+          "lineNumber": 89
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "reverseGeocode",
+          "lineNumber": 90
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setTimeout",
+          "lineNumber": 97
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "map.invalidateSize",
+          "lineNumber": 98
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "leafletMap.current.setView",
+          "lineNumber": 101
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "markerRef.current.setLatLng",
+          "lineNumber": 103
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setTimeout",
+          "lineNumber": 105
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "leafletMap.current?.invalidateSize",
+          "lineNumber": 106
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "leafletMap.current.remove",
+          "lineNumber": 112
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "e.preventDefault",
+          "lineNumber": 121
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "searchQuery.trim",
+          "lineNumber": 122
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "setIsSearching",
+          "lineNumber": 125
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "fetch",
+          "lineNumber": 126
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "encodeURIComponent",
+          "lineNumber": 127
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "res.json",
+          "lineNumber": 130
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "parseFloat",
+          "lineNumber": 133
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "parseFloat",
+          "lineNumber": 134
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "setLat",
+          "lineNumber": 136
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "setLng",
+          "lineNumber": 137
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "setAddress",
+          "lineNumber": 138
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "leafletMap.current.setView",
+          "lineNumber": 141
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "markerRef.current.setLatLng",
+          "lineNumber": 144
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "alert",
+          "lineNumber": 147
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "console.error",
+          "lineNumber": 151
+        },
+        {
+          "caller": "handleSearch",
+          "callee": "setIsSearching",
+          "lineNumber": 153
+        },
+        {
+          "caller": "handleUseMyLocation",
+          "callee": "alert",
+          "lineNumber": 160
+        },
+        {
+          "caller": "handleUseMyLocation",
+          "callee": "navigator.geolocation.getCurrentPosition",
+          "lineNumber": 164
+        },
+        {
+          "caller": "handleUseMyLocation",
+          "callee": "setLat",
+          "lineNumber": 169
+        },
+        {
+          "caller": "handleUseMyLocation",
+          "callee": "setLng",
+          "lineNumber": 170
+        },
+        {
+          "caller": "handleUseMyLocation",
+          "callee": "leafletMap.current.setView",
+          "lineNumber": 173
+        },
+        {
+          "caller": "handleUseMyLocation",
+          "callee": "markerRef.current.setLatLng",
+          "lineNumber": 176
+        },
+        {
+          "caller": "handleUseMyLocation",
+          "callee": "reverseGeocode",
+          "lineNumber": 179
+        },
+        {
+          "caller": "handleUseMyLocation",
+          "callee": "console.warn",
+          "lineNumber": 182
+        },
+        {
+          "caller": "handleUseMyLocation",
+          "callee": "alert",
+          "lineNumber": 183
+        },
+        {
+          "caller": "handleSave",
+          "callee": "onSave",
+          "lineNumber": 189
+        },
+        {
+          "caller": "handleSave",
+          "callee": "parseFloat",
+          "lineNumber": 190
+        },
+        {
+          "caller": "handleSave",
+          "callee": "Number(lat).toFixed",
+          "lineNumber": 190
+        },
+        {
+          "caller": "handleSave",
+          "callee": "Number",
+          "lineNumber": 190
+        },
+        {
+          "caller": "handleSave",
+          "callee": "parseFloat",
+          "lineNumber": 191
+        },
+        {
+          "caller": "handleSave",
+          "callee": "Number(lng).toFixed",
+          "lineNumber": 191
+        },
+        {
+          "caller": "handleSave",
+          "callee": "Number",
+          "lineNumber": 191
+        },
+        {
+          "caller": "handleSave",
+          "callee": "lat.toFixed",
+          "lineNumber": 192
+        },
+        {
+          "caller": "handleSave",
+          "callee": "lng.toFixed",
+          "lineNumber": 192
+        },
+        {
+          "caller": "handleSave",
+          "callee": "onClose",
+          "lineNumber": 194
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setSearchQuery",
+          "lineNumber": 264
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setAddress",
+          "lineNumber": 307
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setLat",
+          "lineNumber": 320
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "parseFloat",
+          "lineNumber": 320
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "setLng",
+          "lineNumber": 330
+        },
+        {
+          "caller": "LocationPickerModal",
+          "callee": "parseFloat",
+          "lineNumber": 330
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/components/Navbar.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 257,
+      "nonEmptyLines": 238,
+      "functions": [
+        {
+          "name": "Navbar",
+          "startLine": 9,
+          "endLine": 257,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Navbar",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Navbar",
+          "callee": "useAuth",
+          "lineNumber": 10
+        },
+        {
+          "caller": "Navbar",
+          "callee": "useNavigate",
+          "lineNumber": 11
+        },
+        {
+          "caller": "Navbar",
+          "callee": "useState",
+          "lineNumber": 12
+        },
+        {
+          "caller": "Navbar",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "Navbar",
+          "callee": "useState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "setIsMobileMenuOpen",
+          "lineNumber": 17
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "logout",
+          "lineNumber": 18
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "navigate",
+          "lineNumber": 19
+        },
+        {
+          "caller": "closeMenu",
+          "callee": "setIsMobileMenuOpen",
+          "lineNumber": 23
+        },
+        {
+          "caller": "fetchPendingConnections",
+          "callee": "connectionsApi.getConnections",
+          "lineNumber": 29
+        },
+        {
+          "caller": "fetchPendingConnections",
+          "callee": "conns.filter",
+          "lineNumber": 30
+        },
+        {
+          "caller": "fetchPendingConnections",
+          "callee": "setPendingCount",
+          "lineNumber": 33
+        },
+        {
+          "caller": "fetchPendingConnections",
+          "callee": "console.error",
+          "lineNumber": 35
+        },
+        {
+          "caller": "Navbar",
+          "callee": "useEffect",
+          "lineNumber": 39
+        },
+        {
+          "caller": "Navbar",
+          "callee": "fetchPendingConnections",
+          "lineNumber": 41
+        },
+        {
+          "caller": "Navbar",
+          "callee": "setInterval",
+          "lineNumber": 42
+        },
+        {
+          "caller": "Navbar",
+          "callee": "clearInterval",
+          "lineNumber": 43
+        },
+        {
+          "caller": "handleOpenPrivateChat",
+          "callee": "document.querySelector",
+          "lineNumber": 48
+        },
+        {
+          "caller": "handleOpenPrivateChat",
+          "callee": "chatTrigger.click",
+          "lineNumber": 50
+        },
+        {
+          "caller": "handleOpenPrivateChat",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Navbar",
+          "callee": "setIsConnectionsOpen",
+          "lineNumber": 92
+        },
+        {
+          "caller": "Navbar",
+          "callee": "document.querySelector",
+          "lineNumber": 107
+        },
+        {
+          "caller": "Navbar",
+          "callee": "chatTrigger.click",
+          "lineNumber": 108
+        },
+        {
+          "caller": "Navbar",
+          "callee": "setIsMobileMenuOpen",
+          "lineNumber": 146
+        },
+        {
+          "caller": "Navbar",
+          "callee": "closeMenu",
+          "lineNumber": 189
+        },
+        {
+          "caller": "Navbar",
+          "callee": "setIsConnectionsOpen",
+          "lineNumber": 190
+        },
+        {
+          "caller": "Navbar",
+          "callee": "closeMenu",
+          "lineNumber": 206
+        },
+        {
+          "caller": "Navbar",
+          "callee": "document.querySelector",
+          "lineNumber": 207
+        },
+        {
+          "caller": "Navbar",
+          "callee": "chatTrigger.click",
+          "lineNumber": 208
+        },
+        {
+          "caller": "Navbar",
+          "callee": "setIsConnectionsOpen",
+          "lineNumber": 252
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/components/ProtectedRoute.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "ProtectedRoute",
+          "startLine": 11,
+          "endLine": 39,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProtectedRoute",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ProtectedRoute",
+          "callee": "useAuth",
+          "lineNumber": 12
+        },
+        {
+          "caller": "ProtectedRoute",
+          "callee": "useLocation",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/context/AuthContext.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 67,
+      "functions": [
+        {
+          "name": "AuthProvider",
+          "startLine": 13,
+          "endLine": 72,
+          "params": []
+        },
+        {
+          "name": "useAuth",
+          "startLine": 74,
+          "endLine": 80,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthProvider",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "useAuth",
+          "line": 74,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AuthProvider",
+          "callee": "useState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useState",
+          "lineNumber": 15
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "localStorage.getItem",
+          "lineNumber": 15
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useState",
+          "lineNumber": 16
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "useEffect",
+          "lineNumber": 19
+        },
+        {
+          "caller": "initAuth",
+          "callee": "authApi.getMe",
+          "lineNumber": 23
+        },
+        {
+          "caller": "initAuth",
+          "callee": "setUser",
+          "lineNumber": 24
+        },
+        {
+          "caller": "initAuth",
+          "callee": "console.error",
+          "lineNumber": 26
+        },
+        {
+          "caller": "initAuth",
+          "callee": "logout",
+          "lineNumber": 28
+        },
+        {
+          "caller": "initAuth",
+          "callee": "setLoading",
+          "lineNumber": 31
+        },
+        {
+          "caller": "AuthProvider",
+          "callee": "initAuth",
+          "lineNumber": 34
+        },
+        {
+          "caller": "login",
+          "callee": "authApi.login",
+          "lineNumber": 38
+        },
+        {
+          "caller": "login",
+          "callee": "localStorage.setItem",
+          "lineNumber": 41
+        },
+        {
+          "caller": "login",
+          "callee": "setToken",
+          "lineNumber": 42
+        },
+        {
+          "caller": "login",
+          "callee": "authApi.getMe",
+          "lineNumber": 45
+        },
+        {
+          "caller": "login",
+          "callee": "setUser",
+          "lineNumber": 46
+        },
+        {
+          "caller": "signup",
+          "callee": "authApi.signup",
+          "lineNumber": 51
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "authApi.updateMe",
+          "lineNumber": 56
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "setUser",
+          "lineNumber": 57
+        },
+        {
+          "caller": "logout",
+          "callee": "localStorage.removeItem",
+          "lineNumber": 62
+        },
+        {
+          "caller": "logout",
+          "callee": "setToken",
+          "lineNumber": 63
+        },
+        {
+          "caller": "logout",
+          "callee": "setUser",
+          "lineNumber": 64
+        },
+        {
+          "caller": "useAuth",
+          "callee": "useContext",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/pages/AdminDashboardPage.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 189,
+      "nonEmptyLines": 173,
+      "functions": [
+        {
+          "name": "AdminDashboardPage",
+          "startLine": 30,
+          "endLine": 189,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminDashboardPage",
+          "line": 30,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AdminDashboardPage",
+          "callee": "useState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "AdminDashboardPage",
+          "callee": "useState",
+          "lineNumber": 32
+        },
+        {
+          "caller": "AdminDashboardPage",
+          "callee": "useState",
+          "lineNumber": 33
+        },
+        {
+          "caller": "AdminDashboardPage",
+          "callee": "useEffect",
+          "lineNumber": 35
+        },
+        {
+          "caller": "fetchStats",
+          "callee": "setLoading",
+          "lineNumber": 38
+        },
+        {
+          "caller": "fetchStats",
+          "callee": "setError",
+          "lineNumber": 39
+        },
+        {
+          "caller": "fetchStats",
+          "callee": "adminApi.getStats",
+          "lineNumber": 40
+        },
+        {
+          "caller": "fetchStats",
+          "callee": "setStats",
+          "lineNumber": 41
+        },
+        {
+          "caller": "fetchStats",
+          "callee": "setError",
+          "lineNumber": 43
+        },
+        {
+          "caller": "fetchStats",
+          "callee": "setLoading",
+          "lineNumber": 45
+        },
+        {
+          "caller": "AdminDashboardPage",
+          "callee": "fetchStats",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/pages/BrowsePage.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 373,
+      "nonEmptyLines": 338,
+      "functions": [
+        {
+          "name": "BrowsePage",
+          "startLine": 8,
+          "endLine": 373,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BrowsePage",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "BrowsePage",
+          "callee": "useAuth",
+          "lineNumber": 9
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useNavigate",
+          "lineNumber": 10
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 12
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 15
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 18
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "String",
+          "lineNumber": 18
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 19
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "String",
+          "lineNumber": 19
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 20
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 21
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useState",
+          "lineNumber": 27
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useEffect",
+          "lineNumber": 30
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setReceiverLat",
+          "lineNumber": 32
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "String",
+          "lineNumber": 32
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setReceiverLng",
+          "lineNumber": 33
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "String",
+          "lineNumber": 33
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setReceiverAddress",
+          "lineNumber": 34
+        },
+        {
+          "caller": "fetchListings",
+          "callee": "setLoading",
+          "lineNumber": 40
+        },
+        {
+          "caller": "fetchListings",
+          "callee": "setError",
+          "lineNumber": 41
+        },
+        {
+          "caller": "fetchListings",
+          "callee": "listingsApi.getAll",
+          "lineNumber": 55
+        },
+        {
+          "caller": "fetchListings",
+          "callee": "Array.isArray",
+          "lineNumber": 56
+        },
+        {
+          "caller": "fetchListings",
+          "callee": "setListings",
+          "lineNumber": 57
+        },
+        {
+          "caller": "fetchListings",
+          "callee": "setError",
+          "lineNumber": 59
+        },
+        {
+          "caller": "fetchListings",
+          "callee": "setLoading",
+          "lineNumber": 61
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "useEffect",
+          "lineNumber": 65
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "fetchListings",
+          "lineNumber": 66
+        },
+        {
+          "caller": "handleSaveLocation",
+          "callee": "setReceiverLat",
+          "lineNumber": 70
+        },
+        {
+          "caller": "handleSaveLocation",
+          "callee": "String",
+          "lineNumber": 70
+        },
+        {
+          "caller": "handleSaveLocation",
+          "callee": "setReceiverLng",
+          "lineNumber": 71
+        },
+        {
+          "caller": "handleSaveLocation",
+          "callee": "String",
+          "lineNumber": 71
+        },
+        {
+          "caller": "handleSaveLocation",
+          "callee": "setReceiverAddress",
+          "lineNumber": 72
+        },
+        {
+          "caller": "handleSaveLocation",
+          "callee": "updateProfile",
+          "lineNumber": 77
+        },
+        {
+          "caller": "handleSaveLocation",
+          "callee": "console.warn",
+          "lineNumber": 83
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "alert",
+          "lineNumber": 90
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "navigator.geolocation.getCurrentPosition",
+          "lineNumber": 94
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "String",
+          "lineNumber": 96
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "String",
+          "lineNumber": 97
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "setReceiverLat",
+          "lineNumber": 98
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "setReceiverLng",
+          "lineNumber": 99
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "parseFloat(latVal).toFixed",
+          "lineNumber": 101
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "parseFloat",
+          "lineNumber": 101
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "parseFloat(lngVal).toFixed",
+          "lineNumber": 101
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "parseFloat",
+          "lineNumber": 101
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "fetch",
+          "lineNumber": 103
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "res.json",
+          "lineNumber": 105
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "setReceiverAddress",
+          "lineNumber": 112
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "updateProfile",
+          "lineNumber": 116
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "parseFloat",
+          "lineNumber": 117
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "parseFloat",
+          "lineNumber": 118
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "console.warn",
+          "lineNumber": 122
+        },
+        {
+          "caller": "handleUseGPS",
+          "callee": "alert",
+          "lineNumber": 127
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "navigate",
+          "lineNumber": 134
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "setClaimStatusMsg",
+          "lineNumber": 139
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "setClaimStatusMsg",
+          "lineNumber": 147
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "listingsApi.claim",
+          "lineNumber": 148
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "setClaimStatusMsg",
+          "lineNumber": 149
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "fetchListings",
+          "lineNumber": 153
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "setClaimStatusMsg",
+          "lineNumber": 155
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setViewMode",
+          "lineNumber": 175
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setViewMode",
+          "lineNumber": 182
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "parseFloat(receiverLat).toFixed",
+          "lineNumber": 208
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "parseFloat",
+          "lineNumber": 208
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "parseFloat(receiverLng).toFixed",
+          "lineNumber": 208
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "parseFloat",
+          "lineNumber": 208
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setIsLocationModalOpen",
+          "lineNumber": 213
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setFoodTypeFilter",
+          "lineNumber": 232
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setStatusFilter",
+          "lineNumber": 251
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setRadiusFilter",
+          "lineNumber": 265
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "listings.map",
+          "lineNumber": 298
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "new Date(item.expiry_time).toLocaleString",
+          "lineNumber": 338
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "handleClaim",
+          "lineNumber": 348
+        },
+        {
+          "caller": "BrowsePage",
+          "callee": "setIsLocationModalOpen",
+          "lineNumber": 364
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/pages/CreateListingPage.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 265,
+      "nonEmptyLines": 237,
+      "functions": [
+        {
+          "name": "CreateListingPage",
+          "startLine": 7,
+          "endLine": 264,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateListingPage",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CreateListingPage",
+          "callee": "useAuth",
+          "lineNumber": 8
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useNavigate",
+          "lineNumber": 9
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 11
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 12
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 15
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 16
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 17
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 18
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "String",
+          "lineNumber": 18
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 19
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "String",
+          "lineNumber": 19
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 20
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 22
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 23
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "useEffect",
+          "lineNumber": 26
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setAddress",
+          "lineNumber": 28
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setLatitude",
+          "lineNumber": 29
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "String",
+          "lineNumber": 29
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setLongitude",
+          "lineNumber": 30
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "String",
+          "lineNumber": 30
+        },
+        {
+          "caller": "handleFileChange",
+          "callee": "setImageFile",
+          "lineNumber": 36
+        },
+        {
+          "caller": "handleLocationSaved",
+          "callee": "setLatitude",
+          "lineNumber": 41
+        },
+        {
+          "caller": "handleLocationSaved",
+          "callee": "String",
+          "lineNumber": 41
+        },
+        {
+          "caller": "handleLocationSaved",
+          "callee": "setLongitude",
+          "lineNumber": 42
+        },
+        {
+          "caller": "handleLocationSaved",
+          "callee": "String",
+          "lineNumber": 42
+        },
+        {
+          "caller": "handleLocationSaved",
+          "callee": "setAddress",
+          "lineNumber": 43
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.preventDefault",
+          "lineNumber": 47
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 48
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 49
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "fetch",
+          "lineNumber": 58
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "encodeURIComponent",
+          "lineNumber": 58
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "res.json",
+          "lineNumber": 60
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String",
+          "lineNumber": 62
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String",
+          "lineNumber": 63
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "console.warn",
+          "lineNumber": 67
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 72
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 73
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 74
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 75
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 76
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 77
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 78
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 79
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 82
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "new Date(expiryTime).toISOString",
+          "lineNumber": 82
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.append",
+          "lineNumber": 86
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "listingsApi.create",
+          "lineNumber": 89
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "navigate",
+          "lineNumber": 90
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 92
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 94
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setTitle",
+          "lineNumber": 116
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setFoodType",
+          "lineNumber": 129
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setQuantity",
+          "lineNumber": 150
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setQuantityUnit",
+          "lineNumber": 163
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setDescription",
+          "lineNumber": 177
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setIsMapModalOpen",
+          "lineNumber": 189
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setAddress",
+          "lineNumber": 200
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setExpiryTime",
+          "lineNumber": 224
+        },
+        {
+          "caller": "CreateListingPage",
+          "callee": "setIsMapModalOpen",
+          "lineNumber": 255
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/pages/DonorDashboardPage.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 185,
+      "nonEmptyLines": 172,
+      "functions": [
+        {
+          "name": "DonorDashboardPage",
+          "startLine": 7,
+          "endLine": 185,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DonorDashboardPage",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "useAuth",
+          "lineNumber": 8
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "useState",
+          "lineNumber": 9
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "useState",
+          "lineNumber": 10
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "useState",
+          "lineNumber": 11
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "useState",
+          "lineNumber": 12
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "fetchDonorListings",
+          "callee": "setLoading",
+          "lineNumber": 17
+        },
+        {
+          "caller": "fetchDonorListings",
+          "callee": "listingsApi.getAll",
+          "lineNumber": 18
+        },
+        {
+          "caller": "fetchDonorListings",
+          "callee": "Array.isArray",
+          "lineNumber": 19
+        },
+        {
+          "caller": "fetchDonorListings",
+          "callee": "items.filter",
+          "lineNumber": 20
+        },
+        {
+          "caller": "fetchDonorListings",
+          "callee": "setListings",
+          "lineNumber": 21
+        },
+        {
+          "caller": "fetchDonorListings",
+          "callee": "setError",
+          "lineNumber": 23
+        },
+        {
+          "caller": "fetchDonorListings",
+          "callee": "setLoading",
+          "lineNumber": 25
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "useEffect",
+          "lineNumber": 29
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "fetchDonorListings",
+          "lineNumber": 30
+        },
+        {
+          "caller": "handleMarkComplete",
+          "callee": "setActionSuccess",
+          "lineNumber": 35
+        },
+        {
+          "caller": "handleMarkComplete",
+          "callee": "setError",
+          "lineNumber": 36
+        },
+        {
+          "caller": "handleMarkComplete",
+          "callee": "listingsApi.complete",
+          "lineNumber": 37
+        },
+        {
+          "caller": "handleMarkComplete",
+          "callee": "setActionSuccess",
+          "lineNumber": 38
+        },
+        {
+          "caller": "handleMarkComplete",
+          "callee": "fetchDonorListings",
+          "lineNumber": 39
+        },
+        {
+          "caller": "handleMarkComplete",
+          "callee": "setError",
+          "lineNumber": 41
+        },
+        {
+          "caller": "handleSaveDefaultLocation",
+          "callee": "setActionSuccess",
+          "lineNumber": 47
+        },
+        {
+          "caller": "handleSaveDefaultLocation",
+          "callee": "setError",
+          "lineNumber": 48
+        },
+        {
+          "caller": "handleSaveDefaultLocation",
+          "callee": "updateProfile",
+          "lineNumber": 49
+        },
+        {
+          "caller": "handleSaveDefaultLocation",
+          "callee": "setActionSuccess",
+          "lineNumber": 54
+        },
+        {
+          "caller": "handleSaveDefaultLocation",
+          "callee": "setError",
+          "lineNumber": 56
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "listings.filter",
+          "lineNumber": 60
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "listings.filter",
+          "lineNumber": 61
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "setIsLocationModalOpen",
+          "lineNumber": 94
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "listings.map",
+          "lineNumber": 139
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "new Date(item.created_at).toLocaleDateString",
+          "lineNumber": 153
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "handleMarkComplete",
+          "lineNumber": 157
+        },
+        {
+          "caller": "DonorDashboardPage",
+          "callee": "setIsLocationModalOpen",
+          "lineNumber": 176
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/pages/HomePage.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 120,
+      "nonEmptyLines": 111,
+      "functions": [
+        {
+          "name": "HomePage",
+          "startLine": 7,
+          "endLine": 119,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "HomePage",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "HomePage",
+          "callee": "useAuth",
+          "lineNumber": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/pages/ListingDetailPage.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 324,
+      "nonEmptyLines": 294,
+      "functions": [
+        {
+          "name": "ListingDetailPage",
+          "startLine": 7,
+          "endLine": 324,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ListingDetailPage",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useParams",
+          "lineNumber": 8
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useNavigate",
+          "lineNumber": 9
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useAuth",
+          "lineNumber": 10
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useState",
+          "lineNumber": 12
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useState",
+          "lineNumber": 15
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useState",
+          "lineNumber": 16
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useState",
+          "lineNumber": 19
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useState",
+          "lineNumber": 20
+        },
+        {
+          "caller": "fetchListing",
+          "callee": "setLoading",
+          "lineNumber": 24
+        },
+        {
+          "caller": "fetchListing",
+          "callee": "setError",
+          "lineNumber": 25
+        },
+        {
+          "caller": "fetchListing",
+          "callee": "listingsApi.getById",
+          "lineNumber": 26
+        },
+        {
+          "caller": "fetchListing",
+          "callee": "setListing",
+          "lineNumber": 27
+        },
+        {
+          "caller": "fetchListing",
+          "callee": "fetchConnectionStatus",
+          "lineNumber": 31
+        },
+        {
+          "caller": "fetchListing",
+          "callee": "setError",
+          "lineNumber": 34
+        },
+        {
+          "caller": "fetchListing",
+          "callee": "setLoading",
+          "lineNumber": 36
+        },
+        {
+          "caller": "fetchConnectionStatus",
+          "callee": "connectionsApi.getStatus",
+          "lineNumber": 42
+        },
+        {
+          "caller": "fetchConnectionStatus",
+          "callee": "setConnStatus",
+          "lineNumber": 43
+        },
+        {
+          "caller": "fetchConnectionStatus",
+          "callee": "console.error",
+          "lineNumber": 45
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "useEffect",
+          "lineNumber": 49
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "fetchListing",
+          "lineNumber": 50
+        },
+        {
+          "caller": "handleSendConnectionRequest",
+          "callee": "setConnLoading",
+          "lineNumber": 58
+        },
+        {
+          "caller": "handleSendConnectionRequest",
+          "callee": "setActionMsg",
+          "lineNumber": 59
+        },
+        {
+          "caller": "handleSendConnectionRequest",
+          "callee": "connectionsApi.sendRequest",
+          "lineNumber": 60
+        },
+        {
+          "caller": "handleSendConnectionRequest",
+          "callee": "setActionMsg",
+          "lineNumber": 61
+        },
+        {
+          "caller": "handleSendConnectionRequest",
+          "callee": "fetchConnectionStatus",
+          "lineNumber": 62
+        },
+        {
+          "caller": "handleSendConnectionRequest",
+          "callee": "setActionMsg",
+          "lineNumber": 64
+        },
+        {
+          "caller": "handleSendConnectionRequest",
+          "callee": "setConnLoading",
+          "lineNumber": 66
+        },
+        {
+          "caller": "handleAcceptConnection",
+          "callee": "setConnLoading",
+          "lineNumber": 73
+        },
+        {
+          "caller": "handleAcceptConnection",
+          "callee": "connectionsApi.acceptRequest",
+          "lineNumber": 74
+        },
+        {
+          "caller": "handleAcceptConnection",
+          "callee": "setActionMsg",
+          "lineNumber": 75
+        },
+        {
+          "caller": "handleAcceptConnection",
+          "callee": "fetchConnectionStatus",
+          "lineNumber": 77
+        },
+        {
+          "caller": "handleAcceptConnection",
+          "callee": "setActionMsg",
+          "lineNumber": 79
+        },
+        {
+          "caller": "handleAcceptConnection",
+          "callee": "setConnLoading",
+          "lineNumber": 81
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "navigate",
+          "lineNumber": 87
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "setActionLoading",
+          "lineNumber": 92
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "setActionMsg",
+          "lineNumber": 93
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "listingsApi.claim",
+          "lineNumber": 94
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "setActionMsg",
+          "lineNumber": 95
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "fetchListing",
+          "lineNumber": 96
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "setActionMsg",
+          "lineNumber": 98
+        },
+        {
+          "caller": "handleClaim",
+          "callee": "setActionLoading",
+          "lineNumber": 100
+        },
+        {
+          "caller": "handleComplete",
+          "callee": "setActionLoading",
+          "lineNumber": 106
+        },
+        {
+          "caller": "handleComplete",
+          "callee": "setActionMsg",
+          "lineNumber": 107
+        },
+        {
+          "caller": "handleComplete",
+          "callee": "listingsApi.complete",
+          "lineNumber": 108
+        },
+        {
+          "caller": "handleComplete",
+          "callee": "setActionMsg",
+          "lineNumber": 109
+        },
+        {
+          "caller": "handleComplete",
+          "callee": "fetchListing",
+          "lineNumber": 110
+        },
+        {
+          "caller": "handleComplete",
+          "callee": "setActionMsg",
+          "lineNumber": 112
+        },
+        {
+          "caller": "handleComplete",
+          "callee": "setActionLoading",
+          "lineNumber": 114
+        },
+        {
+          "caller": "handleOpenPrivateChat",
+          "callee": "document.querySelector",
+          "lineNumber": 122
+        },
+        {
+          "caller": "handleOpenPrivateChat",
+          "callee": "chatTrigger.click",
+          "lineNumber": 124
+        },
+        {
+          "caller": "handleOpenPrivateChat",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 125
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "new Date(listing.expiry_time).toLocaleString",
+          "lineNumber": 198
+        },
+        {
+          "caller": "ListingDetailPage",
+          "callee": "new Date(listing.created_at).toLocaleDateString",
+          "lineNumber": 203
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/pages/LoginPage.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 93,
+      "nonEmptyLines": 82,
+      "functions": [
+        {
+          "name": "LoginPage",
+          "startLine": 5,
+          "endLine": 93,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LoginPage",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LoginPage",
+          "callee": "useState",
+          "lineNumber": 6
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useState",
+          "lineNumber": 7
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useState",
+          "lineNumber": 8
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useState",
+          "lineNumber": 9
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useAuth",
+          "lineNumber": 11
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useNavigate",
+          "lineNumber": 12
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "useLocation",
+          "lineNumber": 13
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.preventDefault",
+          "lineNumber": 18
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 19
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 20
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "login",
+          "lineNumber": 23
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "navigate",
+          "lineNumber": 25
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "navigate",
+          "lineNumber": 27
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "navigate",
+          "lineNumber": 29
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 32
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 34
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "setEmail",
+          "lineNumber": 58
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "setPassword",
+          "lineNumber": 71
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/pages/SignupPage.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 145,
+      "nonEmptyLines": 130,
+      "functions": [
+        {
+          "name": "SignupPage",
+          "startLine": 5,
+          "endLine": 145,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SignupPage",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SignupPage",
+          "callee": "useState",
+          "lineNumber": 6
+        },
+        {
+          "caller": "SignupPage",
+          "callee": "useState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "SignupPage",
+          "callee": "useState",
+          "lineNumber": 15
+        },
+        {
+          "caller": "SignupPage",
+          "callee": "useAuth",
+          "lineNumber": 17
+        },
+        {
+          "caller": "SignupPage",
+          "callee": "useNavigate",
+          "lineNumber": 18
+        },
+        {
+          "caller": "handleChange",
+          "callee": "setFormData",
+          "lineNumber": 22
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.preventDefault",
+          "lineNumber": 26
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 27
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 28
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "signup",
+          "lineNumber": 31
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "login",
+          "lineNumber": 33
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "navigate",
+          "lineNumber": 35
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "navigate",
+          "lineNumber": 37
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 40
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSubmitting",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/services/api.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 186,
+      "nonEmptyLines": 157,
+      "functions": [
+        {
+          "name": "apiFetch",
+          "startLine": 10,
+          "endLine": 63,
+          "params": [
+            "endpoint"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "apiFetch",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "authApi",
+          "line": 66,
+          "isDefault": false
+        },
+        {
+          "name": "listingsApi",
+          "line": 102,
+          "isDefault": false
+        },
+        {
+          "name": "adminApi",
+          "line": 143,
+          "isDefault": false
+        },
+        {
+          "name": "chatApi",
+          "line": 150,
+          "isDefault": false
+        },
+        {
+          "name": "connectionsApi",
+          "line": 157,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "apiFetch",
+          "callee": "localStorage.getItem",
+          "lineNumber": 11
+        },
+        {
+          "caller": "apiFetch",
+          "callee": "fetch",
+          "lineNumber": 25
+        },
+        {
+          "caller": "apiFetch",
+          "callee": "response.headers.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "apiFetch",
+          "callee": "contentType.includes",
+          "lineNumber": 38
+        },
+        {
+          "caller": "apiFetch",
+          "callee": "response.json",
+          "lineNumber": 39
+        },
+        {
+          "caller": "apiFetch",
+          "callee": "Array.isArray",
+          "lineNumber": 46
+        },
+        {
+          "caller": "apiFetch",
+          "callee": "data.detail\n        .map((e) => {\n          if (typeof e === 'string') return e;\n          const field = Array.isArray(e.loc) && e.loc.length > 1 ? e.loc[e.loc.length - 1] : '';\n          const msg = e.msg || e.detail || JSON.stringify(e);\n          return field && field !== 'body' ? `${field}: ${msg}` : msg;\n        })\n        .join",
+          "lineNumber": 47
+        },
+        {
+          "caller": "apiFetch",
+          "callee": "data.detail\n        .map",
+          "lineNumber": 47
+        },
+        {
+          "caller": "apiFetch",
+          "callee": "Array.isArray",
+          "lineNumber": 50
+        },
+        {
+          "caller": "apiFetch",
+          "callee": "JSON.stringify",
+          "lineNumber": 51
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

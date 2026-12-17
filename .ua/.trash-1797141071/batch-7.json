@@ -1,0 +1,170 @@
+{
+  "nodes": [
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Documents environment variable names and example values for application settings, PostgreSQL, JWT signing, SMTP email, and Cloudinary. It is a configuration template rather than the local secrets file.",
+      "tags": [
+        "configuration",
+        "build-system"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:DEPLOYMENT.md",
+      "type": "document",
+      "name": "DEPLOYMENT.md",
+      "filePath": "DEPLOYMENT.md",
+      "summary": "Explains Render Blueprint/manual deployment, environment configuration, admin seeding, and the built React/FastAPI/PostgreSQL deployment architecture.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:INTERVIEW_QUESTIONS.md",
+      "type": "document",
+      "name": "INTERVIEW_QUESTIONS.md",
+      "filePath": "INTERVIEW_QUESTIONS.md",
+      "summary": "Provides architecture explanations, engineering tradeoffs, limitations, interview questions, and mock answers. Some descriptions and counts reflect earlier project versions.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Introduces the food redistribution project, setup, backend structure, Docker, deployment, and academic testing deliverables. Several frontend and authentication descriptions predate the current implementation.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:alembic.ini",
+      "type": "config",
+      "name": "alembic.ini",
+      "filePath": "alembic.ini",
+      "summary": "Configures Alembic migration locations, generated revision filenames, and logging. Database connection details are supplied by the migration environment and application settings.",
+      "tags": [
+        "configuration",
+        "build-system"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:pyproject.toml",
+      "type": "config",
+      "name": "pyproject.toml",
+      "filePath": "pyproject.toml",
+      "summary": "Declares Python 3.12 and the backend runtime/testing dependencies, including FastAPI, SQLAlchemy, Alembic, JWT utilities, SMTP, image upload, and async database drivers.",
+      "tags": [
+        "configuration",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:pytest.ini",
+      "type": "config",
+      "name": "pytest.ini",
+      "filePath": "pytest.ini",
+      "summary": "Enables automatic asyncio test mode, configures test discovery and project imports, and selects verbose short-traceback output with selected warning filters.",
+      "tags": [
+        "configuration",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:render.yaml",
+      "type": "config",
+      "name": "render.yaml",
+      "filePath": "render.yaml",
+      "summary": "Declares a Docker web service and PostgreSQL database for Render, wiring database credentials, a generated signing key, production flags, and the health-check path.",
+      "tags": [
+        "configuration",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "requirements.txt",
+      "summary": "Lists the pip-installable backend, database, authentication, upload, email, scheduling, and test dependencies used by Docker and CI.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:.env.example",
+      "target": "file:app/core/config.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pyproject.toml",
+      "target": "file:app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pytest.ini",
+      "target": "file:tests/conftest.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:alembic.ini",
+      "target": "file:migrations/env.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:render.yaml",
+      "target": "service:Dockerfile",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW_QUESTIONS.md",
+      "target": "file:app/routers/listings.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DEPLOYMENT.md",
+      "target": "service:Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

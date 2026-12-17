@@ -1,0 +1,409 @@
+{
+  "nodes": [
+    {
+      "id": "file:scripts/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "scripts/__init__.py",
+      "summary": "Marks operational scripts as a package so commands such as python -m scripts.seed_admin can run.",
+      "tags": [
+        "source-code",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/start.sh",
+      "type": "file",
+      "name": "start.sh",
+      "filePath": "scripts/start.sh",
+      "summary": "Waits for database readiness, applies Alembic migrations, optionally seeds an admin from environment values, and starts Uvicorn using the platform PORT.",
+      "tags": [
+        "startup",
+        "deployment"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:scripts/stqa_labs/ieee829_test_plan.md",
+      "type": "document",
+      "name": "ieee829_test_plan.md",
+      "filePath": "scripts/stqa_labs/ieee829_test_plan.md",
+      "summary": "Contains an academic IEEE 829 master test plan covering the food redistribution system and testing lab deliverables.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "type": "file",
+      "name": "lab1_fault_error_failure.py",
+      "filePath": "scripts/stqa_labs/lab1_fault_error_failure.py",
+      "summary": "Demonstrates intentionally faulty division versus a corrected implementation and prints Basic COCOMO effort/timeline estimates for Waterfall and Agile examples.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/stqa_labs/lab1_fault_error_failure.py:faulty_divide",
+      "type": "function",
+      "name": "faulty_divide",
+      "filePath": "scripts/stqa_labs/lab1_fault_error_failure.py",
+      "lineRange": [
+        16,
+        25
+      ],
+      "summary": "Intentionally uses floor division without zero protection to demonstrate dormant faults, precision failures, and exceptions.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/stqa_labs/lab1_fault_error_failure.py:correct_divide",
+      "type": "function",
+      "name": "correct_divide",
+      "filePath": "scripts/stqa_labs/lab1_fault_error_failure.py",
+      "lineRange": [
+        28,
+        32
+      ],
+      "summary": "Rejects a zero denominator and returns ordinary floating-point division as the corrected reference.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/stqa_labs/lab1_fault_error_failure.py:run_divide_demonstration",
+      "type": "function",
+      "name": "run_divide_demonstration",
+      "filePath": "scripts/stqa_labs/lab1_fault_error_failure.py",
+      "lineRange": [
+        35,
+        62
+      ],
+      "summary": "Runs sample divisions and prints expected versus faulty results to distinguish a fault from an observed failure.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/stqa_labs/lab1_fault_error_failure.py:run_estimation_model",
+      "type": "function",
+      "name": "run_estimation_model",
+      "filePath": "scripts/stqa_labs/lab1_fault_error_failure.py",
+      "lineRange": [
+        65,
+        121
+      ],
+      "summary": "Calculates Basic COCOMO effort, duration, and staffing from an example KLOC value, then prints sequential and sprint timelines.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "type": "file",
+      "name": "lab5_6_metrics_calculator.py",
+      "filePath": "scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "summary": "Prints defect density, testing productivity, pass percentage, and other metrics for fixed syllabus and project sample datasets. It does not measure the repository automatically.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/stqa_labs/lab5_6_metrics_calculator.py:compute_metrics",
+      "type": "function",
+      "name": "compute_metrics",
+      "filePath": "scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "lineRange": [
+        10,
+        52
+      ],
+      "summary": "Calculates and prints quality/productivity indicators from supplied size, defect, effort, and test counts; its project inputs are fixed examples.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "type": "file",
+      "name": "lab8_whitebox_cyclomatic.py",
+      "filePath": "scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "summary": "Demonstrates grade branches and a separate Haversine implementation with sample basis-path checks. Printed coverage claims are illustrative rather than instrumented coverage.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/stqa_labs/lab8_whitebox_cyclomatic.py:calculate_grade",
+      "type": "function",
+      "name": "calculate_grade",
+      "filePath": "scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "lineRange": [
+        19,
+        42
+      ],
+      "summary": "Maps a mark to an invalid result or grade using explicit thresholds for white-box branch analysis.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/stqa_labs/lab8_whitebox_cyclomatic.py:project_haversine_distance",
+      "type": "function",
+      "name": "project_haversine_distance",
+      "filePath": "scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "lineRange": [
+        45,
+        83
+      ],
+      "summary": "Demonstrates a Haversine calculation with coordinate validation, floating-point clamping, and a maximum-radius cap separate from the application utility.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/stqa_labs/lab8_whitebox_cyclomatic.py:test_white_box_haversine",
+      "type": "function",
+      "name": "test_white_box_haversine",
+      "filePath": "scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "lineRange": [
+        86,
+        146
+      ],
+      "summary": "Executes illustrative invalid-coordinate, identical-point, antipodal, and radius-cap examples against the lab distance implementation.",
+      "tags": [
+        "learning",
+        "testing",
+        "academic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/test_health.py",
+      "type": "file",
+      "name": "test_health.py",
+      "filePath": "tests/test_health.py",
+      "summary": "Exercises the health endpoint through the isolated API client and checks the reported application/database status.",
+      "tags": [
+        "test",
+        "health",
+        "api-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_health.py:test_health_check_returns_200_ok",
+      "type": "function",
+      "name": "test_health_check_returns_200_ok",
+      "filePath": "tests/test_health.py",
+      "lineRange": [
+        11,
+        22
+      ],
+      "summary": "Calls /health through the isolated test client and checks its success and database connectivity response.",
+      "tags": [
+        "test",
+        "health",
+        "api-handler"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "target": "function:scripts/stqa_labs/lab1_fault_error_failure.py:faulty_divide",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "target": "function:scripts/stqa_labs/lab1_fault_error_failure.py:faulty_divide",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "target": "function:scripts/stqa_labs/lab1_fault_error_failure.py:correct_divide",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "target": "function:scripts/stqa_labs/lab1_fault_error_failure.py:correct_divide",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "target": "function:scripts/stqa_labs/lab1_fault_error_failure.py:run_divide_demonstration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "target": "function:scripts/stqa_labs/lab1_fault_error_failure.py:run_divide_demonstration",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "target": "function:scripts/stqa_labs/lab1_fault_error_failure.py:run_estimation_model",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "target": "function:scripts/stqa_labs/lab1_fault_error_failure.py:run_estimation_model",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "target": "function:scripts/stqa_labs/lab5_6_metrics_calculator.py:compute_metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "target": "function:scripts/stqa_labs/lab5_6_metrics_calculator.py:compute_metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "target": "function:scripts/stqa_labs/lab8_whitebox_cyclomatic.py:calculate_grade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "target": "function:scripts/stqa_labs/lab8_whitebox_cyclomatic.py:calculate_grade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "target": "function:scripts/stqa_labs/lab8_whitebox_cyclomatic.py:project_haversine_distance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "target": "function:scripts/stqa_labs/lab8_whitebox_cyclomatic.py:project_haversine_distance",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "target": "function:scripts/stqa_labs/lab8_whitebox_cyclomatic.py:test_white_box_haversine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "target": "function:scripts/stqa_labs/lab8_whitebox_cyclomatic.py:test_white_box_haversine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/test_health.py",
+      "target": "function:tests/test_health.py:test_health_check_returns_200_ok",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_health.py",
+      "target": "function:tests/test_health.py:test_health_check_returns_200_ok",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/start.sh",
+      "target": "file:migrations/env.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/start.sh",
+      "target": "file:scripts/seed_admin.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/start.sh",
+      "target": "file:app/main.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "document:scripts/stqa_labs/ieee829_test_plan.md",
+      "target": "file:tests/conftest.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:app/main.py",
+      "target": "file:tests/test_health.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

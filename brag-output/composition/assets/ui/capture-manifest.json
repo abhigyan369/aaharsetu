@@ -1,0 +1,12 @@
+{
+  "source": "Original project React frontend",
+  "data": "Isolated fictional API fixtures; no project database accessed",
+  "screens": [
+    "home",
+    "donate-empty",
+    "donate-filled",
+    "browse",
+    "detail",
+    "claimed"
+  ]
+}

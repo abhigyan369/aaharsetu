@@ -1,0 +1,10 @@
+Music: “Happy Beats / Business Moves Vol. 12” by Sascha Ende, ende.app.
+Source: https://ende.app/en
+License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Track excerpted and faded for this film.
+
+Sound effects: Kenney, https://kenney.nl/ (CC0).
+Sprout icon: Lucide, https://lucide.dev/ (ISC), from the project Navbar component.
+Typography: Inter (SIL Open Font License), bundled with Hyperframes.
+App interface: original AaharSetu React frontend, captured with fictional demo fixtures.
+Video authoring: Brag and Hyperframes 0.10.10.

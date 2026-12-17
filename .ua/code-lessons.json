@@ -1,0 +1,1293 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-13T05:50:28.661Z",
+  "files": {
+    "README.md": {
+      "overview": "This document introduces the food redistribution purpose and the original backend layout. Use it to orient yourself before following the source-based tour, because some descriptions predate the React frontend and current authentication behavior.",
+      "sections": [
+        {
+          "title": "Purpose and file map",
+          "lineRange": [
+            1,
+            54
+          ],
+          "explanation": "The project connects surplus-food donors with receivers who can collect it. The directory map introduces routers, models, schemas, shared services, and migrations, but omits the newer React frontend and chat/connection models.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Local and container setup",
+          "lineRange": [
+            58,
+            149
+          ],
+          "explanation": "The setup sequence creates an environment, configures settings, creates a database, and applies Alembic migrations before starting FastAPI. Docker Compose packages the server and PostgreSQL together; the current React development interface still needs its frontend dev server or a built frontend.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Architecture reference notes",
+          "lineRange": [
+            153,
+            190
+          ],
+          "explanation": "These notes explain asynchronous request handling, schema migrations, settings validation, and token authentication. Read the claim of no database lookup on protected requests cautiously: the actual get_current_user dependency loads the current User from the database.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Deployment and learning material",
+          "lineRange": [
+            194,
+            245
+          ],
+          "explanation": "The remaining sections explain Render deployment, summarize completed phases, and link academic testing material. Treat phase labels and document test counts as historical documentation rather than a current execution report.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "app/main.py": {
+      "overview": "This module assembles the FastAPI application and connects its routes, static assets, middleware, and timed jobs. It is the backend counterpart to the React App component in the second tour stop.",
+      "sections": [
+        {
+          "title": "Start and stop jobs",
+          "lineRange": [
+            35,
+            92
+          ],
+          "explanation": "The lifespan context starts APScheduler after the async event loop exists and shuts it down when the app exits. It registers stale-listing expiry every minute and expiry warnings every fifteen minutes; database schema changes are left to Alembic.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Application and browser access",
+          "lineRange": [
+            98,
+            125
+          ],
+          "explanation": "The FastAPI object receives its title, optional debug documentation routes, and lifespan handler. CORS combines configured origins with local frontend origins so a browser development frontend can call the backend.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Assets and feature routing",
+          "lineRange": [
+            128,
+            173
+          ],
+          "explanation": "Static mounts expose legacy assets and, when built, React assets. Each JSON feature router is registered under /api and directly at a feature prefix, while legacy page handlers are registered under /pages.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Database health response",
+          "lineRange": [
+            179,
+            199
+          ],
+          "explanation": "The health endpoint runs SELECT 1 through the injected database session, so it checks actual database access as well as the web process. A database exception produces a 503 response for monitoring.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Serve the built frontend",
+          "lineRange": [
+            205,
+            222
+          ],
+          "explanation": "When frontend/dist exists, unmatched browser paths normally receive the React entry document after API routers have had a chance to match. The explicit api/auth/listings exclusions also affect direct listing-detail page loads, so server fallback behavior differs from navigation already handled inside React.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "frontend/src/App.jsx": {
+      "overview": "App composes the shared React interface and selects a page from the browser path. It wraps every screen in the authentication provider and keeps navigation, footer, and chat visible across page changes.",
+      "sections": [
+        {
+          "title": "Shared shell and public pages",
+          "lineRange": [
+            18,
+            31
+          ],
+          "explanation": "BrowserRouter interprets the browser URL while AuthProvider supplies the current account and actions to descendants. Public routes expose the landing page, login, signup, food browsing, and listing details.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Donor workflow routes",
+          "lineRange": [
+            33,
+            49
+          ],
+          "explanation": "The donor dashboard and creation page are wrapped in ProtectedRoute with the donor role. This improves navigation and feedback, while backend authorization remains necessary for the API operations themselves.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Admin and persistent widgets",
+          "lineRange": [
+            51,
+            70
+          ],
+          "explanation": "The admin route uses the same guard with the admin role. Footer and UnifiedChatWidget sit outside Routes, so they remain mounted around whichever page the router selects.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "frontend/src/services/api.js": {
+      "overview": "This file is the shared HTTP boundary between React screens and FastAPI. It translates authentication, form bodies, query parameters, and errors into small feature-oriented methods used throughout the frontend.",
+      "sections": [
+        {
+          "title": "Attach authentication and bodies",
+          "lineRange": [
+            8,
+            28
+          ],
+          "explanation": "apiFetch reads the saved access token and attaches a Bearer header unless the caller supplied one. It sets JSON content type for ordinary requests but lets the browser choose the multipart boundary for FormData uploads.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Decode useful API errors",
+          "lineRange": [
+            30,
+            63
+          ],
+          "explanation": "The wrapper decodes JSON responses and converts string or Pydantic validation-array details into a readable Error with status and response data attached. The 401 branch currently contains only comments, so it does not clear tokens or refresh credentials here.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Account endpoint wrappers",
+          "lineRange": [
+            66,
+            99
+          ],
+          "explanation": "Login uses URL-encoded form fields and places the email in username to match FastAPI’s OAuth2 password form. Signup and profile updates send JSON, while getMe retrieves the currently authenticated profile.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Donation endpoint wrappers",
+          "lineRange": [
+            102,
+            140
+          ],
+          "explanation": "Listing discovery builds optional food type, status, coordinates, and radius parameters, accepting lng as an alias for lon. Creation passes multipart data, while claiming and pickup completion use dedicated POST operations rather than ordinary edits.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Collaboration and analytics calls",
+          "lineRange": [
+            143,
+            185
+          ],
+          "explanation": "Admin statistics and chat history are REST reads, while connection actions request, accept, or decline a donor–receiver relationship. These wrappers describe HTTP calls only; the chat widget creates its live WebSocket separately.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "app/models/user.py": {
+      "overview": "User is the common identity table for donors, receivers, and admins. This model anchors the other records that represent offered food, reservations, and user notifications.",
+      "sections": [
+        {
+          "title": "Role and identity fields",
+          "lineRange": [
+            44,
+            80
+          ],
+          "explanation": "UserRole defines the three allowed role values, while User stores identity, unique email, password hash, and role in one table. values_callable stores lowercase enum values matching the database enum rather than Python member names.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Profile and location data",
+          "lineRange": [
+            82,
+            96
+          ],
+          "explanation": "Optional contact and coordinate fields supply profile information and default pickup/browsing locations. is_verified is a stored flag; the presence of the field alone does not implement an email or phone verification workflow.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Owned records and indexes",
+          "lineRange": [
+            98,
+            130
+          ],
+          "explanation": "The relationships connect a donor to listings and a receiver to claims, with notifications belonging to any user. Cascades describe what happens to owned ORM records when users are deleted, and the composite role/verification index supports filtered lookups.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "app/models/food_listing.py": {
+      "overview": "FoodListing represents the donation offer rather than a receiver’s reservation. It stores food details, pickup location/timing, media, ownership, and the lifecycle status used by discovery and claim handlers.",
+      "sections": [
+        {
+          "title": "Food and lifecycle vocabulary",
+          "lineRange": [
+            39,
+            52
+          ],
+          "explanation": "FoodType accepts cooked, packaged, raw, bakery, and other. ListingStatus separately describes availability, claiming, pickup, expiry, or cancellation; route handlers are responsible for valid transitions between these values.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Donation identity and quantity",
+          "lineRange": [
+            56,
+            80
+          ],
+          "explanation": "Each listing belongs to a donor through a foreign key and stores its title, optional description, category, quantity, and unit. The model records the available facts, while request validation and authenticated ownership assignment happen in the listings API.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Pickup expiry and media",
+          "lineRange": [
+            82,
+            118
+          ],
+          "explanation": "Coordinates are ordinary floating-point columns, and pickup windows and expiry are optional timezone-aware timestamps. The database stores an image URL rather than image bytes, and new records default to available.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Relationships and query indexes",
+          "lineRange": [
+            120,
+            145
+          ],
+          "explanation": "The donor relationship points back to User and the claims collection holds reservation records for this offer. Composite indexes support status/expiry and donor/status queries; the coordinate index is not a PostGIS distance query or proof that the current router uses a bounding-box filter.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "app/models/claim.py": {
+      "overview": "Claim records a receiver’s reservation against a particular food listing. Keeping it separate from FoodListing lets the application distinguish the donation offer from the receiver’s pickup activity.",
+      "sections": [
+        {
+          "title": "Reservation states and references",
+          "lineRange": [
+            43,
+            67
+          ],
+          "explanation": "ClaimStatus defines pending, confirmed, completed, and cancelled reservation states. Required foreign keys connect every claim to both an offer and its receiver, so the application can authorize pickup completion against that relationship.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Claim time and notes",
+          "lineRange": [
+            69,
+            82
+          ],
+          "explanation": "The database timestamps when a claim is created, and the status defaults to pending. Optional notes carry a receiver message; an enum of possible states does not itself provide API operations for every transition.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Navigating and querying claims",
+          "lineRange": [
+            84,
+            109
+          ],
+          "explanation": "The ORM relationships expose the associated listing and receiver while matching the collections defined on those models. Composite indexes support finding an active claim for a listing and filtering a receiver’s claim history by status.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "app/models/connection.py": {
+      "overview": "Connection persists the relationship required before a receiver can claim food from a donor. It records both request direction and the stable donor–receiver pair, because either side may initiate the invitation.",
+      "sections": [
+        {
+          "title": "Request direction and participants",
+          "lineRange": [
+            31,
+            54
+          ],
+          "explanation": "Pending, accepted, and declined describe the connection lifecycle. requester/addressee say who sent and receives the invitation, while donor/receiver identify the two business roles regardless of request direction.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Status and timestamps",
+          "lineRange": [
+            56,
+            68
+          ],
+          "explanation": "The connection defaults to pending and uses lowercase enum values in storage. Creation and update timestamps let the API order relationships by recent activity.",
+          "tourOrder": 3
+        },
+        {
+          "title": "User loading and pair uniqueness",
+          "lineRange": [
+            70,
+            86
+          ],
+          "explanation": "Explicit foreign_keys distinguish four relationships to the same User table and joined loading makes participant profiles available with the record. The unique donor/receiver constraint prevents separate relationship rows for the same pair, while role/status indexes support common lookups.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "app/db/database.py": {
+      "overview": "This module creates the asynchronous database engine and the session factory used by requests and background work. It separates reusable connection management from the per-operation session that tracks ORM changes.",
+      "sections": [
+        {
+          "title": "Reusable engine and session factory",
+          "lineRange": [
+            31,
+            51
+          ],
+          "explanation": "The engine uses the configured database URL, optional SQL logging, and connection pre-ping. async_sessionmaker creates independent AsyncSession instances with expire_on_commit disabled so already-loaded attributes remain readable after commits.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Request session lifetime",
+          "lineRange": [
+            54,
+            75
+          ],
+          "explanation": "get_db yields a session to a FastAPI dependency consumer and closes it in a finally block after processing. The dependency does not commit automatically, so route handlers explicitly decide transaction boundaries and background jobs open their own sessions.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "frontend/src/context/AuthContext.jsx": {
+      "overview": "AuthProvider keeps the React tree informed about the current account and access token. It bridges persistent localStorage credentials to live user information returned by the API.",
+      "sections": [
+        {
+          "title": "Restore account identity",
+          "lineRange": [
+            11,
+            35
+          ],
+          "explanation": "The provider initializes its token from localStorage and fetches the current profile whenever that token changes. If profile loading fails it logs out, then clears the initial loading state so protected routes can decide what to display.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Login signup and profile actions",
+          "lineRange": [
+            37,
+            59
+          ],
+          "explanation": "Login obtains and saves the access token before retrieving the matching profile, while signup only creates the account. updateProfile refreshes shared user state from the server response, and no automatic refresh-token renewal is implemented here.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Share and clear authentication",
+          "lineRange": [
+            61,
+            80
+          ],
+          "explanation": "Logout clears persistent and in-memory identity state. The context provider exports the state/actions to descendants, and useAuth raises a clear error when called outside an AuthProvider.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "app/core/dependencies.py": {
+      "overview": "These FastAPI dependencies turn identity and role checks into reusable endpoint prerequisites. get_current_user loads the authenticated account, and require_role adds authorization for donor, receiver, or admin operations.",
+      "sections": [
+        {
+          "title": "Extract an optional Bearer token",
+          "lineRange": [
+            39,
+            60
+          ],
+          "explanation": "OAuth2PasswordBearer extracts an Authorization header token and describes authentication to the generated API docs. auto_error=False deliberately lets get_current_user fall back to the access-token cookie when the header is absent.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Verify token and load account",
+          "lineRange": [
+            89,
+            136
+          ],
+          "explanation": "The dependency validates the signed token, converts its subject to a user ID, and loads that user from the database. Missing, invalid, expired, or deleted-account credentials all produce a 401 response; this live lookup is more specific than the README’s stateless-only description.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Capture and enforce allowed roles",
+          "lineRange": [
+            140,
+            198
+          ],
+          "explanation": "require_role is a factory whose inner dependency remembers the permitted roles in a closure. FastAPI first resolves get_current_user, then the inner check either returns the user or raises 403 for an authenticated user with an unsuitable role.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Readable route parameter aliases",
+          "lineRange": [
+            201,
+            212
+          ],
+          "explanation": "Annotated aliases combine a User type with the dependency that supplies and checks it. Endpoints can ask for DonorUser, ReceiverUser, or AdminUser without repeating the longer Depends expression in every signature.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "frontend/src/pages/CreateListingPage.jsx": {
+      "overview": "This donor screen collects a donation and submits it to the listings API as multipart form data. It uses saved profile coordinates or a map selection for pickup location and navigates back to the donor dashboard after creation.",
+      "sections": [
+        {
+          "title": "Form state and profile defaults",
+          "lineRange": [
+            7,
+            44
+          ],
+          "explanation": "React state tracks food fields, optional image, location, submission feedback, and the location-picker dialog. An effect copies available profile location values into the form, while selection handlers update image and map fields.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Resolve and submit donation data",
+          "lineRange": [
+            46,
+            96
+          ],
+          "explanation": "Submission optionally geocodes an address using Nominatim when latitude is missing or a recognized default, then builds FormData and converts the local expiry value to an ISO timestamp. The API call owns persistence, and try/catch/finally supplies failure feedback and restores the submit button state.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Food fields and category mismatch",
+          "lineRange": [
+            98,
+            180
+          ],
+          "explanation": "Controlled inputs collect title, category, quantity, unit, and description, with simple browser-required and quantity checks. The category dropdown includes produce, dairy, and beverage, but the current backend FoodType enum accepts raw instead of those values; those choices therefore need contract alignment before they can be submitted successfully.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Location expiry and image controls",
+          "lineRange": [
+            182,
+            264
+          ],
+          "explanation": "The location panel opens a reusable map picker and displays selected coordinates, while optional controls collect expiry and an image. accept=image/* is a browser selection hint rather than server validation, so the Cloudinary helper still enforces its own supported types and size limit.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "app/core/cloudinary_service.py": {
+      "overview": "This helper turns an optional uploaded image into a URL for the food listing. It isolates Cloudinary configuration and upload work from HTTP workflow handling, illustrating how the publishing step integrates an external service.",
+      "sections": [
+        {
+          "title": "Configuration And Upload Limits",
+          "lineRange": [
+            60,
+            103
+          ],
+          "explanation": "The constants allow JPEG/PNG files and set a five-megabyte limit, while a sample CDN image supplies the no-upload case. Module initialization configures the SDK from typed settings; missing credentials still allow listings that use the placeholder.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Validate Before Uploading",
+          "lineRange": [
+            107,
+            153
+          ],
+          "explanation": "The validator checks supplied filename extensions, content types, and byte length, raising 422 or 413 for invalid input. These are declared metadata checks; the implementation does not inspect image magic bytes.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Offload The SDK Call",
+          "lineRange": [
+            157,
+            239
+          ],
+          "explanation": "upload_image returns the placeholder immediately when no file is provided, otherwise reads all bytes and validates them. It binds upload options with partial and calls the synchronous SDK in a thread executor so the event loop can continue serving other work. A successful secure_url becomes the stored image URL, while upload exceptions become a generic HTTP 500.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "frontend/src/pages/BrowsePage.jsx": {
+      "overview": "This page lets receivers discover donations by category, status, and location, then switch between card and map presentations. It connects the discovery tour step to the API client and stores a signed-in user's selected location through the auth context.",
+      "sections": [
+        {
+          "title": "Filters Drive Listing Requests",
+          "lineRange": [
+            8,
+            67
+          ],
+          "explanation": "Component state holds the current location, filters, result list, and request status. The initial radius is 10 km; an effect reruns fetchListings when filters or coordinates change, passing an explicit radius unless the user selects all distances.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Select Or Locate Yourself",
+          "lineRange": [
+            69,
+            130
+          ],
+          "explanation": "The location picker updates local coordinates and optionally persists them through updateProfile. Browser geolocation can also supply coordinates, with a Nominatim reverse-geocoding request used to obtain an address and a coordinate label kept as fallback.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Request A Food Claim",
+          "lineRange": [
+            132,
+            160
+          ],
+          "explanation": "The claim handler sends anonymous users to login and blocks donors in the interface before calling the listings API. The server still enforces the receiver role, accepted connection, expiry, and availability; this UI handler displays any returned error and refreshes listings after success.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Present Results And Controls",
+          "lineRange": [
+            162,
+            373
+          ],
+          "explanation": "The rendered page combines location selection, filter controls, loading/error messages, and the grid/map choice. Donation cards link to details and expose applicable claim actions, while the map receives the same fetched listing set.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "app/routers/connections.py": {
+      "overview": "This router maintains donor–receiver relationship requests, which the food-claim endpoint later requires to be accepted. It exposes request, acceptance, decline, listing, and peer-status operations, all using the current authenticated user.",
+      "sections": [
+        {
+          "title": "Create Or Reconcile Requests",
+          "lineRange": [
+            32,
+            138
+          ],
+          "explanation": "Request creation rejects self-connections, missing users, and pairs that are not a donor and receiver. An existing accepted or same-direction pending request returns conflict; an opposite pending request is accepted, and a declined request can be reopened. The relationship change and its notification are committed together.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Accept Or Decline Relationships",
+          "lineRange": [
+            146,
+            208
+          ],
+          "explanation": "Only the addressee may accept a connection, while either participant may decline it. These endpoints update status and commit, with acceptance also notifying the requester. The code does not restrict these operations exclusively to the pending state.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Query Your Relationship State",
+          "lineRange": [
+            216,
+            277
+          ],
+          "explanation": "The list endpoint scopes connections to the current requester or addressee and can filter by stored status. The peer lookup converts pending into pending_sent or pending_received, which helps the interface choose the next action.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "app/routers/listings.py": {
+      "overview": "This router contains the central donation workflow: publish, discover, edit, cancel, claim, and confirm pickup. Its claim handler demonstrates how database transactions protect availability, while image, notification, and email helpers support the surrounding user experience.",
+      "sections": [
+        {
+          "title": "Expire And Fetch Offers",
+          "lineRange": [
+            86,
+            134
+          ],
+          "explanation": "The scheduled cleanup uses a fresh session and a bulk update to expire only available listings whose expiry is past. The single-record helper eager-loads the donor, returns 404 for missing records, and also changes an available past-due listing to expired.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Publish An Available Donation",
+          "lineRange": [
+            147,
+            254
+          ],
+          "explanation": "FastAPI validates multipart fields and the handler checks that pickup end follows pickup start. The image helper returns a CDN or placeholder URL, then the listing is committed with the authenticated donor ID and an application-chosen available status. Re-querying with selectinload prepares donor details for the response.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Filter And Rank Discovery",
+          "lineRange": [
+            268,
+            363
+          ],
+          "explanation": "The endpoint applies food-type/status criteria and excludes expired offers in the default/available path. Without coordinates, pagination happens in SQL; with coordinates, matching rows are fetched and geographic distances are computed in Python before sorting and slicing. A radius is enforced only when max_distance_km is supplied, and listings without coordinates remain included.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Read Edit And Cancel",
+          "lineRange": [
+            373,
+            507
+          ],
+          "explanation": "The direct browser handlers serve the built React index for new-listing and HTML detail navigation, while API detail calls return listing data. Editing requires the owning donor and an available listing. Cancellation preserves the row, rejects only already-cancelled or picked-up listings, and does not update an associated claim.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Lock Before Creating Claims",
+          "lineRange": [
+            519,
+            610
+          ],
+          "explanation": "The receiver-only handler selects the listing FOR UPDATE before checking an accepted donor–receiver connection, expiry, and available status. It creates a pending Claim and changes the offer to claimed, committing both in one transaction. On PostgreSQL, the row lock serializes competing claims until commit; this mechanism should be checked under PostgreSQL concurrency separately from SQLite tests.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Notify After Claim Commit",
+          "lineRange": [
+            616,
+            680
+          ],
+          "explanation": "After committing the claim, the handler loads receiver/donor details and persists a notification in a separate transaction before returning. It then queues email as a FastAPI background task for after the response. Email failure does not undo the claim; a notification database failure can still produce an error after the claim itself succeeded.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Confirm The Physical Pickup",
+          "lineRange": [
+            691,
+            768
+          ],
+          "explanation": "The handler identifies the active pending/confirmed claim and allows only the listing donor or claiming receiver to complete it. It also requires the listing to be claimed, then commits completed claim and picked_up listing states together. The final eager-loaded claim is returned to the caller.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "app/core/notification_service.py": {
+      "overview": "This shared helper creates stored in-app messages for claim and expiry events. Its small API lets routers and scheduled jobs reuse persistence logic while keeping responsibility for transaction completion in the caller.",
+      "sections": [
+        {
+          "title": "Caller Owns The Transaction",
+          "lineRange": [
+            38,
+            68
+          ],
+          "explanation": "The function accepts an existing async session, user ID, and message instead of opening its own connection. Some prose here says it commits and returns a committed row, so compare those comments with the actual flush/refresh implementation below.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Flush Refresh And Return",
+          "lineRange": [
+            69,
+            82
+          ],
+          "explanation": "A Notification is added and flushed to send its insert within the current transaction, then refreshed to load generated values. There is no commit in this helper, so the caller must commit for durability and can still roll the write back. Logging records the new ID and a bounded message preview.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "app/core/scheduler.py": {
+      "overview": "This module defines the expiry-warning job used by FastAPI's scheduler lifecycle. It finds available food approaching expiry, creates one stored warning per listing, and optionally emails the donor; job registration intervals are configured in app/main.py.",
+      "sections": [
+        {
+          "title": "Find The Warning Window",
+          "lineRange": [
+            68,
+            121
+          ],
+          "explanation": "The job computes a UTC interval from now to one hour ahead and queries available listings whose expiry falls inside it. It opens its own async session because no HTTP request is providing get_db, then handles each matching listing separately.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Deduplicate And Locate Donor",
+          "lineRange": [
+            124,
+            174
+          ],
+          "explanation": "Each listing uses an expiry-warn marker containing its ID, so a prior notification suppresses another warning. The donor is fetched for the email address, and missing donors are skipped. This is notification-text deduplication rather than a dedicated delivery-state column.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Store Then Attempt Email",
+          "lineRange": [
+            176,
+            214
+          ],
+          "explanation": "The warning message is saved through create_notification and explicitly committed before email is attempted. That ordering keeps the in-app warning even if delivery fails, but this is not a durable email retry queue. The catch-all handler logs unexpected per-listing failures and rolls back remaining session work.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "frontend/src/components/Chat/UnifiedChatWidget.jsx": {
+      "overview": "This shared widget combines public channels, connected-user direct-message selection, historical messages, and a live WebSocket. It illustrates the pickup-chat tour step by separating REST history loading from the connection used for new messages.",
+      "sections": [
+        {
+          "title": "Channel State And History",
+          "lineRange": [
+            20,
+            83
+          ],
+          "explanation": "State stores the active channel, peer list, messages, and visibility, while refs retain the socket and scroll anchor. An event can open a particular private conversation; selecting the private picker loads accepted connections, and selecting a conversation fetches its REST history.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Own The Socket Lifecycle",
+          "lineRange": [
+            86,
+            156
+          ],
+          "explanation": "The effect closes the socket when authentication disappears and constructs ws or wss URLs from environment settings and browser location. Incoming chat messages are appended with ID deduplication, and cleanup closes the connection when dependencies change or the component unmounts. This effect follows user/token changes and does not automatically retry every disconnection.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Send And Filter Messages",
+          "lineRange": [
+            158,
+            197
+          ],
+          "explanation": "The send handler requires nonblank text and an open connection, then transmits message and channel_id as JSON. It clears the input immediately; the server broadcast supplies the displayed message. Rendering filters stored messages to the active channel, which is a UI choice rather than server authorization.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Render Public And Direct Chat",
+          "lineRange": [
+            199,
+            367
+          ],
+          "explanation": "The popup renders channel navigation, connected-user selection, the message timeline, and a composer with connection state. Private-channel labels communicate the intended conversation structure, but the backend history/write paths still need participant checks before they provide full privacy protection.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "app/routers/chat.py": {
+      "overview": "This router persists chat messages and delivers live updates to WebSockets authenticated with a JWT query parameter. It demonstrates the distinction between durable history in the database and process-local connection state, including the current limits of private-channel access control.",
+      "sections": [
+        {
+          "title": "Track And Target Live Sockets",
+          "lineRange": [
+            27,
+            73
+          ],
+          "explanation": "ConnectionManager stores socket/user pairs in a Python dictionary and removes dead connections. For a parseable private channel, broadcast filters recipients to the two user IDs in its name; otherwise it broadcasts to active sockets. This dictionary does not coordinate delivery between separate server workers.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Load Persisted Channel History",
+          "lineRange": [
+            76,
+            109
+          ],
+          "explanation": "The REST endpoint reads the newest bounded set of messages for the supplied channel, eager-loads sender identity, and reverses them for chronological display. It has a database dependency but no current-user dependency or channel-membership check. Consequently a private-looking channel name alone does not protect history access.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Authenticate A Live Connection",
+          "lineRange": [
+            112,
+            161
+          ],
+          "explanation": "The handshake requires a token, decodes its subject, and confirms the user still exists in the database before accepting the socket. Rejected identities are closed with a policy-violation code. Successful connections receive their user information in a confirmation event.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Persist And Broadcast Incoming Text",
+          "lineRange": [
+            163,
+            206
+          ],
+          "explanation": "The loop parses JSON, strips message/channel strings, ignores empty text, and commits a ChatMessage using a new session. It then broadcasts a response containing stored identity and timestamp fields. The loop does not enforce private-channel membership or validate input with ChatMessageCreate, so authentication does not establish authorization to every named conversation.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "tests/conftest.py": {
+      "overview": "The test configuration replaces production persistence with a fresh in-memory SQLite database and supplies repeatable users and HTTP clients. It also mocks external services, making API behavior tests independent of Cloudinary uploads and SMTP delivery.",
+      "sections": [
+        {
+          "title": "Create Isolated Database State",
+          "lineRange": [
+            44,
+            91
+          ],
+          "explanation": "StaticPool keeps the in-memory database shared by the test connections, and the session factory avoids expiring objects after commit. An autouse fixture patches session factories used by database, listing cleanup, and scheduler modules, creates tables before the test, then drops tables and restores originals afterward.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Replace Services And HTTP Dependencies",
+          "lineRange": [
+            94,
+            145
+          ],
+          "explanation": "The external-service fixture replaces upload/email functions and scheduler lifecycle calls with controlled stand-ins. The client fixture overrides FastAPI get_db and uses HTTPX ASGITransport, so endpoint calls run in-process without a network server. These replacements demonstrate API logic without establishing real provider or deployment behavior.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Create Role-Specific Users",
+          "lineRange": [
+            149,
+            225
+          ],
+          "explanation": "The helper persists a hashed-password user and creates a signed access token and Bearer header. Individual fixtures choose donor, receiver, secondary actors, or admin roles to exercise permission boundaries. Separate actors make ownership and duplicate-claim cases explicit.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "tests/test_listings.py": {
+      "overview": "These async API tests provide executable examples of the food donation workflow and its permission rules. They use the fixtures from conftest.py, so assertions run against SQLite with mocked upload/email behavior rather than a deployed PostgreSQL system.",
+      "sections": [
+        {
+          "title": "Arrange Listings And Creation Cases",
+          "lineRange": [
+            49,
+            140
+          ],
+          "explanation": "One helper creates an accepted donor–receiver connection, while another publishes a valid multipart donation through the API. Creation tests verify donor ownership and available status, then check that receiver and anonymous creation attempts are rejected. Shared helpers keep later scenarios focused on the behavior under test.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Check Discovery And Details",
+          "lineRange": [
+            144,
+            226
+          ],
+          "explanation": "Public-listing tests assert pagination fields and filter results by category/status. The geographic example creates offers in New York and Los Angeles and requests a radius around New York to show how distance filtering changes results. Detail tests check donor identity and the missing-record 404 path.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Check Successful And Repeated Claims",
+          "lineRange": [
+            230,
+            310
+          ],
+          "explanation": "The successful claim case first establishes the required connection and then checks the pending reservation, claimed listing, and donor notification. The duplicate-claim test awaits one successful request before sending the next and expects 409 for the second. This is a sequential availability test, not proof of PostgreSQL row-lock behavior under simultaneous requests.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Exercise Role And Ownership Guards",
+          "lineRange": [
+            313,
+            431
+          ],
+          "explanation": "The tests reject donor claims and edits by another donor, and reject editing a listing after it is claimed. Cancellation tests confirm the owning donor can soft-delete an offer and an unrelated donor cannot. These examples distinguish role checks from resource ownership.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Confirm Pickup From Either Side",
+          "lineRange": [
+            434,
+            507
+          ],
+          "explanation": "Completion cases establish a connection, publish and claim a listing, then confirm pickup as donor or receiver. Assertions check completed claim and picked_up listing states. A final scenario sends the same action as an uninvolved donor and expects 403.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "Dockerfile": {
+      "overview": "The Dockerfile packages both the React frontend and Python API into one runtime image. Its three stages separate frontend build artifacts and Python dependencies from the final non-root process described in the deployment tour step.",
+      "sections": [
+        {
+          "title": "Build The React Assets",
+          "lineRange": [
+            12,
+            17
+          ],
+          "explanation": "The frontend-builder stage installs Node dependencies and runs the Vite build after copying frontend source. It attempts npm ci first and falls back to npm install, producing the frontend/dist files later copied to the runtime image.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Prepare Python Dependencies",
+          "lineRange": [
+            22,
+            34
+          ],
+          "explanation": "The py-builder stage creates an isolated virtual environment and installs requirements into it. Copying that environment into the next stage avoids repeating dependency installation in the final runtime instructions.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Assemble The Non-Root Runtime",
+          "lineRange": [
+            39,
+            67
+          ],
+          "explanation": "The runner copies application source, the Python environment, and the built React assets, then switches to appuser. Its command starts scripts/start.sh, where database readiness, migrations, optional admin seeding, and Uvicorn startup are handled. EXPOSE documents port 8000; actual host publication is configured outside this image.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    ".github/workflows/tests.yml": {
+      "overview": "This workflow expresses the intended test-before-deploy pipeline for main/master pushes and pull requests. Its current unquoted SQLite URL triggers the analysis YAML parser's fallback, so reading the intended steps does not establish that GitHub Actions accepts or has successfully run the file.",
+      "sections": [
+        {
+          "title": "Triggers And Python Setup",
+          "lineRange": [
+            1,
+            27
+          ],
+          "explanation": "Pushes and pull requests targeting main/master are declared as triggers, and the test job checks out source and sets up Python 3.12. It then installs requirements before running the suite, matching the repository's Python testing approach.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Run The Isolated Suite",
+          "lineRange": [
+            29,
+            36
+          ],
+          "explanation": "The pytest step supplies SQLite and test signing settings and disables email delivery. The DATABASE_URL scalar ends in a colon without quotes, which caused Understand-Anything's YAML parser to fall back during analysis. These lines describe intended CI test configuration; successful local pytest execution does not validate this workflow syntax or a remote run.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Gate The Deployment Hook",
+          "lineRange": [
+            38,
+            58
+          ],
+          "explanation": "The deploy job depends on the test job and is limited to main/master push events. Its shell step skips a missing Render hook secret or makes a POST request when configured. The code records an attempted hook call, not a verified completed deployment.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "app/core/email_service.py": {
+      "overview": "Builds plain-text claim and expiry messages and sends mail asynchronously through configurable SMTP. Disabled email and SMTP/network failures return false instead of undoing food workflows.",
+      "sections": []
+    },
+    "app/db/base.py": {
+      "overview": "Defines the shared SQLAlchemy DeclarativeBase whose metadata collects every mapped application table for persistence and Alembic migrations.",
+      "sections": []
+    },
+    "app/models/__init__.py": {
+      "overview": "Imports all six ORM models so SQLAlchemy relationships and Alembic metadata can discover users, food listings, claims, notifications, chat messages, and connections.",
+      "sections": []
+    },
+    "app/models/chat_message.py": {
+      "overview": "Maps persisted chat messages to a sender, conversation channel, message text, and creation timestamp. Live socket connections are managed separately by the chat router.",
+      "sections": []
+    },
+    "app/models/notification.py": {
+      "overview": "Stores a user-owned notification message with read state and creation time. Its user/read index supports efficient unread notification queries.",
+      "sections": []
+    },
+    "app/routers/admin.py": {
+      "overview": "Provides admin-only JSON analytics and an HTML dashboard endpoint. Aggregates listing counts, completed pickups, user roles, food categories, and a zero-filled 30-day activity series.",
+      "sections": []
+    },
+    "app/schemas/connection.py": {
+      "overview": "Defines validated connection request/status payloads and ORM-readable responses containing relationship IDs, timestamps, status, and optional public user profiles.",
+      "sections": []
+    },
+    "migrations/env.py": {
+      "overview": "Connects Alembic to typed application settings and registered SQLAlchemy metadata. Supports offline SQL generation and async online migrations through a synchronous Alembic bridge.",
+      "sections": []
+    },
+    "tests/test_admin.py": {
+      "overview": "Checks admin analytics access and dashboard responses for admins, donors, receivers, and unauthenticated clients.",
+      "sections": []
+    },
+    "tests/test_auth.py": {
+      "overview": "Exercises donor/receiver registration, duplicate email and admin-signup rejection, password login, and authenticated profile retrieval using valid and invalid tokens.",
+      "sections": []
+    },
+    "tests/test_chat.py": {
+      "overview": "Checks REST chat history for empty channels and persisted messages with sender profile information. These tests do not validate WebSocket behavior or private-channel authorization.",
+      "sections": []
+    },
+    "tests/test_connections.py": {
+      "overview": "Tests the connection request, perspective-specific pending status, and acceptance flow; also verifies that claiming without an accepted donor connection returns 403.",
+      "sections": []
+    },
+    "tests/test_notifications.py": {
+      "overview": "Checks user-scoped notification lists, unread filtering, marking notifications read, and rejection when another user attempts to read a notification.",
+      "sections": []
+    },
+    "frontend/src/components/Connections/ConnectionsModal.jsx": {
+      "overview": "Displays incoming requests, accepted donor–receiver connections, and outgoing requests. Calls the connections API to accept or decline invitations and can open a conversation with a connected peer.",
+      "sections": []
+    },
+    "frontend/src/components/DonationMapView.jsx": {
+      "overview": "Displays donation and receiver markers on a Leaflet/OpenStreetMap map, fitting bounds to available coordinates. Rebuilds markers as listings or receiver location change and links donation popups to listing details.",
+      "sections": []
+    },
+    "frontend/src/components/FaqSection.jsx": {
+      "overview": "Renders the landing-page FAQ with category filters, keyword search, and expandable answers. Its text is static guidance rather than backend validation or enforcement of food safety requirements.",
+      "sections": []
+    },
+    "frontend/src/components/Footer.jsx": {
+      "overview": "Renders the shared AaharSetu footer with navigation links and a current-year copyright label. Styling is imported from Footer.css.",
+      "sections": []
+    },
+    "frontend/src/components/LocationPickerModal.jsx": {
+      "overview": "Lets users select a location with a draggable Leaflet marker, map clicks, address search, or browser geolocation. Calls OpenStreetMap Nominatim to resolve coordinates and addresses, then returns the selection through onSave.",
+      "sections": []
+    },
+    "frontend/src/components/Navbar.jsx": {
+      "overview": "Renders role-aware desktop/mobile navigation and login/logout controls. Polls connection requests every 15 seconds for a badge, opens the connection modal, and dispatches events to focus direct chats.",
+      "sections": []
+    },
+    "frontend/src/components/ProtectedRoute.jsx": {
+      "overview": "Waits for auth initialization, redirects anonymous users to login while preserving the intended destination, and displays an access-denied message for the wrong role. This frontend guard complements the backend permission checks.",
+      "sections": []
+    },
+    "frontend/src/main.jsx": {
+      "overview": "Mounts App into the HTML root with ReactDOM.createRoot and React.StrictMode. Imports the shared frontend stylesheet before bootstrapping the page.",
+      "sections": []
+    },
+    "frontend/src/pages/AdminDashboardPage.jsx": {
+      "overview": "Loads administrator statistics and displays totals, food-type distribution, and a 30-day listing time series. Uses Chart.js doughnut and line charts and shows loading/error states around the API request.",
+      "sections": []
+    },
+    "frontend/src/pages/DonorDashboardPage.jsx": {
+      "overview": "Fetches listings, filters the returned page to the signed-in donor, and displays totals and completion controls. Lets the donor update a saved pickup location and mark a claimed listing as picked up.",
+      "sections": []
+    },
+    "frontend/src/pages/HomePage.jsx": {
+      "overview": "Introduces the food redistribution workflow with donor/receiver calls to action and a FAQ. Adapts its prominent navigation action to the authenticated user role.",
+      "sections": []
+    },
+    "frontend/src/pages/ListingDetailPage.jsx": {
+      "overview": "Loads one food listing and its donor connection status, displaying food details and pickup information. Coordinates connection requests/acceptance, claim and pickup actions, and opening the donor–receiver chat channel.",
+      "sections": []
+    },
+    "frontend/src/pages/LoginPage.jsx": {
+      "overview": "Collects email/password credentials, calls the shared auth login action, and routes the signed-in user to the requested page or the appropriate donor/admin/browse destination. Shows submission and authentication error feedback.",
+      "sections": []
+    },
+    "frontend/src/pages/SignupPage.jsx": {
+      "overview": "Collects donor/receiver registration details through the shared authentication context. After account creation, signs the user in and redirects to the role-appropriate destination, surfacing validation errors.",
+      "sections": []
+    },
+    "app/core/config.py": {
+      "overview": "Loads and validates environment-backed application settings, including database URL normalization, JWT settings, CORS origins, email, and Cloudinary configuration.",
+      "sections": []
+    },
+    "app/core/security.py": {
+      "overview": "Hashes and checks passwords with bcrypt and creates signed access/refresh JWTs; token decoding verifies signature and expiry.",
+      "sections": []
+    },
+    "app/routers/__init__.py": {
+      "overview": "Marks the router package and documents the intended feature-oriented endpoint modules; application wiring imports those modules from app/main.py.",
+      "sections": []
+    },
+    "app/routers/auth.py": {
+      "overview": "Implements donor/receiver signup, password login returning JWTs, and current-user profile retrieval and editing. Self-signup cannot create admins.",
+      "sections": []
+    },
+    "app/routers/notifications.py": {
+      "overview": "Lists only the current user's notifications with pagination/unread filtering and marks owned notifications read using an idempotent GET endpoint.",
+      "sections": []
+    },
+    "app/routers/pages.py": {
+      "overview": "Renders the legacy Jinja interface using cookie-based JWT login, donor listings, browsing, donation details, and notifications. Mounted under /pages, while several internal links retain older root URLs.",
+      "sections": []
+    },
+    "app/schemas/chat.py": {
+      "overview": "Defines chat input fields and history response records with sender identity, channel, message text, and creation time. The WebSocket receive loop constructs records directly rather than validating ChatMessageCreate.",
+      "sections": []
+    },
+    "app/schemas/token.py": {
+      "overview": "Defines the login response containing access and refresh JWTs plus bearer type, and the internal decoded user-ID model. A schema does not provide token refresh behavior by itself.",
+      "sections": []
+    },
+    "scripts/seed_admin.py": {
+      "overview": "Creates an initial verified admin from environment-provided credentials, refusing missing/short credentials and conflicting non-admin accounts. Existing admin accounts are left unchanged.",
+      "sections": []
+    },
+    "app/core/utils.py": {
+      "overview": "Provides timezone-aware expiry checks and Haversine geographic distance calculation used by listing discovery. Missing coordinates are allowed by the radius helper.",
+      "sections": []
+    },
+    "app/schemas/__init__.py": {
+      "overview": "Re-exports user, token, listing, claim, and notification Pydantic schemas as a shared import surface.",
+      "sections": []
+    },
+    "app/schemas/claim.py": {
+      "overview": "Separates optional claim notes, future update fields, full claim responses with receiver details, and compact claim summaries. Claim identity and status are controlled by workflow endpoints rather than create input.",
+      "sections": []
+    },
+    "app/schemas/food_listing.py": {
+      "overview": "Defines validated donation fields, optional edit fields, full responses with donor details, lightweight listing summaries, and pagination envelopes. The shared base validates pickup-window ordering.",
+      "sections": []
+    },
+    "app/schemas/notification.py": {
+      "overview": "Defines stored notification responses and internal create/read-state update contracts. Public routes expose listing and marking notifications read, rather than arbitrary client creation.",
+      "sections": []
+    },
+    "app/schemas/user.py": {
+      "overview": "Defines profile, signup, partial update, authenticated response, and limited public user schemas. Passwords occur only in signup input and password hashes are excluded from responses.",
+      "sections": []
+    },
+    "tests/test_edge_cases.py": {
+      "overview": "Tests invalid listing quantity, pickup windows and coordinates, expired/malformed JWTs, Haversine calculations, and stale-listing cleanup.",
+      "sections": []
+    },
+    ".dockerignore": {
+      "overview": "Controls the Docker build context by excluding Git metadata, local secrets, Python environments, caches, and documentation.",
+      "sections": []
+    },
+    "docker-compose.yml": {
+      "overview": "Starts PostgreSQL 16 with a persistent volume and health check, then builds the application and runs migrations before a reload-enabled Uvicorn server.",
+      "sections": []
+    },
+    ".env.example": {
+      "overview": "Documents environment variable names and example values for application settings, PostgreSQL, JWT signing, SMTP email, and Cloudinary. It is a configuration template rather than the local secrets file.",
+      "sections": []
+    },
+    "DEPLOYMENT.md": {
+      "overview": "Explains Render Blueprint/manual deployment, environment configuration, admin seeding, and the built React/FastAPI/PostgreSQL deployment architecture.",
+      "sections": []
+    },
+    "INTERVIEW_QUESTIONS.md": {
+      "overview": "Provides architecture explanations, engineering tradeoffs, limitations, interview questions, and mock answers. Some descriptions and counts reflect earlier project versions.",
+      "sections": []
+    },
+    "alembic.ini": {
+      "overview": "Configures Alembic migration locations, generated revision filenames, and logging. Database connection details are supplied by the migration environment and application settings.",
+      "sections": []
+    },
+    "pyproject.toml": {
+      "overview": "Declares Python 3.12 and the backend runtime/testing dependencies, including FastAPI, SQLAlchemy, Alembic, JWT utilities, SMTP, image upload, and async database drivers.",
+      "sections": []
+    },
+    "pytest.ini": {
+      "overview": "Enables automatic asyncio test mode, configures test discovery and project imports, and selects verbose short-traceback output with selected warning filters.",
+      "sections": []
+    },
+    "render.yaml": {
+      "overview": "Declares a Docker web service and PostgreSQL database for Render, wiring database credentials, a generated signing key, production flags, and the health-check path.",
+      "sections": []
+    },
+    "requirements.txt": {
+      "overview": "Lists the pip-installable backend, database, authentication, upload, email, scheduling, and test dependencies used by Docker and CI.",
+      "sections": []
+    },
+    "app/templates/base.html": {
+      "overview": "Provides the legacy Jinja layout, navigation, shared styles, template blocks, and a helper exposing the server-provided access token to JavaScript API requests.",
+      "sections": []
+    },
+    "app/templates/browse.html": {
+      "overview": "Renders legacy food browsing with filters and listing cards, with JavaScript posting receiver claims to the listings API.",
+      "sections": []
+    },
+    "app/templates/index.html": {
+      "overview": "Renders the legacy landing page with donor/receiver signup calls to action and an explanation of food redistribution.",
+      "sections": []
+    },
+    "app/templates/listing_detail.html": {
+      "overview": "Renders a legacy listing detail page with role/status-dependent actions for claiming, editing, cancelling, and completing pickup through API requests.",
+      "sections": []
+    },
+    "app/templates/notifications.html": {
+      "overview": "Displays a user notification inbox and read-state actions using the shared legacy layout.",
+      "sections": []
+    },
+    "docs/stqa/BLACK_BOX_TEST_DESIGN.md": {
+      "overview": "Specifies verification checklists, login test cases, equivalence partitions, boundary values, claim decision tables, and listing lifecycle scenarios for academic testing labs.",
+      "sections": []
+    },
+    "docs/stqa/DEFECT_REPORTING_AND_METRICS.md": {
+      "overview": "Documents a defect lifecycle, example defect reports, top-down integration testing, and quality/productivity formulas. Historical defect examples are not proof of current open defects.",
+      "sections": []
+    },
+    "docs/stqa/FINAL_TEST_SUMMARY_REPORT.md": {
+      "overview": "Records an academic testing evaluation, module results, defect summaries, metrics, and sign-off recommendations. Recorded counts are historical rather than a live test run.",
+      "sections": []
+    },
+    "docs/stqa/IEEE_829_TEST_PLAN.md": {
+      "overview": "Defines the academic IEEE 829 test plan: scope, risks, strategy, pass/fail criteria, deliverables, schedule, environment, and responsibilities.",
+      "sections": []
+    },
+    "docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md": {
+      "overview": "Offers a 12-slide presentation script, lab demonstrations, syllabus mapping, and viva answers for explaining testing and the application architecture.",
+      "sections": []
+    },
+    "docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md": {
+      "overview": "Explains control-flow graphs, cyclomatic complexity, grade-calculation and Haversine examples, and coverage concepts. Coverage claims should be checked against actual instrumentation.",
+      "sections": []
+    },
+    ".python-version": {
+      "overview": "Selects Python 3.12 for tools that honor a project Python version file.",
+      "sections": []
+    },
+    "app/__init__.py": {
+      "overview": "Marks the app directory as the backend Python package.",
+      "sections": []
+    },
+    "app/core/__init__.py": {
+      "overview": "Marks the shared core utilities directory as a Python package.",
+      "sections": []
+    },
+    "app/db/__init__.py": {
+      "overview": "Marks the database infrastructure directory as a Python package.",
+      "sections": []
+    },
+    "app/static/css/main.css": {
+      "overview": "Defines the legacy server-rendered interface design tokens, typography, navigation, layout, forms, cards, buttons, badges, and responsive presentation.",
+      "sections": []
+    },
+    "app/templates/admin/dashboard.html": {
+      "overview": "Renders server-provided admin analytics and creates Chart.js food-type and time-series charts from JSON embedded by Jinja.",
+      "sections": []
+    },
+    "app/templates/auth/login.html": {
+      "overview": "Renders the legacy login form for the server-side login/cookie flow with status feedback.",
+      "sections": []
+    },
+    "app/templates/auth/signup.html": {
+      "overview": "Renders donor/receiver registration and submits validated JSON to the authentication API before guiding the user to login.",
+      "sections": []
+    },
+    "app/templates/donor/dashboard.html": {
+      "overview": "Renders a donor listing dashboard and a multipart creation form that can submit food details and an optional image.",
+      "sections": []
+    },
+    "app/templates/errors/404.html": {
+      "overview": "Provides a standalone legacy page for a missing resource.",
+      "sections": []
+    },
+    "frontend/index.html": {
+      "overview": "Provides the AaharSetu browser document and React mounting container, loading the frontend entry module.",
+      "sections": []
+    },
+    "frontend/package.json": {
+      "overview": "Declares React/Vite development and build scripts plus router, icon, map, and chart dependencies for the AaharSetu frontend.",
+      "sections": []
+    },
+    "frontend/src/components/Chat/UnifiedChatWidget.css": {
+      "overview": "Styles the floating chat launcher, conversation panel, message timeline, and channel controls.",
+      "sections": []
+    },
+    "frontend/src/components/Connections/ConnectionsModal.css": {
+      "overview": "Styles the connections modal, peer cards, pending/accepted tabs, and accept/decline/chat actions.",
+      "sections": []
+    },
+    "frontend/src/components/Footer.css": {
+      "overview": "Styles the React footer layout, links, and responsive presentation.",
+      "sections": []
+    },
+    "frontend/src/components/Navbar.css": {
+      "overview": "Styles the React navigation bar and its responsive interface.",
+      "sections": []
+    },
+    "frontend/src/index.css": {
+      "overview": "Defines global React design tokens, layout utilities, cards, buttons, form controls, status badges, alerts, and tables.",
+      "sections": []
+    },
+    "frontend/vite.config.js": {
+      "overview": "Enables React development on port 5173 and proxies HTTP/WebSocket /api requests to FastAPI on port 8000 while stripping the /api prefix.",
+      "sections": []
+    },
+    "main.py": {
+      "overview": "Contains a placeholder console greeting. The actual web application entry point is app.main:app.",
+      "sections": []
+    },
+    "migrations/README": {
+      "overview": "Empty migration-directory placeholder; migration behavior is defined by env.py and the revision scripts.",
+      "sections": []
+    },
+    "migrations/script.py.mako": {
+      "overview": "Templates the metadata, imports, upgrade, and downgrade functions for newly generated Alembic revision files.",
+      "sections": []
+    },
+    "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py": {
+      "overview": "Introduces users, food listings, claims, and notifications with enum types, indexes, relationships, and reversible schema operations.",
+      "sections": []
+    },
+    "migrations/versions/c7e3f89012ab_add_chat_messages_table.py": {
+      "overview": "Adds persistent chat messages, sender references, channel identifiers, timestamps, and indexes after the initial application schema.",
+      "sections": []
+    },
+    "migrations/versions/d8e9012345ab_add_connections_table.py": {
+      "overview": "Adds donor/receiver connections with request status and requester tracking after the chat migration.",
+      "sections": []
+    },
+    "migrations/versions/e8a9012345ef_add_location_to_users_table.py": {
+      "overview": "Adds optional latitude, longitude, and address fields to user profiles, with reversible column operations.",
+      "sections": []
+    },
+    "scripts/__init__.py": {
+      "overview": "Marks operational scripts as a package so commands such as python -m scripts.seed_admin can run.",
+      "sections": []
+    },
+    "scripts/start.sh": {
+      "overview": "Waits for database readiness, applies Alembic migrations, optionally seeds an admin from environment values, and starts Uvicorn using the platform PORT.",
+      "sections": []
+    },
+    "scripts/stqa_labs/ieee829_test_plan.md": {
+      "overview": "Contains an academic IEEE 829 master test plan covering the food redistribution system and testing lab deliverables.",
+      "sections": []
+    },
+    "scripts/stqa_labs/lab1_fault_error_failure.py": {
+      "overview": "Demonstrates intentionally faulty division versus a corrected implementation and prints Basic COCOMO effort/timeline estimates for Waterfall and Agile examples.",
+      "sections": []
+    },
+    "scripts/stqa_labs/lab5_6_metrics_calculator.py": {
+      "overview": "Prints defect density, testing productivity, pass percentage, and other metrics for fixed syllabus and project sample datasets. It does not measure the repository automatically.",
+      "sections": []
+    },
+    "scripts/stqa_labs/lab8_whitebox_cyclomatic.py": {
+      "overview": "Demonstrates grade branches and a separate Haversine implementation with sample basis-path checks. Printed coverage claims are illustrative rather than instrumented coverage.",
+      "sections": []
+    },
+    "tests/test_health.py": {
+      "overview": "Exercises the health endpoint through the isolated API client and checks the reported application/database status.",
+      "sections": []
+    }
+  }
+}

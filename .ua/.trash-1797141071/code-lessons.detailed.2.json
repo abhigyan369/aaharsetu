@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-13T05:50:00.473757+00:00",
+  "files": {
+    "app/core/cloudinary_service.py": {
+      "overview": "This helper turns an optional uploaded image into a URL for the food listing. It isolates Cloudinary configuration and upload work from HTTP workflow handling, illustrating how the publishing step integrates an external service.",
+      "sections": [
+        {
+          "title": "Configuration And Upload Limits",
+          "lineRange": [
+            60,
+            103
+          ],
+          "explanation": "The constants allow JPEG/PNG files and set a five-megabyte limit, while a sample CDN image supplies the no-upload case. Module initialization configures the SDK from typed settings; missing credentials still allow listings that use the placeholder.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Validate Before Uploading",
+          "lineRange": [
+            107,
+            153
+          ],
+          "explanation": "The validator checks supplied filename extensions, content types, and byte length, raising 422 or 413 for invalid input. These are declared metadata checks; the implementation does not inspect image magic bytes.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Offload The SDK Call",
+          "lineRange": [
+            157,
+            239
+          ],
+          "explanation": "upload_image returns the placeholder immediately when no file is provided, otherwise reads all bytes and validates them. It binds upload options with partial and calls the synchronous SDK in a thread executor so the event loop can continue serving other work. A successful secure_url becomes the stored image URL, while upload exceptions become a generic HTTP 500.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "frontend/src/pages/BrowsePage.jsx": {
+      "overview": "This page lets receivers discover donations by category, status, and location, then switch between card and map presentations. It connects the discovery tour step to the API client and stores a signed-in user's selected location through the auth context.",
+      "sections": [
+        {
+          "title": "Filters Drive Listing Requests",
+          "lineRange": [
+            8,
+            67
+          ],
+          "explanation": "Component state holds the current location, filters, result list, and request status. The initial radius is 10 km; an effect reruns fetchListings when filters or coordinates change, passing an explicit radius unless the user selects all distances.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Select Or Locate Yourself",
+          "lineRange": [
+            69,
+            130
+          ],
+          "explanation": "The location picker updates local coordinates and optionally persists them through updateProfile. Browser geolocation can also supply coordinates, with a Nominatim reverse-geocoding request used to obtain an address and a coordinate label kept as fallback.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Request A Food Claim",
+          "lineRange": [
+            132,
+            160
+          ],
+          "explanation": "The claim handler sends anonymous users to login and blocks donors in the interface before calling the listings API. The server still enforces the receiver role, accepted connection, expiry, and availability; this UI handler displays any returned error and refreshes listings after success.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Present Results And Controls",
+          "lineRange": [
+            162,
+            373
+          ],
+          "explanation": "The rendered page combines location selection, filter controls, loading/error messages, and the grid/map choice. Donation cards link to details and expose applicable claim actions, while the map receives the same fetched listing set.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "app/routers/connections.py": {
+      "overview": "This router maintains donor\u2013receiver relationship requests, which the food-claim endpoint later requires to be accepted. It exposes request, acceptance, decline, listing, and peer-status operations, all using the current authenticated user.",
+      "sections": [
+        {
+          "title": "Create Or Reconcile Requests",
+          "lineRange": [
+            32,
+            138
+          ],
+          "explanation": "Request creation rejects self-connections, missing users, and pairs that are not a donor and receiver. An existing accepted or same-direction pending request returns conflict; an opposite pending request is accepted, and a declined request can be reopened. The relationship change and its notification are committed together.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Accept Or Decline Relationships",
+          "lineRange": [
+            146,
+            208
+          ],
+          "explanation": "Only the addressee may accept a connection, while either participant may decline it. These endpoints update status and commit, with acceptance also notifying the requester. The code does not restrict these operations exclusively to the pending state.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Query Your Relationship State",
+          "lineRange": [
+            216,
+            277
+          ],
+          "explanation": "The list endpoint scopes connections to the current requester or addressee and can filter by stored status. The peer lookup converts pending into pending_sent or pending_received, which helps the interface choose the next action.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "app/routers/listings.py": {
+      "overview": "This router contains the central donation workflow: publish, discover, edit, cancel, claim, and confirm pickup. Its claim handler demonstrates how database transactions protect availability, while image, notification, and email helpers support the surrounding user experience.",
+      "sections": [
+        {
+          "title": "Expire And Fetch Offers",
+          "lineRange": [
+            86,
+            134
+          ],
+          "explanation": "The scheduled cleanup uses a fresh session and a bulk update to expire only available listings whose expiry is past. The single-record helper eager-loads the donor, returns 404 for missing records, and also changes an available past-due listing to expired.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Publish An Available Donation",
+          "lineRange": [
+            147,
+            254
+          ],
+          "explanation": "FastAPI validates multipart fields and the handler checks that pickup end follows pickup start. The image helper returns a CDN or placeholder URL, then the listing is committed with the authenticated donor ID and an application-chosen available status. Re-querying with selectinload prepares donor details for the response.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Filter And Rank Discovery",
+          "lineRange": [
+            268,
+            363
+          ],
+          "explanation": "The endpoint applies food-type/status criteria and excludes expired offers in the default/available path. Without coordinates, pagination happens in SQL; with coordinates, matching rows are fetched and geographic distances are computed in Python before sorting and slicing. A radius is enforced only when max_distance_km is supplied, and listings without coordinates remain included.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Read Edit And Cancel",
+          "lineRange": [
+            373,
+            507
+          ],
+          "explanation": "The direct browser handlers serve the built React index for new-listing and HTML detail navigation, while API detail calls return listing data. Editing requires the owning donor and an available listing. Cancellation preserves the row, rejects only already-cancelled or picked-up listings, and does not update an associated claim.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Lock Before Creating Claims",
+          "lineRange": [
+            519,
+            610
+          ],
+          "explanation": "The receiver-only handler selects the listing FOR UPDATE before checking an accepted donor\u2013receiver connection, expiry, and available status. It creates a pending Claim and changes the offer to claimed, committing both in one transaction. On PostgreSQL, the row lock serializes competing claims until commit; this mechanism should be checked under PostgreSQL concurrency separately from SQLite tests.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Notify After Claim Commit",
+          "lineRange": [
+            616,
+            680
+          ],
+          "explanation": "After committing the claim, the handler loads receiver/donor details and persists a notification in a separate transaction before returning. It then queues email as a FastAPI background task for after the response. Email failure does not undo the claim; a notification database failure can still produce an error after the claim itself succeeded.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Confirm The Physical Pickup",
+          "lineRange": [
+            691,
+            768
+          ],
+          "explanation": "The handler identifies the active pending/confirmed claim and allows only the listing donor or claiming receiver to complete it. It also requires the listing to be claimed, then commits completed claim and picked_up listing states together. The final eager-loaded claim is returned to the caller.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "app/core/notification_service.py": {
+      "overview": "This shared helper creates stored in-app messages for claim and expiry events. Its small API lets routers and scheduled jobs reuse persistence logic while keeping responsibility for transaction completion in the caller.",
+      "sections": [
+        {
+          "title": "Caller Owns The Transaction",
+          "lineRange": [
+            38,
+            68
+          ],
+          "explanation": "The function accepts an existing async session, user ID, and message instead of opening its own connection. Some prose here says it commits and returns a committed row, so compare those comments with the actual flush/refresh implementation below.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Flush Refresh And Return",
+          "lineRange": [
+            69,
+            82
+          ],
+          "explanation": "A Notification is added and flushed to send its insert within the current transaction, then refreshed to load generated values. There is no commit in this helper, so the caller must commit for durability and can still roll the write back. Logging records the new ID and a bounded message preview.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "app/core/scheduler.py": {
+      "overview": "This module defines the expiry-warning job used by FastAPI's scheduler lifecycle. It finds available food approaching expiry, creates one stored warning per listing, and optionally emails the donor; job registration intervals are configured in app/main.py.",
+      "sections": [
+        {
+          "title": "Find The Warning Window",
+          "lineRange": [
+            68,
+            121
+          ],
+          "explanation": "The job computes a UTC interval from now to one hour ahead and queries available listings whose expiry falls inside it. It opens its own async session because no HTTP request is providing get_db, then handles each matching listing separately.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Deduplicate And Locate Donor",
+          "lineRange": [
+            124,
+            174
+          ],
+          "explanation": "Each listing uses an expiry-warn marker containing its ID, so a prior notification suppresses another warning. The donor is fetched for the email address, and missing donors are skipped. This is notification-text deduplication rather than a dedicated delivery-state column.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Store Then Attempt Email",
+          "lineRange": [
+            176,
+            214
+          ],
+          "explanation": "The warning message is saved through create_notification and explicitly committed before email is attempted. That ordering keeps the in-app warning even if delivery fails, but this is not a durable email retry queue. The catch-all handler logs unexpected per-listing failures and rolls back remaining session work.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "frontend/src/components/Chat/UnifiedChatWidget.jsx": {
+      "overview": "This shared widget combines public channels, connected-user direct-message selection, historical messages, and a live WebSocket. It illustrates the pickup-chat tour step by separating REST history loading from the connection used for new messages.",
+      "sections": [
+        {
+          "title": "Channel State And History",
+          "lineRange": [
+            20,
+            83
+          ],
+          "explanation": "State stores the active channel, peer list, messages, and visibility, while refs retain the socket and scroll anchor. An event can open a particular private conversation; selecting the private picker loads accepted connections, and selecting a conversation fetches its REST history.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Own The Socket Lifecycle",
+          "lineRange": [
+            86,
+            156
+          ],
+          "explanation": "The effect closes the socket when authentication disappears and constructs ws or wss URLs from environment settings and browser location. Incoming chat messages are appended with ID deduplication, and cleanup closes the connection when dependencies change or the component unmounts. This effect follows user/token changes and does not automatically retry every disconnection.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Send And Filter Messages",
+          "lineRange": [
+            158,
+            197
+          ],
+          "explanation": "The send handler requires nonblank text and an open connection, then transmits message and channel_id as JSON. It clears the input immediately; the server broadcast supplies the displayed message. Rendering filters stored messages to the active channel, which is a UI choice rather than server authorization.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Render Public And Direct Chat",
+          "lineRange": [
+            199,
+            367
+          ],
+          "explanation": "The popup renders channel navigation, connected-user selection, the message timeline, and a composer with connection state. Private-channel labels communicate the intended conversation structure, but the backend history/write paths still need participant checks before they provide full privacy protection.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "app/routers/chat.py": {
+      "overview": "This router persists chat messages and delivers live updates to WebSockets authenticated with a JWT query parameter. It demonstrates the distinction between durable history in the database and process-local connection state, including the current limits of private-channel access control.",
+      "sections": [
+        {
+          "title": "Track And Target Live Sockets",
+          "lineRange": [
+            27,
+            73
+          ],
+          "explanation": "ConnectionManager stores socket/user pairs in a Python dictionary and removes dead connections. For a parseable private channel, broadcast filters recipients to the two user IDs in its name; otherwise it broadcasts to active sockets. This dictionary does not coordinate delivery between separate server workers.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Load Persisted Channel History",
+          "lineRange": [
+            76,
+            109
+          ],
+          "explanation": "The REST endpoint reads the newest bounded set of messages for the supplied channel, eager-loads sender identity, and reverses them for chronological display. It has a database dependency but no current-user dependency or channel-membership check. Consequently a private-looking channel name alone does not protect history access.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Authenticate A Live Connection",
+          "lineRange": [
+            112,
+            161
+          ],
+          "explanation": "The handshake requires a token, decodes its subject, and confirms the user still exists in the database before accepting the socket. Rejected identities are closed with a policy-violation code. Successful connections receive their user information in a confirmation event.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Persist And Broadcast Incoming Text",
+          "lineRange": [
+            163,
+            206
+          ],
+          "explanation": "The loop parses JSON, strips message/channel strings, ignores empty text, and commits a ChatMessage using a new session. It then broadcasts a response containing stored identity and timestamp fields. The loop does not enforce private-channel membership or validate input with ChatMessageCreate, so authentication does not establish authorization to every named conversation.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "tests/conftest.py": {
+      "overview": "The test configuration replaces production persistence with a fresh in-memory SQLite database and supplies repeatable users and HTTP clients. It also mocks external services, making API behavior tests independent of Cloudinary uploads and SMTP delivery.",
+      "sections": [
+        {
+          "title": "Create Isolated Database State",
+          "lineRange": [
+            44,
+            91
+          ],
+          "explanation": "StaticPool keeps the in-memory database shared by the test connections, and the session factory avoids expiring objects after commit. An autouse fixture patches session factories used by database, listing cleanup, and scheduler modules, creates tables before the test, then drops tables and restores originals afterward.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Replace Services And HTTP Dependencies",
+          "lineRange": [
+            94,
+            145
+          ],
+          "explanation": "The external-service fixture replaces upload/email functions and scheduler lifecycle calls with controlled stand-ins. The client fixture overrides FastAPI get_db and uses HTTPX ASGITransport, so endpoint calls run in-process without a network server. These replacements demonstrate API logic without establishing real provider or deployment behavior.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Create Role-Specific Users",
+          "lineRange": [
+            149,
+            225
+          ],
+          "explanation": "The helper persists a hashed-password user and creates a signed access token and Bearer header. Individual fixtures choose donor, receiver, secondary actors, or admin roles to exercise permission boundaries. Separate actors make ownership and duplicate-claim cases explicit.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "tests/test_listings.py": {
+      "overview": "These async API tests provide executable examples of the food donation workflow and its permission rules. They use the fixtures from conftest.py, so assertions run against SQLite with mocked upload/email behavior rather than a deployed PostgreSQL system.",
+      "sections": [
+        {
+          "title": "Arrange Listings And Creation Cases",
+          "lineRange": [
+            49,
+            140
+          ],
+          "explanation": "One helper creates an accepted donor\u2013receiver connection, while another publishes a valid multipart donation through the API. Creation tests verify donor ownership and available status, then check that receiver and anonymous creation attempts are rejected. Shared helpers keep later scenarios focused on the behavior under test.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Check Discovery And Details",
+          "lineRange": [
+            144,
+            226
+          ],
+          "explanation": "Public-listing tests assert pagination fields and filter results by category/status. The geographic example creates offers in New York and Los Angeles and requests a radius around New York to show how distance filtering changes results. Detail tests check donor identity and the missing-record 404 path.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Check Successful And Repeated Claims",
+          "lineRange": [
+            230,
+            310
+          ],
+          "explanation": "The successful claim case first establishes the required connection and then checks the pending reservation, claimed listing, and donor notification. The duplicate-claim test awaits one successful request before sending the next and expects 409 for the second. This is a sequential availability test, not proof of PostgreSQL row-lock behavior under simultaneous requests.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Exercise Role And Ownership Guards",
+          "lineRange": [
+            313,
+            431
+          ],
+          "explanation": "The tests reject donor claims and edits by another donor, and reject editing a listing after it is claimed. Cancellation tests confirm the owning donor can soft-delete an offer and an unrelated donor cannot. These examples distinguish role checks from resource ownership.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Confirm Pickup From Either Side",
+          "lineRange": [
+            434,
+            507
+          ],
+          "explanation": "Completion cases establish a connection, publish and claim a listing, then confirm pickup as donor or receiver. Assertions check completed claim and picked_up listing states. A final scenario sends the same action as an uninvolved donor and expects 403.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "Dockerfile": {
+      "overview": "The Dockerfile packages both the React frontend and Python API into one runtime image. Its three stages separate frontend build artifacts and Python dependencies from the final non-root process described in the deployment tour step.",
+      "sections": [
+        {
+          "title": "Build The React Assets",
+          "lineRange": [
+            12,
+            17
+          ],
+          "explanation": "The frontend-builder stage installs Node dependencies and runs the Vite build after copying frontend source. It attempts npm ci first and falls back to npm install, producing the frontend/dist files later copied to the runtime image.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Prepare Python Dependencies",
+          "lineRange": [
+            22,
+            34
+          ],
+          "explanation": "The py-builder stage creates an isolated virtual environment and installs requirements into it. Copying that environment into the next stage avoids repeating dependency installation in the final runtime instructions.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Assemble The Non-Root Runtime",
+          "lineRange": [
+            39,
+            67
+          ],
+          "explanation": "The runner copies application source, the Python environment, and the built React assets, then switches to appuser. Its command starts scripts/start.sh, where database readiness, migrations, optional admin seeding, and Uvicorn startup are handled. EXPOSE documents port 8000; actual host publication is configured outside this image.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    ".github/workflows/tests.yml": {
+      "overview": "This workflow expresses the intended test-before-deploy pipeline for main/master pushes and pull requests. Its current unquoted SQLite URL triggers the analysis YAML parser's fallback, so reading the intended steps does not establish that GitHub Actions accepts or has successfully run the file.",
+      "sections": [
+        {
+          "title": "Triggers And Python Setup",
+          "lineRange": [
+            1,
+            27
+          ],
+          "explanation": "Pushes and pull requests targeting main/master are declared as triggers, and the test job checks out source and sets up Python 3.12. It then installs requirements before running the suite, matching the repository's Python testing approach.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Run The Isolated Suite",
+          "lineRange": [
+            29,
+            36
+          ],
+          "explanation": "The pytest step supplies SQLite and test signing settings and disables email delivery. The DATABASE_URL scalar ends in a colon without quotes, which caused Understand-Anything's YAML parser to fall back during analysis. These lines describe intended CI test configuration; successful local pytest execution does not validate this workflow syntax or a remote run.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Gate The Deployment Hook",
+          "lineRange": [
+            38,
+            58
+          ],
+          "explanation": "The deploy job depends on the test job and is limited to main/master push events. Its shell step skips a missing Render hook secret or makes a POST request when configured. The code records an attempted hook call, not a verified completed deployment.",
+          "tourOrder": 11
+        }
+      ]
+    }
+  }
+}

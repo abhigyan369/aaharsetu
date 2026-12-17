@@ -1,0 +1,1554 @@
+{
+  "nodes": [
+    {
+      "id": "file:app/routers/chat.py",
+      "type": "file",
+      "name": "chat.py",
+      "filePath": "app/routers/chat.py",
+      "summary": "Provides persisted chat history and JWT-authenticated WebSocket messaging with process-local socket management. Live delivery uses private channel participant IDs, but history and channel writes lack membership authorization.",
+      "tags": [
+        "api-handler",
+        "websocket",
+        "chat"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:app/routers/chat.py:get_chat_history",
+      "type": "function",
+      "name": "get_chat_history",
+      "filePath": "app/routers/chat.py",
+      "lineRange": [
+        77,
+        109
+      ],
+      "summary": "Fetches a bounded channel history with sender data and returns chronological messages; this endpoint currently has no authentication dependency.",
+      "tags": [
+        "api-handler",
+        "websocket",
+        "chat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/chat.py:websocket_chat_endpoint",
+      "type": "function",
+      "name": "websocket_chat_endpoint",
+      "filePath": "app/routers/chat.py",
+      "lineRange": [
+        113,
+        206
+      ],
+      "summary": "Authenticates the WebSocket using its JWT query parameter, stores incoming messages, and broadcasts them to channel-targeted sockets. It does not verify sender membership in private channels.",
+      "tags": [
+        "api-handler",
+        "websocket",
+        "chat"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:app/routers/chat.py:ConnectionManager",
+      "type": "class",
+      "name": "ConnectionManager",
+      "filePath": "app/routers/chat.py",
+      "lineRange": [
+        27,
+        70
+      ],
+      "summary": "Tracks live WebSockets in one process and broadcasts globally or to user IDs parsed from a private channel name.",
+      "tags": [
+        "api-handler",
+        "websocket",
+        "chat"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/routers/notifications.py",
+      "type": "file",
+      "name": "notifications.py",
+      "filePath": "app/routers/notifications.py",
+      "summary": "Lists only the current user's notifications with pagination/unread filtering and marks owned notifications read using an idempotent GET endpoint.",
+      "tags": [
+        "api-handler",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/routers/notifications.py:list_notifications",
+      "type": "function",
+      "name": "list_notifications",
+      "filePath": "app/routers/notifications.py",
+      "lineRange": [
+        50,
+        94
+      ],
+      "summary": "Returns the current user's notifications newest first, optionally filtering unread messages and applying limit/offset pagination.",
+      "tags": [
+        "api-handler",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/routers/notifications.py:mark_notification_read",
+      "type": "function",
+      "name": "mark_notification_read",
+      "filePath": "app/routers/notifications.py",
+      "lineRange": [
+        105,
+        146
+      ],
+      "summary": "Fetches a notification scoped to the current user and sets is_read once; unknown and other-user IDs both return 404.",
+      "tags": [
+        "api-handler",
+        "notifications",
+        "authorization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/routers/pages.py",
+      "type": "file",
+      "name": "pages.py",
+      "filePath": "app/routers/pages.py",
+      "summary": "Renders the legacy Jinja interface using cookie-based JWT login, donor listings, browsing, donation details, and notifications. Mounted under /pages, while several internal links retain older root URLs.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:app/routers/pages.py:_set_auth_cookie",
+      "type": "function",
+      "name": "_set_auth_cookie",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        78,
+        91
+      ],
+      "summary": "Sets the access JWT in an HTTP-only, SameSite=Lax cookie, enabling Secure according to environment/debug settings.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "type": "function",
+      "name": "_get_current_user_from_cookie",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        94,
+        110
+      ],
+      "summary": "Verifies the access-token cookie and converts its subject to internal TokenData, returning None for absent or malformed identity.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/pages.py:_fetch_user",
+      "type": "function",
+      "name": "_fetch_user",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        113,
+        118
+      ],
+      "summary": "Looks up the current user from decoded cookie token data, returning None when no identity is present.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/pages.py:_require_login",
+      "type": "function",
+      "name": "_require_login",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        121,
+        127
+      ],
+      "summary": "Returns a login redirect when token data is absent and otherwise allows the legacy page handler to continue.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/pages.py:landing_page",
+      "type": "function",
+      "name": "landing_page",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        133,
+        152
+      ],
+      "summary": "Loads an optional cookie-authenticated user and renders the legacy landing template with authentication context.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/pages.py:signup_page",
+      "type": "function",
+      "name": "signup_page",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        158,
+        167
+      ],
+      "summary": "Renders the legacy signup form with a donor or receiver role preselection from the query string.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/pages.py:login_page",
+      "type": "function",
+      "name": "login_page",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        173,
+        179
+      ],
+      "summary": "Renders the legacy login template with an optional status message.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/pages.py:login_submit",
+      "type": "function",
+      "name": "login_submit",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        185,
+        229
+      ],
+      "summary": "Checks form credentials, issues an access JWT cookie, and redirects according to donor, receiver, or admin role.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/routers/pages.py:logout",
+      "type": "function",
+      "name": "logout",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        235,
+        239
+      ],
+      "summary": "Deletes the access-token cookie and redirects to the root landing URL.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/pages.py:donor_dashboard",
+      "type": "function",
+      "name": "donor_dashboard",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        245,
+        283
+      ],
+      "summary": "Requires cookie login and donor/admin role, queries the current donor's listings, and renders the legacy dashboard.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:app/routers/pages.py:browse_listings",
+      "type": "function",
+      "name": "browse_listings",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        289,
+        344
+      ],
+      "summary": "Runs expiry cleanup, queries available non-expired listings, applies food-type and ordering choices, and renders the legacy browse template.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/routers/pages.py:listing_detail",
+      "type": "function",
+      "name": "listing_detail",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        350,
+        416
+      ],
+      "summary": "Loads a listing and donor plus relevant active claims to render role-appropriate claim/completion actions in the legacy detail template.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:app/routers/pages.py:notifications_page",
+      "type": "function",
+      "name": "notifications_page",
+      "filePath": "app/routers/pages.py",
+      "lineRange": [
+        422,
+        455
+      ],
+      "summary": "Requires cookie login and renders notifications belonging to the current user.",
+      "tags": [
+        "api-handler",
+        "server-rendering",
+        "legacy-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/schemas/chat.py",
+      "type": "file",
+      "name": "chat.py",
+      "filePath": "app/schemas/chat.py",
+      "summary": "Defines chat input fields and history response records with sender identity, channel, message text, and creation time. The WebSocket receive loop constructs records directly rather than validating ChatMessageCreate.",
+      "tags": [
+        "validation",
+        "serialization",
+        "chat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/chat.py:ChatMessageCreate",
+      "type": "class",
+      "name": "ChatMessageCreate",
+      "filePath": "app/schemas/chat.py",
+      "lineRange": [
+        10,
+        12
+      ],
+      "summary": "Input schema bounding channel length and message length; the current WebSocket loop does not use this model.",
+      "tags": [
+        "validation",
+        "serialization",
+        "chat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/chat.py:ChatMessageOut",
+      "type": "class",
+      "name": "ChatMessageOut",
+      "filePath": "app/schemas/chat.py",
+      "lineRange": [
+        15,
+        25
+      ],
+      "summary": "Serialized chat response with message ID, sender identity/role, channel, content, and creation timestamp.",
+      "tags": [
+        "validation",
+        "serialization",
+        "chat"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:app/schemas/token.py",
+      "type": "file",
+      "name": "token.py",
+      "filePath": "app/schemas/token.py",
+      "summary": "Defines the login response containing access and refresh JWTs plus bearer type, and the internal decoded user-ID model. A schema does not provide token refresh behavior by itself.",
+      "tags": [
+        "validation",
+        "serialization",
+        "jwt"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/token.py:TokenResponse",
+      "type": "class",
+      "name": "TokenResponse",
+      "filePath": "app/schemas/token.py",
+      "lineRange": [
+        21,
+        41
+      ],
+      "summary": "Login response containing access_token, refresh_token, and bearer token_type.",
+      "tags": [
+        "validation",
+        "serialization",
+        "jwt"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:app/schemas/token.py:TokenData",
+      "type": "class",
+      "name": "TokenData",
+      "filePath": "app/schemas/token.py",
+      "lineRange": [
+        45,
+        60
+      ],
+      "summary": "Internal representation of the user ID parsed from a decoded JWT subject.",
+      "tags": [
+        "validation",
+        "serialization",
+        "jwt"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/seed_admin.py",
+      "type": "file",
+      "name": "seed_admin.py",
+      "filePath": "scripts/seed_admin.py",
+      "summary": "Creates an initial verified admin from environment-provided credentials, refusing missing/short credentials and conflicting non-admin accounts. Existing admin accounts are left unchanged.",
+      "tags": [
+        "script",
+        "administration",
+        "bootstrap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/seed_admin.py:seed_admin",
+      "type": "function",
+      "name": "seed_admin",
+      "filePath": "scripts/seed_admin.py",
+      "lineRange": [
+        47,
+        128
+      ],
+      "summary": "Validates environment credentials and idempotently creates a verified admin, refusing to replace an existing non-admin account.",
+      "tags": [
+        "script",
+        "administration",
+        "bootstrap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/conftest.py",
+      "type": "file",
+      "name": "conftest.py",
+      "filePath": "tests/conftest.py",
+      "summary": "Creates fresh in-memory SQLite tables for each test, overrides request and background-job sessions, mocks image/email services, and provides role-specific users and JWT headers.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/conftest.py:setup_test_db",
+      "type": "function",
+      "name": "setup_test_db",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        61,
+        91
+      ],
+      "summary": "Creates fresh SQLite tables before each test, substitutes test sessions for database/listing/scheduler modules, and drops tables and restores factories afterward.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/conftest.py:db_session",
+      "type": "function",
+      "name": "db_session",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        96,
+        99
+      ],
+      "summary": "Yields an async session bound to the isolated test database.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/conftest.py:mock_external_services",
+      "type": "function",
+      "name": "mock_external_services",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        104,
+        122
+      ],
+      "summary": "Replaces Cloudinary uploads, email senders, and scheduler lifecycle calls so tests avoid external services.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/conftest.py:client",
+      "type": "function",
+      "name": "client",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        127,
+        145
+      ],
+      "summary": "Overrides FastAPI get_db with test sessions and yields an HTTPX ASGI client, removing dependency overrides after the test.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/conftest.py:_create_test_user",
+      "type": "function",
+      "name": "_create_test_user",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        149,
+        170
+      ],
+      "summary": "Persists a hashed-password test user, signs an access token, and returns the user, token, and authorization header.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/conftest.py:donor_user",
+      "type": "function",
+      "name": "donor_user",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        174,
+        181
+      ],
+      "summary": "Creates the primary donor test user and Bearer credentials.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/conftest.py:receiver_user",
+      "type": "function",
+      "name": "receiver_user",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        185,
+        192
+      ],
+      "summary": "Creates the primary receiver test user and Bearer credentials.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/conftest.py:other_donor_user",
+      "type": "function",
+      "name": "other_donor_user",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        196,
+        203
+      ],
+      "summary": "Creates a separate donor for listing ownership and authorization tests.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/conftest.py:other_receiver_user",
+      "type": "function",
+      "name": "other_receiver_user",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        207,
+        214
+      ],
+      "summary": "Creates a separate receiver for competing-claim and ownership scenarios.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/conftest.py:admin_user",
+      "type": "function",
+      "name": "admin_user",
+      "filePath": "tests/conftest.py",
+      "lineRange": [
+        218,
+        225
+      ],
+      "summary": "Creates an admin test user and Bearer credentials for admin-route tests.",
+      "tags": [
+        "test",
+        "fixtures",
+        "database"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "function:app/routers/chat.py:get_chat_history",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "function:app/routers/chat.py:get_chat_history",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "function:app/routers/chat.py:websocket_chat_endpoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "function:app/routers/chat.py:websocket_chat_endpoint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "class:app/routers/chat.py:ConnectionManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "class:app/routers/chat.py:ConnectionManager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/models/chat_message.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/models/connection.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/chat.py",
+      "target": "file:app/schemas/chat.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "function:app/routers/notifications.py:list_notifications",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "function:app/routers/notifications.py:list_notifications",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "function:app/routers/notifications.py:mark_notification_read",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "function:app/routers/notifications.py:mark_notification_read",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "file:app/core/dependencies.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/notifications.py",
+      "target": "file:app/schemas/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:_set_auth_cookie",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:_set_auth_cookie",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:_fetch_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:_fetch_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:_require_login",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:_require_login",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:landing_page",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:landing_page",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:signup_page",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:signup_page",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:login_page",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:login_page",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:login_submit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:login_submit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:logout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:logout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:donor_dashboard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:donor_dashboard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:browse_listings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:browse_listings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:listing_detail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:listing_detail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:notifications_page",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "function:app/routers/pages.py:notifications_page",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/core/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/models/claim.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/models/food_listing.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/models/notification.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/schemas/token.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:app/schemas/chat.py",
+      "target": "class:app/schemas/chat.py:ChatMessageCreate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/chat.py",
+      "target": "class:app/schemas/chat.py:ChatMessageCreate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/chat.py",
+      "target": "class:app/schemas/chat.py:ChatMessageOut",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/chat.py",
+      "target": "class:app/schemas/chat.py:ChatMessageOut",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/token.py",
+      "target": "class:app/schemas/token.py:TokenResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/token.py",
+      "target": "class:app/schemas/token.py:TokenResponse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/schemas/token.py",
+      "target": "class:app/schemas/token.py:TokenData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:app/schemas/token.py",
+      "target": "class:app/schemas/token.py:TokenData",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_admin.py",
+      "target": "function:scripts/seed_admin.py:seed_admin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/seed_admin.py",
+      "target": "function:scripts/seed_admin.py:seed_admin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/seed_admin.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/seed_admin.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/seed_admin.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:setup_test_db",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:setup_test_db",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:db_session",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:db_session",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:mock_external_services",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:mock_external_services",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:client",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:client",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:_create_test_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:_create_test_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:donor_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:donor_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:receiver_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:receiver_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:other_donor_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:other_donor_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:other_receiver_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:other_receiver_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:admin_user",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "function:tests/conftest.py:admin_user",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/core/scheduler.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/core/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/db/base.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/db/database.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/models/user.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/conftest.py",
+      "target": "file:app/routers/listings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:app/routers/chat.py:get_chat_history",
+      "target": "class:app/schemas/chat.py:ChatMessageOut",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/chat.py:websocket_chat_endpoint",
+      "target": "function:app/core/security.py:decode_access_token",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "target": "function:app/core/security.py:decode_access_token",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "target": "class:app/schemas/token.py:TokenData",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:landing_page",
+      "target": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:landing_page",
+      "target": "function:app/routers/pages.py:_fetch_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:login_submit",
+      "target": "function:app/core/security.py:verify_password",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:login_submit",
+      "target": "function:app/core/security.py:create_access_token",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:login_submit",
+      "target": "function:app/routers/pages.py:_set_auth_cookie",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:donor_dashboard",
+      "target": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:donor_dashboard",
+      "target": "function:app/routers/pages.py:_require_login",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:donor_dashboard",
+      "target": "function:app/routers/pages.py:_fetch_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:browse_listings",
+      "target": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:browse_listings",
+      "target": "function:app/routers/pages.py:_fetch_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:listing_detail",
+      "target": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:listing_detail",
+      "target": "function:app/routers/pages.py:_fetch_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:notifications_page",
+      "target": "function:app/routers/pages.py:_get_current_user_from_cookie",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:notifications_page",
+      "target": "function:app/routers/pages.py:_require_login",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:app/routers/pages.py:notifications_page",
+      "target": "function:app/routers/pages.py:_fetch_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:scripts/seed_admin.py:seed_admin",
+      "target": "function:app/core/security.py:hash_password",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/conftest.py:_create_test_user",
+      "target": "function:app/core/security.py:hash_password",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/conftest.py:_create_test_user",
+      "target": "function:app/core/security.py:create_access_token",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/conftest.py:donor_user",
+      "target": "function:tests/conftest.py:_create_test_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/conftest.py:receiver_user",
+      "target": "function:tests/conftest.py:_create_test_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/conftest.py:other_donor_user",
+      "target": "function:tests/conftest.py:_create_test_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/conftest.py:other_receiver_user",
+      "target": "function:tests/conftest.py:_create_test_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/conftest.py:admin_user",
+      "target": "function:tests/conftest.py:_create_test_user",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/index.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/auth/signup.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/auth/login.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/donor/dashboard.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/browse.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/listing_detail.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/routers/pages.py",
+      "target": "file:app/templates/notifications.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

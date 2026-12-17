@@ -1,0 +1,1139 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "file:app/main.py",
+      "name": "main.py",
+      "score": 5,
+      "summary": "Assembles FastAPI routers under both /api and legacy direct prefixes, mounts Jinja pages under /pages, and serves a built React frontend. Its lifespan starts expiry jobs at one-minute and fifteen-minute intervals."
+    },
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "score": 5,
+      "summary": "Introduces the food redistribution project, setup, backend structure, Docker, deployment, and academic testing deliverables. Several frontend and authentication descriptions predate the current implementation."
+    },
+    {
+      "id": "file:main.py",
+      "name": "main.py",
+      "score": 5,
+      "summary": "Contains a placeholder console greeting. The actual web application entry point is app.main:app."
+    },
+    {
+      "id": "file:tests/conftest.py",
+      "name": "conftest.py",
+      "score": 2,
+      "summary": "Creates fresh in-memory SQLite tables for each test, overrides request and background-job sessions, mocks image/email services, and provides role-specific users and JWT headers."
+    },
+    {
+      "id": "document:DEPLOYMENT.md",
+      "name": "DEPLOYMENT.md",
+      "score": 2,
+      "summary": "Explains Render Blueprint/manual deployment, environment configuration, admin seeding, and the built React/FastAPI/PostgreSQL deployment architecture."
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:app/models/user.py",
+      "name": "user.py",
+      "fanIn": 21
+    },
+    {
+      "id": "file:app/db/database.py",
+      "name": "database.py",
+      "fanIn": 13
+    },
+    {
+      "id": "file:frontend/src/context/AuthContext.jsx",
+      "name": "AuthContext.jsx",
+      "fanIn": 12
+    },
+    {
+      "id": "file:app/models/food_listing.py",
+      "name": "food_listing.py",
+      "fanIn": 9
+    },
+    {
+      "id": "file:frontend/src/services/api.js",
+      "name": "api.js",
+      "fanIn": 9
+    },
+    {
+      "id": "file:app/core/config.py",
+      "name": "config.py",
+      "fanIn": 8
+    },
+    {
+      "id": "file:app/db/base.py",
+      "name": "base.py",
+      "fanIn": 8
+    },
+    {
+      "id": "file:app/models/notification.py",
+      "name": "notification.py",
+      "fanIn": 8
+    },
+    {
+      "id": "file:app/templates/base.html",
+      "name": "base.html",
+      "fanIn": 8
+    },
+    {
+      "id": "file:app/core/security.py",
+      "name": "security.py",
+      "fanIn": 7
+    },
+    {
+      "id": "file:app/main.py",
+      "name": "main.py",
+      "fanIn": 7
+    },
+    {
+      "id": "file:app/models/claim.py",
+      "name": "claim.py",
+      "fanIn": 7
+    },
+    {
+      "id": "file:app/models/connection.py",
+      "name": "connection.py",
+      "fanIn": 7
+    },
+    {
+      "id": "file:app/routers/listings.py",
+      "name": "listings.py",
+      "fanIn": 6
+    },
+    {
+      "id": "file:app/core/dependencies.py",
+      "name": "dependencies.py",
+      "fanIn": 5
+    },
+    {
+      "id": "file:app/schemas/user.py",
+      "name": "user.py",
+      "fanIn": 5
+    },
+    {
+      "id": "file:tests/conftest.py",
+      "name": "conftest.py",
+      "fanIn": 5
+    },
+    {
+      "id": "file:app/models/chat_message.py",
+      "name": "chat_message.py",
+      "fanIn": 4
+    },
+    {
+      "id": "file:tests/test_listings.py",
+      "name": "test_listings.py",
+      "fanIn": 4
+    },
+    {
+      "id": "service:Dockerfile",
+      "name": "Dockerfile",
+      "fanIn": 4
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:app/routers/listings.py",
+      "name": "listings.py",
+      "fanOut": 15
+    },
+    {
+      "id": "file:app/routers/pages.py",
+      "name": "pages.py",
+      "fanOut": 15
+    },
+    {
+      "id": "file:app/main.py",
+      "name": "main.py",
+      "fanOut": 13
+    },
+    {
+      "id": "file:frontend/src/App.jsx",
+      "name": "App.jsx",
+      "fanOut": 13
+    },
+    {
+      "id": "file:app/routers/auth.py",
+      "name": "auth.py",
+      "fanOut": 7
+    },
+    {
+      "id": "file:app/routers/chat.py",
+      "name": "chat.py",
+      "fanOut": 7
+    },
+    {
+      "id": "file:app/routers/connections.py",
+      "name": "connections.py",
+      "fanOut": 7
+    },
+    {
+      "id": "file:tests/conftest.py",
+      "name": "conftest.py",
+      "fanOut": 7
+    },
+    {
+      "id": "file:app/core/scheduler.py",
+      "name": "scheduler.py",
+      "fanOut": 6
+    },
+    {
+      "id": "file:app/models/__init__.py",
+      "name": "__init__.py",
+      "fanOut": 6
+    },
+    {
+      "id": "file:app/routers/admin.py",
+      "name": "admin.py",
+      "fanOut": 6
+    },
+    {
+      "id": "file:app/core/dependencies.py",
+      "name": "dependencies.py",
+      "fanOut": 5
+    },
+    {
+      "id": "file:app/routers/notifications.py",
+      "name": "notifications.py",
+      "fanOut": 5
+    },
+    {
+      "id": "file:app/schemas/__init__.py",
+      "name": "__init__.py",
+      "fanOut": 5
+    },
+    {
+      "id": "file:tests/test_edge_cases.py",
+      "name": "test_edge_cases.py",
+      "fanOut": 5
+    },
+    {
+      "id": "file:tests/test_listings.py",
+      "name": "test_listings.py",
+      "fanOut": 5
+    },
+    {
+      "id": "file:frontend/src/components/Navbar.jsx",
+      "name": "Navbar.jsx",
+      "fanOut": 4
+    },
+    {
+      "id": "file:frontend/src/pages/BrowsePage.jsx",
+      "name": "BrowsePage.jsx",
+      "fanOut": 4
+    },
+    {
+      "id": "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "name": "bdacd13bdd41_create_users_food_listings_claims_.py",
+      "fanOut": 4
+    },
+    {
+      "id": "file:app/core/notification_service.py",
+      "name": "notification_service.py",
+      "fanOut": 3
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:app/main.py",
+    "order": [
+      "file:app/main.py",
+      "file:app/core/config.py",
+      "file:app/db/database.py",
+      "file:app/routers/__init__.py",
+      "file:app/routers/admin.py",
+      "file:app/routers/auth.py",
+      "file:app/routers/chat.py",
+      "file:app/routers/connections.py",
+      "file:app/routers/listings.py",
+      "file:app/routers/notifications.py",
+      "file:app/routers/pages.py",
+      "file:app/core/dependencies.py",
+      "file:app/models/claim.py",
+      "file:app/models/food_listing.py",
+      "file:app/models/user.py",
+      "file:app/core/security.py",
+      "file:app/schemas/token.py",
+      "file:app/schemas/user.py",
+      "file:app/models/chat_message.py",
+      "file:app/models/connection.py",
+      "file:app/schemas/chat.py",
+      "file:app/models/notification.py",
+      "file:app/schemas/connection.py",
+      "file:app/core/cloudinary_service.py",
+      "file:app/core/email_service.py",
+      "file:app/core/notification_service.py",
+      "file:app/core/utils.py",
+      "file:app/schemas/claim.py",
+      "file:app/schemas/food_listing.py",
+      "file:app/schemas/notification.py",
+      "file:app/db/base.py"
+    ],
+    "depthMap": {
+      "file:app/main.py": 0,
+      "file:app/core/config.py": 1,
+      "file:app/db/database.py": 1,
+      "file:app/routers/__init__.py": 1,
+      "file:app/routers/admin.py": 1,
+      "file:app/routers/auth.py": 1,
+      "file:app/routers/chat.py": 1,
+      "file:app/routers/connections.py": 1,
+      "file:app/routers/listings.py": 1,
+      "file:app/routers/notifications.py": 1,
+      "file:app/routers/pages.py": 1,
+      "file:app/core/dependencies.py": 2,
+      "file:app/models/claim.py": 2,
+      "file:app/models/food_listing.py": 2,
+      "file:app/models/user.py": 2,
+      "file:app/core/security.py": 2,
+      "file:app/schemas/token.py": 2,
+      "file:app/schemas/user.py": 2,
+      "file:app/models/chat_message.py": 2,
+      "file:app/models/connection.py": 2,
+      "file:app/schemas/chat.py": 2,
+      "file:app/models/notification.py": 2,
+      "file:app/schemas/connection.py": 2,
+      "file:app/core/cloudinary_service.py": 2,
+      "file:app/core/email_service.py": 2,
+      "file:app/core/notification_service.py": 2,
+      "file:app/core/utils.py": 2,
+      "file:app/schemas/claim.py": 2,
+      "file:app/schemas/food_listing.py": 2,
+      "file:app/schemas/notification.py": 2,
+      "file:app/db/base.py": 3
+    },
+    "byDepth": {
+      "0": [
+        "file:app/main.py"
+      ],
+      "1": [
+        "file:app/core/config.py",
+        "file:app/db/database.py",
+        "file:app/routers/__init__.py",
+        "file:app/routers/admin.py",
+        "file:app/routers/auth.py",
+        "file:app/routers/chat.py",
+        "file:app/routers/connections.py",
+        "file:app/routers/listings.py",
+        "file:app/routers/notifications.py",
+        "file:app/routers/pages.py"
+      ],
+      "2": [
+        "file:app/core/dependencies.py",
+        "file:app/models/claim.py",
+        "file:app/models/food_listing.py",
+        "file:app/models/user.py",
+        "file:app/core/security.py",
+        "file:app/schemas/token.py",
+        "file:app/schemas/user.py",
+        "file:app/models/chat_message.py",
+        "file:app/models/connection.py",
+        "file:app/schemas/chat.py",
+        "file:app/models/notification.py",
+        "file:app/schemas/connection.py",
+        "file:app/core/cloudinary_service.py",
+        "file:app/core/email_service.py",
+        "file:app/core/notification_service.py",
+        "file:app/core/utils.py",
+        "file:app/schemas/claim.py",
+        "file:app/schemas/food_listing.py",
+        "file:app/schemas/notification.py"
+      ],
+      "3": [
+        "file:app/db/base.py"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:DEPLOYMENT.md",
+        "name": "DEPLOYMENT.md",
+        "type": "document",
+        "summary": "Explains Render Blueprint/manual deployment, environment configuration, admin seeding, and the built React/FastAPI/PostgreSQL deployment architecture."
+      },
+      {
+        "id": "document:INTERVIEW_QUESTIONS.md",
+        "name": "INTERVIEW_QUESTIONS.md",
+        "type": "document",
+        "summary": "Provides architecture explanations, engineering tradeoffs, limitations, interview questions, and mock answers. Some descriptions and counts reflect earlier project versions."
+      },
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Introduces the food redistribution project, setup, backend structure, Docker, deployment, and academic testing deliverables. Several frontend and authentication descriptions predate the current implementation."
+      },
+      {
+        "id": "document:requirements.txt",
+        "name": "requirements.txt",
+        "type": "document",
+        "summary": "Lists the pip-installable backend, database, authentication, upload, email, scheduling, and test dependencies used by Docker and CI."
+      },
+      {
+        "id": "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+        "name": "BLACK_BOX_TEST_DESIGN.md",
+        "type": "document",
+        "summary": "Specifies verification checklists, login test cases, equivalence partitions, boundary values, claim decision tables, and listing lifecycle scenarios for academic testing labs."
+      },
+      {
+        "id": "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+        "name": "DEFECT_REPORTING_AND_METRICS.md",
+        "type": "document",
+        "summary": "Documents a defect lifecycle, example defect reports, top-down integration testing, and quality/productivity formulas. Historical defect examples are not proof of current open defects."
+      },
+      {
+        "id": "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+        "name": "FINAL_TEST_SUMMARY_REPORT.md",
+        "type": "document",
+        "summary": "Records an academic testing evaluation, module results, defect summaries, metrics, and sign-off recommendations. Recorded counts are historical rather than a live test run."
+      },
+      {
+        "id": "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+        "name": "IEEE_829_TEST_PLAN.md",
+        "type": "document",
+        "summary": "Defines the academic IEEE 829 test plan: scope, risks, strategy, pass/fail criteria, deliverables, schedule, environment, and responsibilities."
+      },
+      {
+        "id": "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+        "name": "PRESENTATION_AND_VIVA_GUIDE.md",
+        "type": "document",
+        "summary": "Offers a 12-slide presentation script, lab demonstrations, syllabus mapping, and viva answers for explaining testing and the application architecture."
+      },
+      {
+        "id": "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+        "name": "WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+        "type": "document",
+        "summary": "Explains control-flow graphs, cyclomatic complexity, grade-calculation and Haversine examples, and coverage concepts. Coverage claims should be checked against actual instrumentation."
+      },
+      {
+        "id": "document:scripts/stqa_labs/ieee829_test_plan.md",
+        "name": "ieee829_test_plan.md",
+        "type": "document",
+        "summary": "Contains an academic IEEE 829 master test plan covering the food redistribution system and testing lab deliverables."
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "service:.dockerignore",
+        "name": ".dockerignore",
+        "type": "service",
+        "summary": "Controls the Docker build context by excluding Git metadata, local secrets, Python environments, caches, and documentation."
+      },
+      {
+        "id": "service:Dockerfile",
+        "name": "Dockerfile",
+        "type": "service",
+        "summary": "Builds the React frontend and Python virtual environment in separate stages, then assembles a non-root FastAPI runtime that runs the startup script."
+      },
+      {
+        "id": "service:docker-compose.yml",
+        "name": "docker-compose.yml",
+        "type": "service",
+        "summary": "Starts PostgreSQL 16 with a persistent volume and health check, then builds the application and runs migrations before a reload-enabled Uvicorn server."
+      },
+      {
+        "id": "pipeline:.github/workflows/tests.yml",
+        "name": "tests.yml",
+        "type": "pipeline",
+        "summary": "Runs the isolated SQLite pytest suite on pushes and pull requests, then triggers a configured Render deployment hook after successful main/master pushes."
+      }
+    ],
+    "data": [],
+    "config": [
+      {
+        "id": "config:.env.example",
+        "name": ".env.example",
+        "type": "config",
+        "summary": "Documents environment variable names and example values for application settings, PostgreSQL, JWT signing, SMTP email, and Cloudinary. It is a configuration template rather than the local secrets file."
+      },
+      {
+        "id": "config:alembic.ini",
+        "name": "alembic.ini",
+        "type": "config",
+        "summary": "Configures Alembic migration locations, generated revision filenames, and logging. Database connection details are supplied by the migration environment and application settings."
+      },
+      {
+        "id": "config:pyproject.toml",
+        "name": "pyproject.toml",
+        "type": "config",
+        "summary": "Declares Python 3.12 and the backend runtime/testing dependencies, including FastAPI, SQLAlchemy, Alembic, JWT utilities, SMTP, image upload, and async database drivers."
+      },
+      {
+        "id": "config:pytest.ini",
+        "name": "pytest.ini",
+        "type": "config",
+        "summary": "Enables automatic asyncio test mode, configures test discovery and project imports, and selects verbose short-traceback output with selected warning filters."
+      },
+      {
+        "id": "config:render.yaml",
+        "name": "render.yaml",
+        "type": "config",
+        "summary": "Declares a Docker web service and PostgreSQL database for Render, wiring database credentials, a generated signing key, production flags, and the health-check path."
+      },
+      {
+        "id": "config:frontend/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Declares React/Vite development and build scripts plus router, icon, map, and chart dependencies for the AaharSetu frontend."
+      }
+    ]
+  },
+  "clusters": [],
+  "layers": {
+    "count": 9,
+    "list": [
+      {
+        "id": "layer:react",
+        "name": "React Application",
+        "description": "React pages, reusable components, map and chat interfaces, authentication context, and API client implement the current user-facing experience."
+      },
+      {
+        "id": "layer:api",
+        "name": "HTTP And Workflow Handlers",
+        "description": "FastAPI application wiring and feature routers implement signup, donation discovery, connection requests, atomic claims, pickup completion, chat, notifications, and admin operations."
+      },
+      {
+        "id": "layer:shared",
+        "name": "Shared Services And Authentication",
+        "description": "Typed runtime settings, JWT/password utilities, role dependencies, image/email helpers, expiry jobs, and location utilities support the routers."
+      },
+      {
+        "id": "layer:persistence",
+        "name": "Database And Migrations",
+        "description": "SQLAlchemy tables, async sessions, and Alembic migration files persist users, donations, claims, connections, notifications, and chat history."
+      },
+      {
+        "id": "layer:contracts",
+        "name": "API Data Contracts",
+        "description": "Pydantic schemas define validated request fields, serialized responses, nested public profiles, and pagination contracts."
+      },
+      {
+        "id": "layer:legacy-ui",
+        "name": "Legacy Jinja Interface",
+        "description": "Cookie-authenticated page handlers, Jinja templates, and their stylesheet preserve the older server-rendered interface under /pages."
+      },
+      {
+        "id": "layer:tests",
+        "name": "Tests And Quality Exercises",
+        "description": "Isolated SQLite API tests, shared fixtures, pytest configuration, and academic testing/metrics scripts describe and verify expected behavior."
+      },
+      {
+        "id": "layer:documentation",
+        "name": "Project And Study Guides",
+        "description": "Project overview, deployment and interview guides, and academic test-design documents explain the system and its evaluation."
+      },
+      {
+        "id": "layer:infrastructure",
+        "name": "Build And Deployment",
+        "description": "Dependency/runtime configuration, Vite build settings, Docker stages, Compose, CI, deployment settings, and startup/admin-seeding scripts package and launch the application."
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "file:app/core/email_service.py": {
+      "summary": "Builds plain-text claim and expiry messages and sends mail asynchronously through configurable SMTP. Disabled email and SMTP/network failures return false instead of undoing food workflows.",
+      "type": "file",
+      "name": "email_service.py"
+    },
+    "file:app/core/notification_service.py": {
+      "summary": "Adds and flushes in-app notification records without committing, so the caller controls transaction boundaries independently of email delivery.",
+      "type": "file",
+      "name": "notification_service.py"
+    },
+    "file:app/core/scheduler.py": {
+      "summary": "Uses APScheduler to warn donors about available listings expiring within an hour. Each job opens its own database session and deduplicates warnings with a listing-specific marker.",
+      "type": "file",
+      "name": "scheduler.py"
+    },
+    "file:app/db/base.py": {
+      "summary": "Defines the shared SQLAlchemy DeclarativeBase whose metadata collects every mapped application table for persistence and Alembic migrations.",
+      "type": "file",
+      "name": "base.py"
+    },
+    "file:app/models/__init__.py": {
+      "summary": "Imports all six ORM models so SQLAlchemy relationships and Alembic metadata can discover users, food listings, claims, notifications, chat messages, and connections.",
+      "type": "file",
+      "name": "__init__.py"
+    },
+    "file:app/models/chat_message.py": {
+      "summary": "Maps persisted chat messages to a sender, conversation channel, message text, and creation timestamp. Live socket connections are managed separately by the chat router.",
+      "type": "file",
+      "name": "chat_message.py"
+    },
+    "file:app/models/claim.py": {
+      "summary": "Maps receiver reservations to food listings and tracks pending, confirmed, completed, or cancelled pickup status, optional notes, and claim time.",
+      "type": "file",
+      "name": "claim.py"
+    },
+    "file:app/models/connection.py": {
+      "summary": "Stores donor\u2013receiver relationship requests, separating sender/recipient from the pair\u2019s donor/receiver identities. A unique constraint permits one connection per donor\u2013receiver pair.",
+      "type": "file",
+      "name": "connection.py"
+    },
+    "file:app/models/notification.py": {
+      "summary": "Stores a user-owned notification message with read state and creation time. Its user/read index supports efficient unread notification queries.",
+      "type": "file",
+      "name": "notification.py"
+    },
+    "file:app/models/user.py": {
+      "summary": "Defines donor, receiver, and admin identities with unique email, password hash, profile/location fields, and relationships to listings, claims, and notifications.",
+      "type": "file",
+      "name": "user.py"
+    },
+    "file:app/routers/admin.py": {
+      "summary": "Provides admin-only JSON analytics and an HTML dashboard endpoint. Aggregates listing counts, completed pickups, user roles, food categories, and a zero-filled 30-day activity series.",
+      "type": "file",
+      "name": "admin.py"
+    },
+    "file:app/routers/connections.py": {
+      "summary": "Implements donor\u2013receiver connection requests, reciprocal-request auto-acceptance, accept/decline actions, participant-specific lists, and peer status. Connection events create in-app notifications.",
+      "type": "file",
+      "name": "connections.py"
+    },
+    "file:app/schemas/connection.py": {
+      "summary": "Defines validated connection request/status payloads and ORM-readable responses containing relationship IDs, timestamps, status, and optional public user profiles.",
+      "type": "file",
+      "name": "connection.py"
+    },
+    "file:migrations/env.py": {
+      "summary": "Connects Alembic to typed application settings and registered SQLAlchemy metadata. Supports offline SQL generation and async online migrations through a synchronous Alembic bridge.",
+      "type": "file",
+      "name": "env.py"
+    },
+    "file:tests/test_admin.py": {
+      "summary": "Checks admin analytics access and dashboard responses for admins, donors, receivers, and unauthenticated clients.",
+      "type": "file",
+      "name": "test_admin.py"
+    },
+    "file:tests/test_auth.py": {
+      "summary": "Exercises donor/receiver registration, duplicate email and admin-signup rejection, password login, and authenticated profile retrieval using valid and invalid tokens.",
+      "type": "file",
+      "name": "test_auth.py"
+    },
+    "file:tests/test_chat.py": {
+      "summary": "Checks REST chat history for empty channels and persisted messages with sender profile information. These tests do not validate WebSocket behavior or private-channel authorization.",
+      "type": "file",
+      "name": "test_chat.py"
+    },
+    "file:tests/test_connections.py": {
+      "summary": "Tests the connection request, perspective-specific pending status, and acceptance flow; also verifies that claiming without an accepted donor connection returns 403.",
+      "type": "file",
+      "name": "test_connections.py"
+    },
+    "file:tests/test_listings.py": {
+      "summary": "Exercises food creation, filtering, geographic lookup, claims, ownership guards, soft cancellation, and pickup completion. Its duplicate-claim scenario sends successive requests rather than proving concurrent PostgreSQL row-lock behavior.",
+      "type": "file",
+      "name": "test_listings.py"
+    },
+    "file:tests/test_notifications.py": {
+      "summary": "Checks user-scoped notification lists, unread filtering, marking notifications read, and rejection when another user attempts to read a notification.",
+      "type": "file",
+      "name": "test_notifications.py"
+    },
+    "file:frontend/src/App.jsx": {
+      "summary": "Wires the React application shell, authentication provider, public pages, and donor/admin route guards. Keeps the global navigation, footer, and chat widget around every page.",
+      "type": "file",
+      "name": "App.jsx"
+    },
+    "file:frontend/src/components/Chat/UnifiedChatWidget.jsx": {
+      "summary": "Provides the floating community and direct-message interface, loading channel history through REST and sending live messages over an authenticated WebSocket. It lists accepted connections for direct-message selection and responds to open_private_chat browser events.",
+      "type": "file",
+      "name": "UnifiedChatWidget.jsx"
+    },
+    "file:frontend/src/components/Connections/ConnectionsModal.jsx": {
+      "summary": "Displays incoming requests, accepted donor\u2013receiver connections, and outgoing requests. Calls the connections API to accept or decline invitations and can open a conversation with a connected peer.",
+      "type": "file",
+      "name": "ConnectionsModal.jsx"
+    },
+    "file:frontend/src/components/DonationMapView.jsx": {
+      "summary": "Displays donation and receiver markers on a Leaflet/OpenStreetMap map, fitting bounds to available coordinates. Rebuilds markers as listings or receiver location change and links donation popups to listing details.",
+      "type": "file",
+      "name": "DonationMapView.jsx"
+    },
+    "file:frontend/src/components/FaqSection.jsx": {
+      "summary": "Renders the landing-page FAQ with category filters, keyword search, and expandable answers. Its text is static guidance rather than backend validation or enforcement of food safety requirements.",
+      "type": "file",
+      "name": "FaqSection.jsx"
+    },
+    "file:frontend/src/components/Footer.jsx": {
+      "summary": "Renders the shared AaharSetu footer with navigation links and a current-year copyright label. Styling is imported from Footer.css.",
+      "type": "file",
+      "name": "Footer.jsx"
+    },
+    "file:frontend/src/components/LocationPickerModal.jsx": {
+      "summary": "Lets users select a location with a draggable Leaflet marker, map clicks, address search, or browser geolocation. Calls OpenStreetMap Nominatim to resolve coordinates and addresses, then returns the selection through onSave.",
+      "type": "file",
+      "name": "LocationPickerModal.jsx"
+    },
+    "file:frontend/src/components/Navbar.jsx": {
+      "summary": "Renders role-aware desktop/mobile navigation and login/logout controls. Polls connection requests every 15 seconds for a badge, opens the connection modal, and dispatches events to focus direct chats.",
+      "type": "file",
+      "name": "Navbar.jsx"
+    },
+    "file:frontend/src/components/ProtectedRoute.jsx": {
+      "summary": "Waits for auth initialization, redirects anonymous users to login while preserving the intended destination, and displays an access-denied message for the wrong role. This frontend guard complements the backend permission checks.",
+      "type": "file",
+      "name": "ProtectedRoute.jsx"
+    },
+    "file:frontend/src/context/AuthContext.jsx": {
+      "summary": "Shares the current user, access token, login/logout actions, and profile updates across the React tree. Persists the access token in localStorage and restores identity by calling auth/me; it does not implement automatic refresh-token renewal.",
+      "type": "file",
+      "name": "AuthContext.jsx"
+    },
+    "file:frontend/src/main.jsx": {
+      "summary": "Mounts App into the HTML root with ReactDOM.createRoot and React.StrictMode. Imports the shared frontend stylesheet before bootstrapping the page.",
+      "type": "file",
+      "name": "main.jsx"
+    },
+    "file:frontend/src/pages/AdminDashboardPage.jsx": {
+      "summary": "Loads administrator statistics and displays totals, food-type distribution, and a 30-day listing time series. Uses Chart.js doughnut and line charts and shows loading/error states around the API request.",
+      "type": "file",
+      "name": "AdminDashboardPage.jsx"
+    },
+    "file:frontend/src/pages/BrowsePage.jsx": {
+      "summary": "Fetches food listings using food-type, availability, location, and radius filters, with grid and map views. Provides GPS/map location selection, optionally saves the user location, and submits receiver claim actions; the backend enforces the required donor connection.",
+      "type": "file",
+      "name": "BrowsePage.jsx"
+    },
+    "file:frontend/src/pages/CreateListingPage.jsx": {
+      "summary": "Collects donation details, expiry, pickup location, and an optional image, then submits multipart FormData to the listings API. Uses the donor profile as a location default and can geocode the entered address before redirecting to the donor dashboard.",
+      "type": "file",
+      "name": "CreateListingPage.jsx"
+    },
+    "file:frontend/src/pages/DonorDashboardPage.jsx": {
+      "summary": "Fetches listings, filters the returned page to the signed-in donor, and displays totals and completion controls. Lets the donor update a saved pickup location and mark a claimed listing as picked up.",
+      "type": "file",
+      "name": "DonorDashboardPage.jsx"
+    },
+    "file:frontend/src/pages/HomePage.jsx": {
+      "summary": "Introduces the food redistribution workflow with donor/receiver calls to action and a FAQ. Adapts its prominent navigation action to the authenticated user role.",
+      "type": "file",
+      "name": "HomePage.jsx"
+    },
+    "file:frontend/src/pages/ListingDetailPage.jsx": {
+      "summary": "Loads one food listing and its donor connection status, displaying food details and pickup information. Coordinates connection requests/acceptance, claim and pickup actions, and opening the donor\u2013receiver chat channel.",
+      "type": "file",
+      "name": "ListingDetailPage.jsx"
+    },
+    "file:frontend/src/pages/LoginPage.jsx": {
+      "summary": "Collects email/password credentials, calls the shared auth login action, and routes the signed-in user to the requested page or the appropriate donor/admin/browse destination. Shows submission and authentication error feedback.",
+      "type": "file",
+      "name": "LoginPage.jsx"
+    },
+    "file:frontend/src/pages/SignupPage.jsx": {
+      "summary": "Collects donor/receiver registration details through the shared authentication context. After account creation, signs the user in and redirects to the role-appropriate destination, surfacing validation errors.",
+      "type": "file",
+      "name": "SignupPage.jsx"
+    },
+    "file:frontend/src/services/api.js": {
+      "summary": "Centralizes HTTP requests and feature endpoint wrappers for auth, listings, admin statistics, chat history, and connections. Attaches the localStorage Bearer token, handles JSON and multipart bodies, and turns FastAPI error details into readable messages.",
+      "type": "file",
+      "name": "api.js"
+    },
+    "file:app/core/config.py": {
+      "summary": "Loads and validates environment-backed application settings, including database URL normalization, JWT settings, CORS origins, email, and Cloudinary configuration.",
+      "type": "file",
+      "name": "config.py"
+    },
+    "file:app/core/dependencies.py": {
+      "summary": "Authenticates protected HTTP requests using a Bearer token or cookie, fetches the current database user, and builds reusable donor, receiver, and admin role checks.",
+      "type": "file",
+      "name": "dependencies.py"
+    },
+    "file:app/core/security.py": {
+      "summary": "Hashes and checks passwords with bcrypt and creates signed access/refresh JWTs; token decoding verifies signature and expiry.",
+      "type": "file",
+      "name": "security.py"
+    },
+    "file:app/db/database.py": {
+      "summary": "Creates the async SQLAlchemy engine and session factory and supplies one database session per HTTP request with guaranteed cleanup.",
+      "type": "file",
+      "name": "database.py"
+    },
+    "file:app/main.py": {
+      "summary": "Assembles FastAPI routers under both /api and legacy direct prefixes, mounts Jinja pages under /pages, and serves a built React frontend. Its lifespan starts expiry jobs at one-minute and fifteen-minute intervals.",
+      "type": "file",
+      "name": "main.py"
+    },
+    "file:app/routers/__init__.py": {
+      "summary": "Marks the router package and documents the intended feature-oriented endpoint modules; application wiring imports those modules from app/main.py.",
+      "type": "file",
+      "name": "__init__.py"
+    },
+    "file:app/routers/auth.py": {
+      "summary": "Implements donor/receiver signup, password login returning JWTs, and current-user profile retrieval and editing. Self-signup cannot create admins.",
+      "type": "file",
+      "name": "auth.py"
+    },
+    "file:app/routers/chat.py": {
+      "summary": "Provides persisted chat history and JWT-authenticated WebSocket messaging with process-local socket management. Live delivery uses private channel participant IDs, but history and channel writes lack membership authorization.",
+      "type": "file",
+      "name": "chat.py"
+    },
+    "file:app/routers/notifications.py": {
+      "summary": "Lists only the current user's notifications with pagination/unread filtering and marks owned notifications read using an idempotent GET endpoint.",
+      "type": "file",
+      "name": "notifications.py"
+    },
+    "file:app/routers/pages.py": {
+      "summary": "Renders the legacy Jinja interface using cookie-based JWT login, donor listings, browsing, donation details, and notifications. Mounted under /pages, while several internal links retain older root URLs.",
+      "type": "file",
+      "name": "pages.py"
+    },
+    "file:app/schemas/chat.py": {
+      "summary": "Defines chat input fields and history response records with sender identity, channel, message text, and creation time. The WebSocket receive loop constructs records directly rather than validating ChatMessageCreate.",
+      "type": "file",
+      "name": "chat.py"
+    },
+    "file:app/schemas/token.py": {
+      "summary": "Defines the login response containing access and refresh JWTs plus bearer type, and the internal decoded user-ID model. A schema does not provide token refresh behavior by itself.",
+      "type": "file",
+      "name": "token.py"
+    },
+    "file:scripts/seed_admin.py": {
+      "summary": "Creates an initial verified admin from environment-provided credentials, refusing missing/short credentials and conflicting non-admin accounts. Existing admin accounts are left unchanged.",
+      "type": "file",
+      "name": "seed_admin.py"
+    },
+    "file:tests/conftest.py": {
+      "summary": "Creates fresh in-memory SQLite tables for each test, overrides request and background-job sessions, mocks image/email services, and provides role-specific users and JWT headers.",
+      "type": "file",
+      "name": "conftest.py"
+    },
+    "file:app/core/cloudinary_service.py": {
+      "summary": "Validates optional image extensions, content types, and a five-megabyte size limit, then uploads via Cloudinary in a thread executor. Missing images use a placeholder URL.",
+      "type": "file",
+      "name": "cloudinary_service.py"
+    },
+    "file:app/core/utils.py": {
+      "summary": "Provides timezone-aware expiry checks and Haversine geographic distance calculation used by listing discovery. Missing coordinates are allowed by the radius helper.",
+      "type": "file",
+      "name": "utils.py"
+    },
+    "file:app/models/food_listing.py": {
+      "summary": "Maps food donation offers to the food_listings table with donor ownership, quantity, category, pickup window/location, expiry, image URL, and status. Defines the food-category and listing-state enums.",
+      "type": "file",
+      "name": "food_listing.py"
+    },
+    "file:app/routers/listings.py": {
+      "summary": "Implements listing creation, filtered discovery, updates, cancellation, claiming, and pickup completion. Claims require an accepted donor/receiver connection and lock the listing row before changing availability; notifications are committed after the claim.",
+      "type": "file",
+      "name": "listings.py"
+    },
+    "file:app/schemas/__init__.py": {
+      "summary": "Re-exports user, token, listing, claim, and notification Pydantic schemas as a shared import surface.",
+      "type": "file",
+      "name": "__init__.py"
+    },
+    "file:app/schemas/claim.py": {
+      "summary": "Separates optional claim notes, future update fields, full claim responses with receiver details, and compact claim summaries. Claim identity and status are controlled by workflow endpoints rather than create input.",
+      "type": "file",
+      "name": "claim.py"
+    },
+    "file:app/schemas/food_listing.py": {
+      "summary": "Defines validated donation fields, optional edit fields, full responses with donor details, lightweight listing summaries, and pagination envelopes. The shared base validates pickup-window ordering.",
+      "type": "file",
+      "name": "food_listing.py"
+    },
+    "file:app/schemas/notification.py": {
+      "summary": "Defines stored notification responses and internal create/read-state update contracts. Public routes expose listing and marking notifications read, rather than arbitrary client creation.",
+      "type": "file",
+      "name": "notification.py"
+    },
+    "file:app/schemas/user.py": {
+      "summary": "Defines profile, signup, partial update, authenticated response, and limited public user schemas. Passwords occur only in signup input and password hashes are excluded from responses.",
+      "type": "file",
+      "name": "user.py"
+    },
+    "file:tests/test_edge_cases.py": {
+      "summary": "Tests invalid listing quantity, pickup windows and coordinates, expired/malformed JWTs, Haversine calculations, and stale-listing cleanup.",
+      "type": "file",
+      "name": "test_edge_cases.py"
+    },
+    "service:.dockerignore": {
+      "summary": "Controls the Docker build context by excluding Git metadata, local secrets, Python environments, caches, and documentation.",
+      "type": "service",
+      "name": ".dockerignore"
+    },
+    "service:Dockerfile": {
+      "summary": "Builds the React frontend and Python virtual environment in separate stages, then assembles a non-root FastAPI runtime that runs the startup script.",
+      "type": "service",
+      "name": "Dockerfile"
+    },
+    "service:docker-compose.yml": {
+      "summary": "Starts PostgreSQL 16 with a persistent volume and health check, then builds the application and runs migrations before a reload-enabled Uvicorn server.",
+      "type": "service",
+      "name": "docker-compose.yml"
+    },
+    "pipeline:.github/workflows/tests.yml": {
+      "summary": "Runs the isolated SQLite pytest suite on pushes and pull requests, then triggers a configured Render deployment hook after successful main/master pushes.",
+      "type": "pipeline",
+      "name": "tests.yml"
+    },
+    "config:.env.example": {
+      "summary": "Documents environment variable names and example values for application settings, PostgreSQL, JWT signing, SMTP email, and Cloudinary. It is a configuration template rather than the local secrets file.",
+      "type": "config",
+      "name": ".env.example"
+    },
+    "document:DEPLOYMENT.md": {
+      "summary": "Explains Render Blueprint/manual deployment, environment configuration, admin seeding, and the built React/FastAPI/PostgreSQL deployment architecture.",
+      "type": "document",
+      "name": "DEPLOYMENT.md"
+    },
+    "document:INTERVIEW_QUESTIONS.md": {
+      "summary": "Provides architecture explanations, engineering tradeoffs, limitations, interview questions, and mock answers. Some descriptions and counts reflect earlier project versions.",
+      "type": "document",
+      "name": "INTERVIEW_QUESTIONS.md"
+    },
+    "document:README.md": {
+      "summary": "Introduces the food redistribution project, setup, backend structure, Docker, deployment, and academic testing deliverables. Several frontend and authentication descriptions predate the current implementation.",
+      "type": "document",
+      "name": "README.md"
+    },
+    "config:alembic.ini": {
+      "summary": "Configures Alembic migration locations, generated revision filenames, and logging. Database connection details are supplied by the migration environment and application settings.",
+      "type": "config",
+      "name": "alembic.ini"
+    },
+    "config:pyproject.toml": {
+      "summary": "Declares Python 3.12 and the backend runtime/testing dependencies, including FastAPI, SQLAlchemy, Alembic, JWT utilities, SMTP, image upload, and async database drivers.",
+      "type": "config",
+      "name": "pyproject.toml"
+    },
+    "config:pytest.ini": {
+      "summary": "Enables automatic asyncio test mode, configures test discovery and project imports, and selects verbose short-traceback output with selected warning filters.",
+      "type": "config",
+      "name": "pytest.ini"
+    },
+    "config:render.yaml": {
+      "summary": "Declares a Docker web service and PostgreSQL database for Render, wiring database credentials, a generated signing key, production flags, and the health-check path.",
+      "type": "config",
+      "name": "render.yaml"
+    },
+    "document:requirements.txt": {
+      "summary": "Lists the pip-installable backend, database, authentication, upload, email, scheduling, and test dependencies used by Docker and CI.",
+      "type": "document",
+      "name": "requirements.txt"
+    },
+    "file:app/templates/base.html": {
+      "summary": "Provides the legacy Jinja layout, navigation, shared styles, template blocks, and a helper exposing the server-provided access token to JavaScript API requests.",
+      "type": "file",
+      "name": "base.html"
+    },
+    "file:app/templates/browse.html": {
+      "summary": "Renders legacy food browsing with filters and listing cards, with JavaScript posting receiver claims to the listings API.",
+      "type": "file",
+      "name": "browse.html"
+    },
+    "file:app/templates/index.html": {
+      "summary": "Renders the legacy landing page with donor/receiver signup calls to action and an explanation of food redistribution.",
+      "type": "file",
+      "name": "index.html"
+    },
+    "file:app/templates/listing_detail.html": {
+      "summary": "Renders a legacy listing detail page with role/status-dependent actions for claiming, editing, cancelling, and completing pickup through API requests.",
+      "type": "file",
+      "name": "listing_detail.html"
+    },
+    "file:app/templates/notifications.html": {
+      "summary": "Displays a user notification inbox and read-state actions using the shared legacy layout.",
+      "type": "file",
+      "name": "notifications.html"
+    },
+    "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md": {
+      "summary": "Specifies verification checklists, login test cases, equivalence partitions, boundary values, claim decision tables, and listing lifecycle scenarios for academic testing labs.",
+      "type": "document",
+      "name": "BLACK_BOX_TEST_DESIGN.md"
+    },
+    "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md": {
+      "summary": "Documents a defect lifecycle, example defect reports, top-down integration testing, and quality/productivity formulas. Historical defect examples are not proof of current open defects.",
+      "type": "document",
+      "name": "DEFECT_REPORTING_AND_METRICS.md"
+    },
+    "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md": {
+      "summary": "Records an academic testing evaluation, module results, defect summaries, metrics, and sign-off recommendations. Recorded counts are historical rather than a live test run.",
+      "type": "document",
+      "name": "FINAL_TEST_SUMMARY_REPORT.md"
+    },
+    "document:docs/stqa/IEEE_829_TEST_PLAN.md": {
+      "summary": "Defines the academic IEEE 829 test plan: scope, risks, strategy, pass/fail criteria, deliverables, schedule, environment, and responsibilities.",
+      "type": "document",
+      "name": "IEEE_829_TEST_PLAN.md"
+    },
+    "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md": {
+      "summary": "Offers a 12-slide presentation script, lab demonstrations, syllabus mapping, and viva answers for explaining testing and the application architecture.",
+      "type": "document",
+      "name": "PRESENTATION_AND_VIVA_GUIDE.md"
+    },
+    "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md": {
+      "summary": "Explains control-flow graphs, cyclomatic complexity, grade-calculation and Haversine examples, and coverage concepts. Coverage claims should be checked against actual instrumentation.",
+      "type": "document",
+      "name": "WHITE_BOX_AND_COVERAGE_ANALYSIS.md"
+    },
+    "file:.python-version": {
+      "summary": "Selects Python 3.12 for tools that honor a project Python version file.",
+      "type": "file",
+      "name": ".python-version"
+    },
+    "file:app/__init__.py": {
+      "summary": "Marks the app directory as the backend Python package.",
+      "type": "file",
+      "name": "__init__.py"
+    },
+    "file:app/core/__init__.py": {
+      "summary": "Marks the shared core utilities directory as a Python package.",
+      "type": "file",
+      "name": "__init__.py"
+    },
+    "file:app/db/__init__.py": {
+      "summary": "Marks the database infrastructure directory as a Python package.",
+      "type": "file",
+      "name": "__init__.py"
+    },
+    "file:app/static/css/main.css": {
+      "summary": "Defines the legacy server-rendered interface design tokens, typography, navigation, layout, forms, cards, buttons, badges, and responsive presentation.",
+      "type": "file",
+      "name": "main.css"
+    },
+    "file:app/templates/admin/dashboard.html": {
+      "summary": "Renders server-provided admin analytics and creates Chart.js food-type and time-series charts from JSON embedded by Jinja.",
+      "type": "file",
+      "name": "dashboard.html"
+    },
+    "file:app/templates/auth/login.html": {
+      "summary": "Renders the legacy login form for the server-side login/cookie flow with status feedback.",
+      "type": "file",
+      "name": "login.html"
+    },
+    "file:app/templates/auth/signup.html": {
+      "summary": "Renders donor/receiver registration and submits validated JSON to the authentication API before guiding the user to login.",
+      "type": "file",
+      "name": "signup.html"
+    },
+    "file:app/templates/donor/dashboard.html": {
+      "summary": "Renders a donor listing dashboard and a multipart creation form that can submit food details and an optional image.",
+      "type": "file",
+      "name": "dashboard.html"
+    },
+    "file:app/templates/errors/404.html": {
+      "summary": "Provides a standalone legacy page for a missing resource.",
+      "type": "file",
+      "name": "404.html"
+    },
+    "file:frontend/index.html": {
+      "summary": "Provides the AaharSetu browser document and React mounting container, loading the frontend entry module.",
+      "type": "file",
+      "name": "index.html"
+    },
+    "config:frontend/package.json": {
+      "summary": "Declares React/Vite development and build scripts plus router, icon, map, and chart dependencies for the AaharSetu frontend.",
+      "type": "config",
+      "name": "package.json"
+    },
+    "file:frontend/src/components/Chat/UnifiedChatWidget.css": {
+      "summary": "Styles the floating chat launcher, conversation panel, message timeline, and channel controls.",
+      "type": "file",
+      "name": "UnifiedChatWidget.css"
+    },
+    "file:frontend/src/components/Connections/ConnectionsModal.css": {
+      "summary": "Styles the connections modal, peer cards, pending/accepted tabs, and accept/decline/chat actions.",
+      "type": "file",
+      "name": "ConnectionsModal.css"
+    },
+    "file:frontend/src/components/Footer.css": {
+      "summary": "Styles the React footer layout, links, and responsive presentation.",
+      "type": "file",
+      "name": "Footer.css"
+    },
+    "file:frontend/src/components/Navbar.css": {
+      "summary": "Styles the React navigation bar and its responsive interface.",
+      "type": "file",
+      "name": "Navbar.css"
+    },
+    "file:frontend/src/index.css": {
+      "summary": "Defines global React design tokens, layout utilities, cards, buttons, form controls, status badges, alerts, and tables.",
+      "type": "file",
+      "name": "index.css"
+    },
+    "file:frontend/vite.config.js": {
+      "summary": "Enables React development on port 5173 and proxies HTTP/WebSocket /api requests to FastAPI on port 8000 while stripping the /api prefix.",
+      "type": "file",
+      "name": "vite.config.js"
+    },
+    "file:main.py": {
+      "summary": "Contains a placeholder console greeting. The actual web application entry point is app.main:app.",
+      "type": "file",
+      "name": "main.py"
+    },
+    "file:migrations/README": {
+      "summary": "Empty migration-directory placeholder; migration behavior is defined by env.py and the revision scripts.",
+      "type": "file",
+      "name": "README"
+    },
+    "file:migrations/script.py.mako": {
+      "summary": "Templates the metadata, imports, upgrade, and downgrade functions for newly generated Alembic revision files.",
+      "type": "file",
+      "name": "script.py.mako"
+    },
+    "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py": {
+      "summary": "Introduces users, food listings, claims, and notifications with enum types, indexes, relationships, and reversible schema operations.",
+      "type": "file",
+      "name": "bdacd13bdd41_create_users_food_listings_claims_.py"
+    },
+    "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py": {
+      "summary": "Adds persistent chat messages, sender references, channel identifiers, timestamps, and indexes after the initial application schema.",
+      "type": "file",
+      "name": "c7e3f89012ab_add_chat_messages_table.py"
+    },
+    "file:migrations/versions/d8e9012345ab_add_connections_table.py": {
+      "summary": "Adds donor/receiver connections with request status and requester tracking after the chat migration.",
+      "type": "file",
+      "name": "d8e9012345ab_add_connections_table.py"
+    },
+    "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py": {
+      "summary": "Adds optional latitude, longitude, and address fields to user profiles, with reversible column operations.",
+      "type": "file",
+      "name": "e8a9012345ef_add_location_to_users_table.py"
+    },
+    "file:scripts/__init__.py": {
+      "summary": "Marks operational scripts as a package so commands such as python -m scripts.seed_admin can run.",
+      "type": "file",
+      "name": "__init__.py"
+    },
+    "file:scripts/start.sh": {
+      "summary": "Waits for database readiness, applies Alembic migrations, optionally seeds an admin from environment values, and starts Uvicorn using the platform PORT.",
+      "type": "file",
+      "name": "start.sh"
+    },
+    "document:scripts/stqa_labs/ieee829_test_plan.md": {
+      "summary": "Contains an academic IEEE 829 master test plan covering the food redistribution system and testing lab deliverables.",
+      "type": "document",
+      "name": "ieee829_test_plan.md"
+    },
+    "file:scripts/stqa_labs/lab1_fault_error_failure.py": {
+      "summary": "Demonstrates intentionally faulty division versus a corrected implementation and prints Basic COCOMO effort/timeline estimates for Waterfall and Agile examples.",
+      "type": "file",
+      "name": "lab1_fault_error_failure.py"
+    },
+    "file:scripts/stqa_labs/lab5_6_metrics_calculator.py": {
+      "summary": "Prints defect density, testing productivity, pass percentage, and other metrics for fixed syllabus and project sample datasets. It does not measure the repository automatically.",
+      "type": "file",
+      "name": "lab5_6_metrics_calculator.py"
+    },
+    "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py": {
+      "summary": "Demonstrates grade branches and a separate Haversine implementation with sample basis-path checks. Printed coverage claims are illustrative rather than instrumented coverage.",
+      "type": "file",
+      "name": "lab8_whitebox_cyclomatic.py"
+    },
+    "file:tests/test_health.py": {
+      "summary": "Exercises the health endpoint through the isolated API client and checks the reported application/database status.",
+      "type": "file",
+      "name": "test_health.py"
+    }
+  },
+  "totalNodes": 120,
+  "totalEdges": 274
+}

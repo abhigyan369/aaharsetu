@@ -1,0 +1,360 @@
+[
+  {
+    "layerId": "layer:react",
+    "labels": [
+      {
+        "name": "Application shell",
+        "nodeIds": [
+          "file:frontend/index.html",
+          "file:frontend/src/App.jsx",
+          "file:frontend/src/main.jsx",
+          "file:frontend/src/index.css",
+          "file:frontend/src/components/Navbar.jsx",
+          "file:frontend/src/components/Navbar.css",
+          "file:frontend/src/components/Footer.jsx",
+          "file:frontend/src/components/Footer.css"
+        ]
+      },
+      {
+        "name": "Authentication and requests",
+        "nodeIds": [
+          "file:frontend/src/context/AuthContext.jsx",
+          "file:frontend/src/services/api.js",
+          "file:frontend/src/components/ProtectedRoute.jsx",
+          "file:frontend/src/pages/LoginPage.jsx",
+          "file:frontend/src/pages/SignupPage.jsx"
+        ]
+      },
+      {
+        "name": "Donation discovery",
+        "nodeIds": [
+          "file:frontend/src/pages/BrowsePage.jsx",
+          "file:frontend/src/components/DonationMapView.jsx",
+          "file:frontend/src/components/LocationPickerModal.jsx"
+        ]
+      },
+      {
+        "name": "Donation handoff",
+        "nodeIds": [
+          "file:frontend/src/pages/CreateListingPage.jsx",
+          "file:frontend/src/pages/ListingDetailPage.jsx"
+        ]
+      },
+      {
+        "name": "Activity dashboards",
+        "nodeIds": [
+          "file:frontend/src/pages/DonorDashboardPage.jsx",
+          "file:frontend/src/pages/AdminDashboardPage.jsx"
+        ]
+      },
+      {
+        "name": "Chat and connections",
+        "nodeIds": [
+          "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+          "file:frontend/src/components/Chat/UnifiedChatWidget.css",
+          "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+          "file:frontend/src/components/Connections/ConnectionsModal.css"
+        ]
+      },
+      {
+        "name": "Public introduction",
+        "nodeIds": [
+          "file:frontend/src/pages/HomePage.jsx",
+          "file:frontend/src/components/FaqSection.jsx"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:api",
+    "labels": [
+      {
+        "name": "Application wiring",
+        "nodeIds": [
+          "file:app/__init__.py",
+          "file:app/main.py",
+          "file:app/routers/__init__.py",
+          "file:main.py"
+        ]
+      },
+      {
+        "name": "Donation coordination",
+        "nodeIds": [
+          "file:app/routers/listings.py",
+          "file:app/routers/connections.py"
+        ]
+      },
+      {
+        "name": "Messaging and alerts",
+        "nodeIds": [
+          "file:app/routers/chat.py",
+          "file:app/routers/notifications.py"
+        ]
+      },
+      {
+        "name": "Accounts and analytics",
+        "nodeIds": [
+          "file:app/routers/auth.py",
+          "file:app/routers/admin.py"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:shared",
+    "labels": [
+      {
+        "name": "Identity and permissions",
+        "nodeIds": [
+          "file:app/core/security.py",
+          "file:app/core/dependencies.py"
+        ]
+      },
+      {
+        "name": "Notification delivery",
+        "nodeIds": [
+          "file:app/core/email_service.py",
+          "file:app/core/notification_service.py",
+          "file:app/core/scheduler.py"
+        ]
+      },
+      {
+        "name": "Settings and utilities",
+        "nodeIds": [
+          "file:app/core/__init__.py",
+          "file:app/core/config.py",
+          "file:app/core/cloudinary_service.py",
+          "file:app/core/utils.py"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:persistence",
+    "labels": [
+      {
+        "name": "Database wiring",
+        "nodeIds": [
+          "file:app/db/__init__.py",
+          "file:app/db/base.py",
+          "file:app/db/database.py",
+          "file:app/models/__init__.py"
+        ]
+      },
+      {
+        "name": "Donation records",
+        "nodeIds": [
+          "file:app/models/user.py",
+          "file:app/models/food_listing.py",
+          "file:app/models/claim.py"
+        ]
+      },
+      {
+        "name": "Collaboration records",
+        "nodeIds": [
+          "file:app/models/chat_message.py",
+          "file:app/models/connection.py",
+          "file:app/models/notification.py"
+        ]
+      },
+      {
+        "name": "Migration machinery",
+        "nodeIds": [
+          "config:alembic.ini",
+          "file:migrations/env.py",
+          "file:migrations/README",
+          "file:migrations/script.py.mako"
+        ]
+      },
+      {
+        "name": "Schema evolution",
+        "nodeIds": [
+          "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+          "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+          "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+          "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:contracts",
+    "labels": [
+      {
+        "name": "Identity contracts",
+        "nodeIds": [
+          "file:app/schemas/user.py",
+          "file:app/schemas/token.py"
+        ]
+      },
+      {
+        "name": "Donation contracts",
+        "nodeIds": [
+          "file:app/schemas/food_listing.py",
+          "file:app/schemas/claim.py"
+        ]
+      },
+      {
+        "name": "Communication contracts",
+        "nodeIds": [
+          "file:app/schemas/chat.py",
+          "file:app/schemas/connection.py",
+          "file:app/schemas/notification.py",
+          "file:app/schemas/__init__.py"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:legacy-ui",
+    "labels": [
+      {
+        "name": "Page assembly",
+        "nodeIds": [
+          "file:app/routers/pages.py",
+          "file:app/static/css/main.css",
+          "file:app/templates/base.html",
+          "file:app/templates/index.html"
+        ]
+      },
+      {
+        "name": "Account forms",
+        "nodeIds": [
+          "file:app/templates/auth/login.html",
+          "file:app/templates/auth/signup.html"
+        ]
+      },
+      {
+        "name": "Donation screens",
+        "nodeIds": [
+          "file:app/templates/browse.html",
+          "file:app/templates/listing_detail.html",
+          "file:app/templates/donor/dashboard.html"
+        ]
+      },
+      {
+        "name": "Status and administration",
+        "nodeIds": [
+          "file:app/templates/admin/dashboard.html",
+          "file:app/templates/notifications.html",
+          "file:app/templates/errors/404.html"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:tests",
+    "labels": [
+      {
+        "name": "Test infrastructure",
+        "nodeIds": [
+          "config:pytest.ini",
+          "file:tests/conftest.py",
+          "file:tests/test_health.py"
+        ]
+      },
+      {
+        "name": "Donation workflow checks",
+        "nodeIds": [
+          "file:tests/test_listings.py",
+          "file:tests/test_connections.py",
+          "file:tests/test_edge_cases.py"
+        ]
+      },
+      {
+        "name": "Account and communication checks",
+        "nodeIds": [
+          "file:tests/test_admin.py",
+          "file:tests/test_auth.py",
+          "file:tests/test_chat.py",
+          "file:tests/test_notifications.py"
+        ]
+      },
+      {
+        "name": "Quality exercises",
+        "nodeIds": [
+          "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+          "file:scripts/stqa_labs/lab5_6_metrics_calculator.py",
+          "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:documentation",
+    "labels": [
+      {
+        "name": "Project orientation",
+        "nodeIds": [
+          "document:README.md",
+          "document:DEPLOYMENT.md",
+          "document:INTERVIEW_QUESTIONS.md"
+        ]
+      },
+      {
+        "name": "Test planning",
+        "nodeIds": [
+          "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+          "document:scripts/stqa_labs/ieee829_test_plan.md",
+          "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+          "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md"
+        ]
+      },
+      {
+        "name": "Evaluation and presentation",
+        "nodeIds": [
+          "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+          "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+          "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:infrastructure",
+    "labels": [
+      {
+        "name": "Backend dependencies",
+        "nodeIds": [
+          "config:pyproject.toml",
+          "document:requirements.txt",
+          "file:.python-version"
+        ]
+      },
+      {
+        "name": "Frontend tooling",
+        "nodeIds": [
+          "config:frontend/package.json",
+          "file:frontend/vite.config.js"
+        ]
+      },
+      {
+        "name": "Container packaging",
+        "nodeIds": [
+          "service:.dockerignore",
+          "service:Dockerfile",
+          "service:Dockerfile:frontend-builder",
+          "service:Dockerfile:py-builder",
+          "service:Dockerfile:runner",
+          "service:docker-compose.yml"
+        ]
+      },
+      {
+        "name": "Runtime bootstrap",
+        "nodeIds": [
+          "config:.env.example",
+          "file:scripts/__init__.py",
+          "file:scripts/start.sh",
+          "file:scripts/seed_admin.py"
+        ]
+      },
+      {
+        "name": "Hosted delivery",
+        "nodeIds": [
+          "pipeline:.github/workflows/tests.yml",
+          "config:render.yaml"
+        ]
+      }
+    ]
+  }
+]

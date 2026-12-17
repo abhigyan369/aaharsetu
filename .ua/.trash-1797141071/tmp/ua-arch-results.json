@@ -1,0 +1,1469 @@
+{
+  "scriptCompleted": true,
+  "commonDirectoryPrefix": "",
+  "directoryGroups": {
+    "app": [
+      "file:app/core/email_service.py",
+      "file:app/core/notification_service.py",
+      "file:app/core/scheduler.py",
+      "file:app/db/base.py",
+      "file:app/models/__init__.py",
+      "file:app/models/chat_message.py",
+      "file:app/models/claim.py",
+      "file:app/models/connection.py",
+      "file:app/models/notification.py",
+      "file:app/models/user.py",
+      "file:app/routers/admin.py",
+      "file:app/routers/connections.py",
+      "file:app/schemas/connection.py",
+      "file:app/core/config.py",
+      "file:app/core/dependencies.py",
+      "file:app/core/security.py",
+      "file:app/db/database.py",
+      "file:app/main.py",
+      "file:app/routers/__init__.py",
+      "file:app/routers/auth.py",
+      "file:app/routers/chat.py",
+      "file:app/routers/notifications.py",
+      "file:app/routers/pages.py",
+      "file:app/schemas/chat.py",
+      "file:app/schemas/token.py",
+      "file:app/core/cloudinary_service.py",
+      "file:app/core/utils.py",
+      "file:app/models/food_listing.py",
+      "file:app/routers/listings.py",
+      "file:app/schemas/__init__.py",
+      "file:app/schemas/claim.py",
+      "file:app/schemas/food_listing.py",
+      "file:app/schemas/notification.py",
+      "file:app/schemas/user.py",
+      "file:app/templates/base.html",
+      "file:app/templates/browse.html",
+      "file:app/templates/index.html",
+      "file:app/templates/listing_detail.html",
+      "file:app/templates/notifications.html",
+      "file:app/__init__.py",
+      "file:app/core/__init__.py",
+      "file:app/db/__init__.py",
+      "file:app/static/css/main.css",
+      "file:app/templates/admin/dashboard.html",
+      "file:app/templates/auth/login.html",
+      "file:app/templates/auth/signup.html",
+      "file:app/templates/donor/dashboard.html",
+      "file:app/templates/errors/404.html"
+    ],
+    "migrations": [
+      "file:migrations/env.py",
+      "file:migrations/README",
+      "file:migrations/script.py.mako",
+      "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py"
+    ],
+    "tests": [
+      "file:tests/test_admin.py",
+      "file:tests/test_auth.py",
+      "file:tests/test_chat.py",
+      "file:tests/test_connections.py",
+      "file:tests/test_listings.py",
+      "file:tests/test_notifications.py",
+      "file:tests/conftest.py",
+      "file:tests/test_edge_cases.py",
+      "file:tests/test_health.py"
+    ],
+    "frontend": [
+      "file:frontend/src/App.jsx",
+      "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "file:frontend/src/components/DonationMapView.jsx",
+      "file:frontend/src/components/FaqSection.jsx",
+      "file:frontend/src/components/Footer.jsx",
+      "file:frontend/src/components/LocationPickerModal.jsx",
+      "file:frontend/src/components/Navbar.jsx",
+      "file:frontend/src/components/ProtectedRoute.jsx",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/main.jsx",
+      "file:frontend/src/pages/AdminDashboardPage.jsx",
+      "file:frontend/src/pages/BrowsePage.jsx",
+      "file:frontend/src/pages/CreateListingPage.jsx",
+      "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "file:frontend/src/pages/HomePage.jsx",
+      "file:frontend/src/pages/ListingDetailPage.jsx",
+      "file:frontend/src/pages/LoginPage.jsx",
+      "file:frontend/src/pages/SignupPage.jsx",
+      "file:frontend/src/services/api.js",
+      "file:frontend/index.html",
+      "config:frontend/package.json",
+      "file:frontend/src/components/Chat/UnifiedChatWidget.css",
+      "file:frontend/src/components/Connections/ConnectionsModal.css",
+      "file:frontend/src/components/Footer.css",
+      "file:frontend/src/components/Navbar.css",
+      "file:frontend/src/index.css",
+      "file:frontend/vite.config.js"
+    ],
+    "scripts": [
+      "file:scripts/seed_admin.py",
+      "file:scripts/__init__.py",
+      "file:scripts/start.sh",
+      "document:scripts/stqa_labs/ieee829_test_plan.md",
+      "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "file:scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py"
+    ],
+    "root": [
+      "service:.dockerignore",
+      "service:Dockerfile",
+      "service:Dockerfile:frontend-builder",
+      "service:Dockerfile:py-builder",
+      "service:Dockerfile:runner",
+      "service:docker-compose.yml",
+      "config:.env.example",
+      "document:DEPLOYMENT.md",
+      "document:INTERVIEW_QUESTIONS.md",
+      "document:README.md",
+      "config:alembic.ini",
+      "config:pyproject.toml",
+      "config:pytest.ini",
+      "config:render.yaml",
+      "document:requirements.txt",
+      "file:.python-version",
+      "file:main.py"
+    ],
+    ".github": [
+      "pipeline:.github/workflows/tests.yml"
+    ],
+    "docs": [
+      "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+      "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md"
+    ]
+  },
+  "detailedDirectoryGroups": {
+    "app/core": [
+      "file:app/core/email_service.py",
+      "file:app/core/notification_service.py",
+      "file:app/core/scheduler.py",
+      "file:app/core/config.py",
+      "file:app/core/dependencies.py",
+      "file:app/core/security.py",
+      "file:app/core/cloudinary_service.py",
+      "file:app/core/utils.py",
+      "file:app/core/__init__.py"
+    ],
+    "app/db": [
+      "file:app/db/base.py",
+      "file:app/db/database.py",
+      "file:app/db/__init__.py"
+    ],
+    "app/models": [
+      "file:app/models/__init__.py",
+      "file:app/models/chat_message.py",
+      "file:app/models/claim.py",
+      "file:app/models/connection.py",
+      "file:app/models/notification.py",
+      "file:app/models/user.py",
+      "file:app/models/food_listing.py"
+    ],
+    "app/routers": [
+      "file:app/routers/admin.py",
+      "file:app/routers/connections.py",
+      "file:app/routers/__init__.py",
+      "file:app/routers/auth.py",
+      "file:app/routers/chat.py",
+      "file:app/routers/notifications.py",
+      "file:app/routers/pages.py",
+      "file:app/routers/listings.py"
+    ],
+    "app/schemas": [
+      "file:app/schemas/connection.py",
+      "file:app/schemas/chat.py",
+      "file:app/schemas/token.py",
+      "file:app/schemas/__init__.py",
+      "file:app/schemas/claim.py",
+      "file:app/schemas/food_listing.py",
+      "file:app/schemas/notification.py",
+      "file:app/schemas/user.py"
+    ],
+    "migrations": [
+      "file:migrations/env.py",
+      "file:migrations/README",
+      "file:migrations/script.py.mako"
+    ],
+    "tests": [
+      "file:tests/test_admin.py",
+      "file:tests/test_auth.py",
+      "file:tests/test_chat.py",
+      "file:tests/test_connections.py",
+      "file:tests/test_listings.py",
+      "file:tests/test_notifications.py",
+      "file:tests/conftest.py",
+      "file:tests/test_edge_cases.py",
+      "file:tests/test_health.py"
+    ],
+    "frontend/src": [
+      "file:frontend/src/App.jsx",
+      "file:frontend/src/main.jsx",
+      "file:frontend/src/index.css"
+    ],
+    "frontend/src/components/Chat": [
+      "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "file:frontend/src/components/Chat/UnifiedChatWidget.css"
+    ],
+    "frontend/src/components/Connections": [
+      "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "file:frontend/src/components/Connections/ConnectionsModal.css"
+    ],
+    "frontend/src/components": [
+      "file:frontend/src/components/DonationMapView.jsx",
+      "file:frontend/src/components/FaqSection.jsx",
+      "file:frontend/src/components/Footer.jsx",
+      "file:frontend/src/components/LocationPickerModal.jsx",
+      "file:frontend/src/components/Navbar.jsx",
+      "file:frontend/src/components/ProtectedRoute.jsx",
+      "file:frontend/src/components/Footer.css",
+      "file:frontend/src/components/Navbar.css"
+    ],
+    "frontend/src/context": [
+      "file:frontend/src/context/AuthContext.jsx"
+    ],
+    "frontend/src/pages": [
+      "file:frontend/src/pages/AdminDashboardPage.jsx",
+      "file:frontend/src/pages/BrowsePage.jsx",
+      "file:frontend/src/pages/CreateListingPage.jsx",
+      "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "file:frontend/src/pages/HomePage.jsx",
+      "file:frontend/src/pages/ListingDetailPage.jsx",
+      "file:frontend/src/pages/LoginPage.jsx",
+      "file:frontend/src/pages/SignupPage.jsx"
+    ],
+    "frontend/src/services": [
+      "file:frontend/src/services/api.js"
+    ],
+    "app": [
+      "file:app/main.py",
+      "file:app/__init__.py"
+    ],
+    "scripts": [
+      "file:scripts/seed_admin.py",
+      "file:scripts/__init__.py",
+      "file:scripts/start.sh"
+    ],
+    ".": [
+      "service:.dockerignore",
+      "service:Dockerfile",
+      "service:Dockerfile:frontend-builder",
+      "service:Dockerfile:py-builder",
+      "service:Dockerfile:runner",
+      "service:docker-compose.yml",
+      "config:.env.example",
+      "document:DEPLOYMENT.md",
+      "document:INTERVIEW_QUESTIONS.md",
+      "document:README.md",
+      "config:alembic.ini",
+      "config:pyproject.toml",
+      "config:pytest.ini",
+      "config:render.yaml",
+      "document:requirements.txt",
+      "file:.python-version",
+      "file:main.py"
+    ],
+    ".github/workflows": [
+      "pipeline:.github/workflows/tests.yml"
+    ],
+    "app/templates": [
+      "file:app/templates/base.html",
+      "file:app/templates/browse.html",
+      "file:app/templates/index.html",
+      "file:app/templates/listing_detail.html",
+      "file:app/templates/notifications.html"
+    ],
+    "docs/stqa": [
+      "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+      "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md"
+    ],
+    "app/static/css": [
+      "file:app/static/css/main.css"
+    ],
+    "app/templates/admin": [
+      "file:app/templates/admin/dashboard.html"
+    ],
+    "app/templates/auth": [
+      "file:app/templates/auth/login.html",
+      "file:app/templates/auth/signup.html"
+    ],
+    "app/templates/donor": [
+      "file:app/templates/donor/dashboard.html"
+    ],
+    "app/templates/errors": [
+      "file:app/templates/errors/404.html"
+    ],
+    "frontend": [
+      "file:frontend/index.html",
+      "config:frontend/package.json",
+      "file:frontend/vite.config.js"
+    ],
+    "migrations/versions": [
+      "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py"
+    ],
+    "scripts/stqa_labs": [
+      "document:scripts/stqa_labs/ieee829_test_plan.md",
+      "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "file:scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py"
+    ]
+  },
+  "nodeTypeGroups": {
+    "file": [
+      "file:app/core/email_service.py",
+      "file:app/core/notification_service.py",
+      "file:app/core/scheduler.py",
+      "file:app/db/base.py",
+      "file:app/models/__init__.py",
+      "file:app/models/chat_message.py",
+      "file:app/models/claim.py",
+      "file:app/models/connection.py",
+      "file:app/models/notification.py",
+      "file:app/models/user.py",
+      "file:app/routers/admin.py",
+      "file:app/routers/connections.py",
+      "file:app/schemas/connection.py",
+      "file:migrations/env.py",
+      "file:tests/test_admin.py",
+      "file:tests/test_auth.py",
+      "file:tests/test_chat.py",
+      "file:tests/test_connections.py",
+      "file:tests/test_listings.py",
+      "file:tests/test_notifications.py",
+      "file:frontend/src/App.jsx",
+      "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "file:frontend/src/components/DonationMapView.jsx",
+      "file:frontend/src/components/FaqSection.jsx",
+      "file:frontend/src/components/Footer.jsx",
+      "file:frontend/src/components/LocationPickerModal.jsx",
+      "file:frontend/src/components/Navbar.jsx",
+      "file:frontend/src/components/ProtectedRoute.jsx",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/main.jsx",
+      "file:frontend/src/pages/AdminDashboardPage.jsx",
+      "file:frontend/src/pages/BrowsePage.jsx",
+      "file:frontend/src/pages/CreateListingPage.jsx",
+      "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "file:frontend/src/pages/HomePage.jsx",
+      "file:frontend/src/pages/ListingDetailPage.jsx",
+      "file:frontend/src/pages/LoginPage.jsx",
+      "file:frontend/src/pages/SignupPage.jsx",
+      "file:frontend/src/services/api.js",
+      "file:app/core/config.py",
+      "file:app/core/dependencies.py",
+      "file:app/core/security.py",
+      "file:app/db/database.py",
+      "file:app/main.py",
+      "file:app/routers/__init__.py",
+      "file:app/routers/auth.py",
+      "file:app/routers/chat.py",
+      "file:app/routers/notifications.py",
+      "file:app/routers/pages.py",
+      "file:app/schemas/chat.py",
+      "file:app/schemas/token.py",
+      "file:scripts/seed_admin.py",
+      "file:tests/conftest.py",
+      "file:app/core/cloudinary_service.py",
+      "file:app/core/utils.py",
+      "file:app/models/food_listing.py",
+      "file:app/routers/listings.py",
+      "file:app/schemas/__init__.py",
+      "file:app/schemas/claim.py",
+      "file:app/schemas/food_listing.py",
+      "file:app/schemas/notification.py",
+      "file:app/schemas/user.py",
+      "file:tests/test_edge_cases.py",
+      "file:app/templates/base.html",
+      "file:app/templates/browse.html",
+      "file:app/templates/index.html",
+      "file:app/templates/listing_detail.html",
+      "file:app/templates/notifications.html",
+      "file:.python-version",
+      "file:app/__init__.py",
+      "file:app/core/__init__.py",
+      "file:app/db/__init__.py",
+      "file:app/static/css/main.css",
+      "file:app/templates/admin/dashboard.html",
+      "file:app/templates/auth/login.html",
+      "file:app/templates/auth/signup.html",
+      "file:app/templates/donor/dashboard.html",
+      "file:app/templates/errors/404.html",
+      "file:frontend/index.html",
+      "file:frontend/src/components/Chat/UnifiedChatWidget.css",
+      "file:frontend/src/components/Connections/ConnectionsModal.css",
+      "file:frontend/src/components/Footer.css",
+      "file:frontend/src/components/Navbar.css",
+      "file:frontend/src/index.css",
+      "file:frontend/vite.config.js",
+      "file:main.py",
+      "file:migrations/README",
+      "file:migrations/script.py.mako",
+      "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "file:migrations/versions/d8e9012345ab_add_connections_table.py",
+      "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "file:scripts/__init__.py",
+      "file:scripts/start.sh",
+      "file:scripts/stqa_labs/lab1_fault_error_failure.py",
+      "file:scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "file:tests/test_health.py"
+    ],
+    "service": [
+      "service:.dockerignore",
+      "service:Dockerfile",
+      "service:Dockerfile:frontend-builder",
+      "service:Dockerfile:py-builder",
+      "service:Dockerfile:runner",
+      "service:docker-compose.yml"
+    ],
+    "pipeline": [
+      "pipeline:.github/workflows/tests.yml"
+    ],
+    "config": [
+      "config:.env.example",
+      "config:alembic.ini",
+      "config:pyproject.toml",
+      "config:pytest.ini",
+      "config:render.yaml",
+      "config:frontend/package.json"
+    ],
+    "document": [
+      "document:DEPLOYMENT.md",
+      "document:INTERVIEW_QUESTIONS.md",
+      "document:README.md",
+      "document:requirements.txt",
+      "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+      "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "document:scripts/stqa_labs/ieee829_test_plan.md"
+    ]
+  },
+  "importAdjacency": {
+    "file:app/core/email_service.py": [
+      "file:app/core/config.py"
+    ],
+    "file:app/core/notification_service.py": [
+      "file:app/models/notification.py"
+    ],
+    "file:app/core/scheduler.py": [
+      "file:app/core/email_service.py",
+      "file:app/core/notification_service.py",
+      "file:app/db/database.py",
+      "file:app/models/food_listing.py",
+      "file:app/models/notification.py",
+      "file:app/models/user.py"
+    ],
+    "file:app/db/base.py": [],
+    "file:app/models/__init__.py": [
+      "file:app/models/chat_message.py",
+      "file:app/models/claim.py",
+      "file:app/models/connection.py",
+      "file:app/models/food_listing.py",
+      "file:app/models/notification.py",
+      "file:app/models/user.py"
+    ],
+    "file:app/models/chat_message.py": [
+      "file:app/db/base.py"
+    ],
+    "file:app/models/claim.py": [
+      "file:app/db/base.py"
+    ],
+    "file:app/models/connection.py": [
+      "file:app/db/base.py"
+    ],
+    "file:app/models/notification.py": [
+      "file:app/db/base.py"
+    ],
+    "file:app/models/user.py": [
+      "file:app/db/base.py"
+    ],
+    "file:app/routers/admin.py": [
+      "file:app/core/dependencies.py",
+      "file:app/db/database.py",
+      "file:app/models/claim.py",
+      "file:app/models/food_listing.py",
+      "file:app/models/user.py"
+    ],
+    "file:app/routers/connections.py": [
+      "file:app/core/dependencies.py",
+      "file:app/db/database.py",
+      "file:app/models/connection.py",
+      "file:app/models/notification.py",
+      "file:app/models/user.py",
+      "file:app/schemas/connection.py"
+    ],
+    "file:app/schemas/connection.py": [
+      "file:app/models/connection.py",
+      "file:app/schemas/user.py"
+    ],
+    "file:migrations/env.py": [
+      "file:app/core/config.py",
+      "file:app/db/base.py",
+      "file:app/models/__init__.py"
+    ],
+    "file:tests/test_admin.py": [
+      "file:app/models/user.py"
+    ],
+    "file:tests/test_auth.py": [
+      "file:app/models/user.py"
+    ],
+    "file:tests/test_chat.py": [
+      "file:app/models/chat_message.py",
+      "file:app/models/user.py"
+    ],
+    "file:tests/test_connections.py": [
+      "file:app/models/user.py",
+      "file:tests/test_listings.py"
+    ],
+    "file:tests/test_listings.py": [
+      "file:app/models/claim.py",
+      "file:app/models/connection.py",
+      "file:app/models/food_listing.py",
+      "file:app/models/notification.py",
+      "file:app/models/user.py"
+    ],
+    "file:tests/test_notifications.py": [
+      "file:app/core/notification_service.py",
+      "file:app/models/user.py"
+    ],
+    "file:frontend/src/App.jsx": [
+      "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "file:frontend/src/components/Footer.jsx",
+      "file:frontend/src/components/Navbar.jsx",
+      "file:frontend/src/components/ProtectedRoute.jsx",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/pages/AdminDashboardPage.jsx",
+      "file:frontend/src/pages/BrowsePage.jsx",
+      "file:frontend/src/pages/CreateListingPage.jsx",
+      "file:frontend/src/pages/DonorDashboardPage.jsx",
+      "file:frontend/src/pages/HomePage.jsx",
+      "file:frontend/src/pages/ListingDetailPage.jsx",
+      "file:frontend/src/pages/LoginPage.jsx",
+      "file:frontend/src/pages/SignupPage.jsx"
+    ],
+    "file:frontend/src/components/Chat/UnifiedChatWidget.jsx": [
+      "file:frontend/src/components/Chat/UnifiedChatWidget.css",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/services/api.js"
+    ],
+    "file:frontend/src/components/Connections/ConnectionsModal.jsx": [
+      "file:frontend/src/components/Connections/ConnectionsModal.css",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/services/api.js"
+    ],
+    "file:frontend/src/components/DonationMapView.jsx": [],
+    "file:frontend/src/components/FaqSection.jsx": [],
+    "file:frontend/src/components/Footer.jsx": [
+      "file:frontend/src/components/Footer.css"
+    ],
+    "file:frontend/src/components/LocationPickerModal.jsx": [],
+    "file:frontend/src/components/Navbar.jsx": [
+      "file:frontend/src/components/Connections/ConnectionsModal.jsx",
+      "file:frontend/src/components/Navbar.css",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/services/api.js"
+    ],
+    "file:frontend/src/components/ProtectedRoute.jsx": [
+      "file:frontend/src/context/AuthContext.jsx"
+    ],
+    "file:frontend/src/context/AuthContext.jsx": [
+      "file:frontend/src/services/api.js"
+    ],
+    "file:frontend/src/main.jsx": [
+      "file:frontend/src/App.jsx",
+      "file:frontend/src/index.css"
+    ],
+    "file:frontend/src/pages/AdminDashboardPage.jsx": [
+      "file:frontend/src/services/api.js"
+    ],
+    "file:frontend/src/pages/BrowsePage.jsx": [
+      "file:frontend/src/components/DonationMapView.jsx",
+      "file:frontend/src/components/LocationPickerModal.jsx",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/services/api.js"
+    ],
+    "file:frontend/src/pages/CreateListingPage.jsx": [
+      "file:frontend/src/components/LocationPickerModal.jsx",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/services/api.js"
+    ],
+    "file:frontend/src/pages/DonorDashboardPage.jsx": [
+      "file:frontend/src/components/LocationPickerModal.jsx",
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/services/api.js"
+    ],
+    "file:frontend/src/pages/HomePage.jsx": [
+      "file:frontend/src/components/FaqSection.jsx",
+      "file:frontend/src/context/AuthContext.jsx"
+    ],
+    "file:frontend/src/pages/ListingDetailPage.jsx": [
+      "file:frontend/src/context/AuthContext.jsx",
+      "file:frontend/src/services/api.js"
+    ],
+    "file:frontend/src/pages/LoginPage.jsx": [
+      "file:frontend/src/context/AuthContext.jsx"
+    ],
+    "file:frontend/src/pages/SignupPage.jsx": [
+      "file:frontend/src/context/AuthContext.jsx"
+    ],
+    "file:frontend/src/services/api.js": [],
+    "file:app/core/config.py": [],
+    "file:app/core/dependencies.py": [
+      "file:app/core/security.py",
+      "file:app/db/database.py",
+      "file:app/models/user.py",
+      "file:app/schemas/token.py"
+    ],
+    "file:app/core/security.py": [
+      "file:app/core/config.py"
+    ],
+    "file:app/db/database.py": [
+      "file:app/core/config.py"
+    ],
+    "file:app/main.py": [
+      "file:app/core/config.py",
+      "file:app/db/database.py",
+      "file:app/routers/__init__.py",
+      "file:app/routers/admin.py",
+      "file:app/routers/auth.py",
+      "file:app/routers/chat.py",
+      "file:app/routers/connections.py",
+      "file:app/routers/listings.py",
+      "file:app/routers/notifications.py",
+      "file:app/routers/pages.py"
+    ],
+    "file:app/routers/__init__.py": [],
+    "file:app/routers/auth.py": [
+      "file:app/core/dependencies.py",
+      "file:app/core/security.py",
+      "file:app/db/database.py",
+      "file:app/models/user.py",
+      "file:app/schemas/token.py",
+      "file:app/schemas/user.py"
+    ],
+    "file:app/routers/chat.py": [
+      "file:app/core/security.py",
+      "file:app/db/database.py",
+      "file:app/models/chat_message.py",
+      "file:app/models/connection.py",
+      "file:app/models/user.py",
+      "file:app/schemas/chat.py"
+    ],
+    "file:app/routers/notifications.py": [
+      "file:app/core/dependencies.py",
+      "file:app/db/database.py",
+      "file:app/models/notification.py",
+      "file:app/schemas/notification.py"
+    ],
+    "file:app/routers/pages.py": [
+      "file:app/core/config.py",
+      "file:app/core/security.py",
+      "file:app/db/database.py",
+      "file:app/models/claim.py",
+      "file:app/models/food_listing.py",
+      "file:app/models/notification.py",
+      "file:app/models/user.py",
+      "file:app/schemas/token.py"
+    ],
+    "file:app/schemas/chat.py": [],
+    "file:app/schemas/token.py": [],
+    "file:scripts/seed_admin.py": [
+      "file:app/core/security.py",
+      "file:app/db/database.py",
+      "file:app/models/user.py"
+    ],
+    "file:tests/conftest.py": [
+      "file:app/core/scheduler.py",
+      "file:app/core/security.py",
+      "file:app/db/base.py",
+      "file:app/db/database.py",
+      "file:app/main.py",
+      "file:app/models/user.py",
+      "file:app/routers/listings.py"
+    ],
+    "file:app/core/cloudinary_service.py": [
+      "file:app/core/config.py"
+    ],
+    "file:app/core/utils.py": [],
+    "file:app/models/food_listing.py": [
+      "file:app/db/base.py"
+    ],
+    "file:app/routers/listings.py": [
+      "file:app/core/cloudinary_service.py",
+      "file:app/core/dependencies.py",
+      "file:app/core/email_service.py",
+      "file:app/core/notification_service.py",
+      "file:app/core/utils.py",
+      "file:app/db/database.py",
+      "file:app/models/claim.py",
+      "file:app/models/connection.py",
+      "file:app/models/food_listing.py",
+      "file:app/models/user.py",
+      "file:app/schemas/claim.py",
+      "file:app/schemas/food_listing.py"
+    ],
+    "file:app/schemas/__init__.py": [
+      "file:app/schemas/claim.py",
+      "file:app/schemas/connection.py",
+      "file:app/schemas/food_listing.py",
+      "file:app/schemas/notification.py",
+      "file:app/schemas/user.py"
+    ],
+    "file:app/schemas/claim.py": [
+      "file:app/models/claim.py",
+      "file:app/schemas/user.py"
+    ],
+    "file:app/schemas/food_listing.py": [
+      "file:app/models/food_listing.py",
+      "file:app/schemas/user.py"
+    ],
+    "file:app/schemas/notification.py": [],
+    "file:app/schemas/user.py": [
+      "file:app/models/user.py"
+    ],
+    "file:tests/test_edge_cases.py": [
+      "file:app/core/security.py",
+      "file:app/core/utils.py",
+      "file:app/models/food_listing.py",
+      "file:app/models/user.py",
+      "file:app/routers/listings.py"
+    ],
+    "service:.dockerignore": [],
+    "service:Dockerfile": [],
+    "service:Dockerfile:frontend-builder": [],
+    "service:Dockerfile:py-builder": [],
+    "service:Dockerfile:runner": [],
+    "service:docker-compose.yml": [],
+    "pipeline:.github/workflows/tests.yml": [],
+    "config:.env.example": [],
+    "document:DEPLOYMENT.md": [],
+    "document:INTERVIEW_QUESTIONS.md": [],
+    "document:README.md": [],
+    "config:alembic.ini": [],
+    "config:pyproject.toml": [],
+    "config:pytest.ini": [],
+    "config:render.yaml": [],
+    "document:requirements.txt": [],
+    "file:app/templates/base.html": [],
+    "file:app/templates/browse.html": [],
+    "file:app/templates/index.html": [],
+    "file:app/templates/listing_detail.html": [],
+    "file:app/templates/notifications.html": [],
+    "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md": [],
+    "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md": [],
+    "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md": [],
+    "document:docs/stqa/IEEE_829_TEST_PLAN.md": [],
+    "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md": [],
+    "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md": [],
+    "file:.python-version": [],
+    "file:app/__init__.py": [],
+    "file:app/core/__init__.py": [],
+    "file:app/db/__init__.py": [],
+    "file:app/static/css/main.css": [],
+    "file:app/templates/admin/dashboard.html": [],
+    "file:app/templates/auth/login.html": [],
+    "file:app/templates/auth/signup.html": [],
+    "file:app/templates/donor/dashboard.html": [],
+    "file:app/templates/errors/404.html": [],
+    "file:frontend/index.html": [],
+    "config:frontend/package.json": [],
+    "file:frontend/src/components/Chat/UnifiedChatWidget.css": [],
+    "file:frontend/src/components/Connections/ConnectionsModal.css": [],
+    "file:frontend/src/components/Footer.css": [],
+    "file:frontend/src/components/Navbar.css": [],
+    "file:frontend/src/index.css": [],
+    "file:frontend/vite.config.js": [],
+    "file:main.py": [],
+    "file:migrations/README": [],
+    "file:migrations/script.py.mako": [],
+    "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py": [],
+    "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py": [],
+    "file:migrations/versions/d8e9012345ab_add_connections_table.py": [],
+    "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py": [],
+    "file:scripts/__init__.py": [],
+    "file:scripts/start.sh": [],
+    "document:scripts/stqa_labs/ieee829_test_plan.md": [],
+    "file:scripts/stqa_labs/lab1_fault_error_failure.py": [],
+    "file:scripts/stqa_labs/lab5_6_metrics_calculator.py": [],
+    "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py": [],
+    "file:tests/test_health.py": []
+  },
+  "fileFanIn": {
+    "file:app/core/email_service.py": 2,
+    "file:app/core/notification_service.py": 3,
+    "file:app/core/scheduler.py": 1,
+    "file:app/db/base.py": 8,
+    "file:app/models/__init__.py": 1,
+    "file:app/models/chat_message.py": 3,
+    "file:app/models/claim.py": 6,
+    "file:app/models/connection.py": 6,
+    "file:app/models/notification.py": 7,
+    "file:app/models/user.py": 19,
+    "file:app/routers/admin.py": 1,
+    "file:app/routers/connections.py": 1,
+    "file:app/schemas/connection.py": 2,
+    "file:migrations/env.py": 0,
+    "file:tests/test_admin.py": 0,
+    "file:tests/test_auth.py": 0,
+    "file:tests/test_chat.py": 0,
+    "file:tests/test_connections.py": 0,
+    "file:tests/test_listings.py": 1,
+    "file:tests/test_notifications.py": 0,
+    "file:frontend/src/App.jsx": 1,
+    "file:frontend/src/components/Chat/UnifiedChatWidget.jsx": 1,
+    "file:frontend/src/components/Connections/ConnectionsModal.jsx": 1,
+    "file:frontend/src/components/DonationMapView.jsx": 1,
+    "file:frontend/src/components/FaqSection.jsx": 1,
+    "file:frontend/src/components/Footer.jsx": 1,
+    "file:frontend/src/components/LocationPickerModal.jsx": 3,
+    "file:frontend/src/components/Navbar.jsx": 1,
+    "file:frontend/src/components/ProtectedRoute.jsx": 1,
+    "file:frontend/src/context/AuthContext.jsx": 12,
+    "file:frontend/src/main.jsx": 0,
+    "file:frontend/src/pages/AdminDashboardPage.jsx": 1,
+    "file:frontend/src/pages/BrowsePage.jsx": 1,
+    "file:frontend/src/pages/CreateListingPage.jsx": 1,
+    "file:frontend/src/pages/DonorDashboardPage.jsx": 1,
+    "file:frontend/src/pages/HomePage.jsx": 1,
+    "file:frontend/src/pages/ListingDetailPage.jsx": 1,
+    "file:frontend/src/pages/LoginPage.jsx": 1,
+    "file:frontend/src/pages/SignupPage.jsx": 1,
+    "file:frontend/src/services/api.js": 9,
+    "file:app/core/config.py": 7,
+    "file:app/core/dependencies.py": 5,
+    "file:app/core/security.py": 7,
+    "file:app/db/database.py": 12,
+    "file:app/main.py": 1,
+    "file:app/routers/__init__.py": 1,
+    "file:app/routers/auth.py": 1,
+    "file:app/routers/chat.py": 1,
+    "file:app/routers/notifications.py": 1,
+    "file:app/routers/pages.py": 1,
+    "file:app/schemas/chat.py": 1,
+    "file:app/schemas/token.py": 3,
+    "file:scripts/seed_admin.py": 0,
+    "file:tests/conftest.py": 0,
+    "file:app/core/cloudinary_service.py": 1,
+    "file:app/core/utils.py": 2,
+    "file:app/models/food_listing.py": 8,
+    "file:app/routers/listings.py": 3,
+    "file:app/schemas/__init__.py": 0,
+    "file:app/schemas/claim.py": 2,
+    "file:app/schemas/food_listing.py": 2,
+    "file:app/schemas/notification.py": 2,
+    "file:app/schemas/user.py": 5,
+    "file:tests/test_edge_cases.py": 0,
+    "service:.dockerignore": 0,
+    "service:Dockerfile": 0,
+    "service:Dockerfile:frontend-builder": 0,
+    "service:Dockerfile:py-builder": 0,
+    "service:Dockerfile:runner": 0,
+    "service:docker-compose.yml": 0,
+    "pipeline:.github/workflows/tests.yml": 0,
+    "config:.env.example": 0,
+    "document:DEPLOYMENT.md": 0,
+    "document:INTERVIEW_QUESTIONS.md": 0,
+    "document:README.md": 0,
+    "config:alembic.ini": 0,
+    "config:pyproject.toml": 0,
+    "config:pytest.ini": 0,
+    "config:render.yaml": 0,
+    "document:requirements.txt": 0,
+    "file:app/templates/base.html": 0,
+    "file:app/templates/browse.html": 0,
+    "file:app/templates/index.html": 0,
+    "file:app/templates/listing_detail.html": 0,
+    "file:app/templates/notifications.html": 0,
+    "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md": 0,
+    "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md": 0,
+    "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md": 0,
+    "document:docs/stqa/IEEE_829_TEST_PLAN.md": 0,
+    "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md": 0,
+    "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md": 0,
+    "file:.python-version": 0,
+    "file:app/__init__.py": 0,
+    "file:app/core/__init__.py": 0,
+    "file:app/db/__init__.py": 0,
+    "file:app/static/css/main.css": 0,
+    "file:app/templates/admin/dashboard.html": 0,
+    "file:app/templates/auth/login.html": 0,
+    "file:app/templates/auth/signup.html": 0,
+    "file:app/templates/donor/dashboard.html": 0,
+    "file:app/templates/errors/404.html": 0,
+    "file:frontend/index.html": 0,
+    "config:frontend/package.json": 0,
+    "file:frontend/src/components/Chat/UnifiedChatWidget.css": 1,
+    "file:frontend/src/components/Connections/ConnectionsModal.css": 1,
+    "file:frontend/src/components/Footer.css": 1,
+    "file:frontend/src/components/Navbar.css": 1,
+    "file:frontend/src/index.css": 1,
+    "file:frontend/vite.config.js": 0,
+    "file:main.py": 0,
+    "file:migrations/README": 0,
+    "file:migrations/script.py.mako": 0,
+    "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py": 0,
+    "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py": 0,
+    "file:migrations/versions/d8e9012345ab_add_connections_table.py": 0,
+    "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py": 0,
+    "file:scripts/__init__.py": 0,
+    "file:scripts/start.sh": 0,
+    "document:scripts/stqa_labs/ieee829_test_plan.md": 0,
+    "file:scripts/stqa_labs/lab1_fault_error_failure.py": 0,
+    "file:scripts/stqa_labs/lab5_6_metrics_calculator.py": 0,
+    "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py": 0,
+    "file:tests/test_health.py": 0
+  },
+  "fileFanOut": {
+    "file:app/core/email_service.py": 1,
+    "file:app/core/notification_service.py": 1,
+    "file:app/core/scheduler.py": 6,
+    "file:app/db/base.py": 0,
+    "file:app/models/__init__.py": 6,
+    "file:app/models/chat_message.py": 1,
+    "file:app/models/claim.py": 1,
+    "file:app/models/connection.py": 1,
+    "file:app/models/notification.py": 1,
+    "file:app/models/user.py": 1,
+    "file:app/routers/admin.py": 5,
+    "file:app/routers/connections.py": 6,
+    "file:app/schemas/connection.py": 2,
+    "file:migrations/env.py": 3,
+    "file:tests/test_admin.py": 1,
+    "file:tests/test_auth.py": 1,
+    "file:tests/test_chat.py": 2,
+    "file:tests/test_connections.py": 2,
+    "file:tests/test_listings.py": 5,
+    "file:tests/test_notifications.py": 2,
+    "file:frontend/src/App.jsx": 13,
+    "file:frontend/src/components/Chat/UnifiedChatWidget.jsx": 3,
+    "file:frontend/src/components/Connections/ConnectionsModal.jsx": 3,
+    "file:frontend/src/components/DonationMapView.jsx": 0,
+    "file:frontend/src/components/FaqSection.jsx": 0,
+    "file:frontend/src/components/Footer.jsx": 1,
+    "file:frontend/src/components/LocationPickerModal.jsx": 0,
+    "file:frontend/src/components/Navbar.jsx": 4,
+    "file:frontend/src/components/ProtectedRoute.jsx": 1,
+    "file:frontend/src/context/AuthContext.jsx": 1,
+    "file:frontend/src/main.jsx": 2,
+    "file:frontend/src/pages/AdminDashboardPage.jsx": 1,
+    "file:frontend/src/pages/BrowsePage.jsx": 4,
+    "file:frontend/src/pages/CreateListingPage.jsx": 3,
+    "file:frontend/src/pages/DonorDashboardPage.jsx": 3,
+    "file:frontend/src/pages/HomePage.jsx": 2,
+    "file:frontend/src/pages/ListingDetailPage.jsx": 2,
+    "file:frontend/src/pages/LoginPage.jsx": 1,
+    "file:frontend/src/pages/SignupPage.jsx": 1,
+    "file:frontend/src/services/api.js": 0,
+    "file:app/core/config.py": 0,
+    "file:app/core/dependencies.py": 4,
+    "file:app/core/security.py": 1,
+    "file:app/db/database.py": 1,
+    "file:app/main.py": 10,
+    "file:app/routers/__init__.py": 0,
+    "file:app/routers/auth.py": 6,
+    "file:app/routers/chat.py": 6,
+    "file:app/routers/notifications.py": 4,
+    "file:app/routers/pages.py": 8,
+    "file:app/schemas/chat.py": 0,
+    "file:app/schemas/token.py": 0,
+    "file:scripts/seed_admin.py": 3,
+    "file:tests/conftest.py": 7,
+    "file:app/core/cloudinary_service.py": 1,
+    "file:app/core/utils.py": 0,
+    "file:app/models/food_listing.py": 1,
+    "file:app/routers/listings.py": 12,
+    "file:app/schemas/__init__.py": 5,
+    "file:app/schemas/claim.py": 2,
+    "file:app/schemas/food_listing.py": 2,
+    "file:app/schemas/notification.py": 0,
+    "file:app/schemas/user.py": 1,
+    "file:tests/test_edge_cases.py": 5,
+    "service:.dockerignore": 0,
+    "service:Dockerfile": 0,
+    "service:Dockerfile:frontend-builder": 0,
+    "service:Dockerfile:py-builder": 0,
+    "service:Dockerfile:runner": 0,
+    "service:docker-compose.yml": 0,
+    "pipeline:.github/workflows/tests.yml": 0,
+    "config:.env.example": 0,
+    "document:DEPLOYMENT.md": 0,
+    "document:INTERVIEW_QUESTIONS.md": 0,
+    "document:README.md": 0,
+    "config:alembic.ini": 0,
+    "config:pyproject.toml": 0,
+    "config:pytest.ini": 0,
+    "config:render.yaml": 0,
+    "document:requirements.txt": 0,
+    "file:app/templates/base.html": 0,
+    "file:app/templates/browse.html": 0,
+    "file:app/templates/index.html": 0,
+    "file:app/templates/listing_detail.html": 0,
+    "file:app/templates/notifications.html": 0,
+    "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md": 0,
+    "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md": 0,
+    "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md": 0,
+    "document:docs/stqa/IEEE_829_TEST_PLAN.md": 0,
+    "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md": 0,
+    "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md": 0,
+    "file:.python-version": 0,
+    "file:app/__init__.py": 0,
+    "file:app/core/__init__.py": 0,
+    "file:app/db/__init__.py": 0,
+    "file:app/static/css/main.css": 0,
+    "file:app/templates/admin/dashboard.html": 0,
+    "file:app/templates/auth/login.html": 0,
+    "file:app/templates/auth/signup.html": 0,
+    "file:app/templates/donor/dashboard.html": 0,
+    "file:app/templates/errors/404.html": 0,
+    "file:frontend/index.html": 0,
+    "config:frontend/package.json": 0,
+    "file:frontend/src/components/Chat/UnifiedChatWidget.css": 0,
+    "file:frontend/src/components/Connections/ConnectionsModal.css": 0,
+    "file:frontend/src/components/Footer.css": 0,
+    "file:frontend/src/components/Navbar.css": 0,
+    "file:frontend/src/index.css": 0,
+    "file:frontend/vite.config.js": 0,
+    "file:main.py": 0,
+    "file:migrations/README": 0,
+    "file:migrations/script.py.mako": 0,
+    "file:migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py": 0,
+    "file:migrations/versions/c7e3f89012ab_add_chat_messages_table.py": 0,
+    "file:migrations/versions/d8e9012345ab_add_connections_table.py": 0,
+    "file:migrations/versions/e8a9012345ef_add_location_to_users_table.py": 0,
+    "file:scripts/__init__.py": 0,
+    "file:scripts/start.sh": 0,
+    "document:scripts/stqa_labs/ieee829_test_plan.md": 0,
+    "file:scripts/stqa_labs/lab1_fault_error_failure.py": 0,
+    "file:scripts/stqa_labs/lab5_6_metrics_calculator.py": 0,
+    "file:scripts/stqa_labs/lab8_whitebox_cyclomatic.py": 0,
+    "file:tests/test_health.py": 0
+  },
+  "groupDependencies": {
+    "app": {
+      "importsFrom": [
+        "app"
+      ],
+      "importedBy": [
+        "app",
+        "migrations",
+        "tests",
+        "scripts"
+      ]
+    },
+    "migrations": {
+      "importsFrom": [
+        "app"
+      ],
+      "importedBy": []
+    },
+    "tests": {
+      "importsFrom": [
+        "app",
+        "tests"
+      ],
+      "importedBy": [
+        "tests"
+      ]
+    },
+    "frontend": {
+      "importsFrom": [
+        "frontend"
+      ],
+      "importedBy": [
+        "frontend"
+      ]
+    },
+    "scripts": {
+      "importsFrom": [
+        "app"
+      ],
+      "importedBy": []
+    }
+  },
+  "crossCategoryEdges": [
+    {
+      "fromType": "service",
+      "toType": "file",
+      "edgeType": "deploys",
+      "count": 2
+    },
+    {
+      "fromType": "service",
+      "toType": "file",
+      "edgeType": "depends_on",
+      "count": 1
+    },
+    {
+      "fromType": "service",
+      "toType": "file",
+      "edgeType": "configures",
+      "count": 1
+    },
+    {
+      "fromType": "pipeline",
+      "toType": "file",
+      "edgeType": "triggers",
+      "count": 1
+    },
+    {
+      "fromType": "pipeline",
+      "toType": "service",
+      "edgeType": "triggers",
+      "count": 1
+    },
+    {
+      "fromType": "config",
+      "toType": "file",
+      "edgeType": "configures",
+      "count": 5
+    },
+    {
+      "fromType": "config",
+      "toType": "service",
+      "edgeType": "configures",
+      "count": 1
+    },
+    {
+      "fromType": "document",
+      "toType": "file",
+      "edgeType": "documents",
+      "count": 9
+    },
+    {
+      "fromType": "document",
+      "toType": "service",
+      "edgeType": "documents",
+      "count": 1
+    }
+  ],
+  "nonCodeConnections": {
+    "service:Dockerfile": [
+      {
+        "target": "file:app/main.py",
+        "type": "deploys"
+      },
+      {
+        "target": "file:frontend/src/main.jsx",
+        "type": "deploys"
+      },
+      {
+        "target": "file:scripts/start.sh",
+        "type": "depends_on"
+      }
+    ],
+    "service:docker-compose.yml": [
+      {
+        "target": "file:app/db/database.py",
+        "type": "configures"
+      }
+    ],
+    "pipeline:.github/workflows/tests.yml": [
+      {
+        "target": "file:tests/conftest.py",
+        "type": "triggers"
+      }
+    ],
+    "config:.env.example": [
+      {
+        "target": "file:app/core/config.py",
+        "type": "configures"
+      }
+    ],
+    "config:pyproject.toml": [
+      {
+        "target": "file:app/main.py",
+        "type": "configures"
+      }
+    ],
+    "config:pytest.ini": [
+      {
+        "target": "file:tests/conftest.py",
+        "type": "configures"
+      }
+    ],
+    "config:alembic.ini": [
+      {
+        "target": "file:migrations/env.py",
+        "type": "configures"
+      }
+    ],
+    "document:README.md": [
+      {
+        "target": "file:app/main.py",
+        "type": "documents"
+      }
+    ],
+    "document:INTERVIEW_QUESTIONS.md": [
+      {
+        "target": "file:app/routers/listings.py",
+        "type": "documents"
+      }
+    ],
+    "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md": [
+      {
+        "target": "file:tests/test_edge_cases.py",
+        "type": "documents"
+      }
+    ],
+    "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md": [
+      {
+        "target": "file:tests/conftest.py",
+        "type": "documents"
+      }
+    ],
+    "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md": [
+      {
+        "target": "file:tests/test_listings.py",
+        "type": "documents"
+      }
+    ],
+    "document:docs/stqa/IEEE_829_TEST_PLAN.md": [
+      {
+        "target": "file:tests/conftest.py",
+        "type": "documents"
+      }
+    ],
+    "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md": [
+      {
+        "target": "file:app/main.py",
+        "type": "documents"
+      }
+    ],
+    "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md": [
+      {
+        "target": "file:app/core/utils.py",
+        "type": "documents"
+      }
+    ],
+    "config:frontend/package.json": [
+      {
+        "target": "file:frontend/src/main.jsx",
+        "type": "configures"
+      }
+    ],
+    "document:scripts/stqa_labs/ieee829_test_plan.md": [
+      {
+        "target": "file:tests/conftest.py",
+        "type": "documents"
+      }
+    ]
+  },
+  "interGroupImports": [
+    {
+      "from": "app",
+      "to": "app",
+      "count": 96
+    },
+    {
+      "from": "migrations",
+      "to": "app",
+      "count": 3
+    },
+    {
+      "from": "tests",
+      "to": "app",
+      "count": 24
+    },
+    {
+      "from": "tests",
+      "to": "tests",
+      "count": 1
+    },
+    {
+      "from": "frontend",
+      "to": "frontend",
+      "count": 45
+    },
+    {
+      "from": "scripts",
+      "to": "app",
+      "count": 3
+    }
+  ],
+  "intraGroupDensity": {
+    "app": {
+      "internalEdges": 96,
+      "totalEdges": 126,
+      "density": 0.7619047619047619
+    },
+    "migrations": {
+      "internalEdges": 0,
+      "totalEdges": 3,
+      "density": 0
+    },
+    "tests": {
+      "internalEdges": 1,
+      "totalEdges": 25,
+      "density": 0.04
+    },
+    "frontend": {
+      "internalEdges": 45,
+      "totalEdges": 45,
+      "density": 1
+    },
+    "scripts": {
+      "internalEdges": 0,
+      "totalEdges": 3,
+      "density": 0
+    },
+    "root": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    ".github": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "docs": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    }
+  },
+  "patternMatches": {
+    "app/core": "service",
+    "app/db": "data",
+    "app/models": "data",
+    "app/routers": "api",
+    "app/schemas": "types",
+    "migrations": "data",
+    "tests": "test",
+    "frontend/src": "unclassified",
+    "frontend/src/components/Chat": "ui",
+    "frontend/src/components/Connections": "ui",
+    "frontend/src/components": "ui",
+    "frontend/src/context": "unclassified",
+    "frontend/src/pages": "ui",
+    "frontend/src/services": "service",
+    "app": "unclassified",
+    "scripts": "unclassified",
+    ".": "unclassified",
+    ".github/workflows": "ci-cd",
+    "app/templates": "ui",
+    "docs/stqa": "documentation",
+    "app/static/css": "assets",
+    "app/templates/admin": "ui",
+    "app/templates/auth": "ui",
+    "app/templates/donor": "ui",
+    "app/templates/errors": "ui",
+    "frontend": "unclassified",
+    "migrations/versions": "data",
+    "scripts/stqa_labs": "unclassified"
+  },
+  "deploymentTopology": {
+    "hasDockerfile": true,
+    "hasCompose": true,
+    "hasK8s": false,
+    "hasTerraform": false,
+    "hasCI": true,
+    "infraFiles": [
+      ".dockerignore",
+      "Dockerfile",
+      "docker-compose.yml",
+      ".github/workflows/tests.yml"
+    ]
+  },
+  "dataPipeline": {
+    "schemaFiles": [],
+    "migrationFiles": [
+      "migrations/env.py",
+      "migrations/README",
+      "migrations/script.py.mako",
+      "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "migrations/versions/d8e9012345ab_add_connections_table.py",
+      "migrations/versions/e8a9012345ef_add_location_to_users_table.py"
+    ],
+    "dataModelFiles": [
+      "app/models/__init__.py",
+      "app/models/chat_message.py",
+      "app/models/claim.py",
+      "app/models/connection.py",
+      "app/models/notification.py",
+      "app/models/user.py",
+      "app/models/food_listing.py"
+    ],
+    "apiHandlerFiles": [
+      "app/routers/admin.py",
+      "app/routers/connections.py",
+      "app/routers/__init__.py",
+      "app/routers/auth.py",
+      "app/routers/chat.py",
+      "app/routers/notifications.py",
+      "app/routers/pages.py",
+      "app/routers/listings.py"
+    ]
+  },
+  "docCoverage": {
+    "groupsWithDocs": 5,
+    "totalGroups": 8,
+    "coverageRatio": 0.625,
+    "undocumentedGroups": [
+      "migrations",
+      "frontend",
+      ".github"
+    ]
+  },
+  "dependencyDirection": [
+    {
+      "dependent": "migrations",
+      "dependsOn": "app",
+      "count": 3,
+      "reverseCount": 0
+    },
+    {
+      "dependent": "tests",
+      "dependsOn": "app",
+      "count": 24,
+      "reverseCount": 0
+    },
+    {
+      "dependent": "scripts",
+      "dependsOn": "app",
+      "count": 3,
+      "reverseCount": 0
+    }
+  ],
+  "fileStats": {
+    "totalFileNodes": 123,
+    "filesPerGroup": {
+      "app": 48,
+      "migrations": 7,
+      "tests": 9,
+      "frontend": 28,
+      "scripts": 7,
+      "root": 17,
+      ".github": 1,
+      "docs": 6
+    },
+    "nodeTypeCounts": {
+      "file": 99,
+      "service": 6,
+      "pipeline": 1,
+      "config": 6,
+      "document": 11
+    }
+  }
+}

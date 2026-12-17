@@ -1,0 +1,30 @@
+Found 16 batch files (11 logical batches, 4 multi-part):
+  batch-1-part-1.json: 17 nodes, 53 edges
+  batch-1-part-2.json: 28 nodes, 73 edges
+  batch-1-part-3.json: 52 nodes, 134 edges
+  batch-2-part-1.json: 21 nodes, 70 edges
+  batch-2-part-2.json: 19 nodes, 57 edges
+  batch-3-part-1.json: 22 nodes, 62 edges
+  batch-3-part-2.json: 40 nodes, 128 edges
+  batch-4-part-1.json: 24 nodes, 72 edges
+  batch-4-part-2.json: 31 nodes, 73 edges
+  batch-5.json: 6 nodes, 8 edges
+  batch-6.json: 1 nodes, 2 edges
+  batch-7.json: 9 nodes, 8 edges
+  batch-8.json: 5 nodes, 7 edges
+  batch-9.json: 6 nodes, 6 edges
+  batch-10.json: 34 nodes, 32 edges
+  batch-11.json: 16 nodes, 23 edges
+
+Input: 331 nodes, 808 edges
+
+Tested-by linker:
+     0 × tested_by edges produced (path-convention supplement, production → test)
+    12 × production nodes tagged "tested"
+
+Output: 331 nodes, 808 edges
+
+Imports edge recovery:
+  Recovered 0 `imports` edges from importMap (120 entries scanned)
+
+Written to /Users/abhigyankumar/food_waste_redistribution/.ua/intermediate/assembled-graph.json (319 KB)

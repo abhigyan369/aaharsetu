@@ -1,0 +1,761 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 7,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 7,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 5,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": "scripts/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/start.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 55,
+      "nonEmptyLines": 47,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/stqa_labs/ieee829_test_plan.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 161,
+      "nonEmptyLines": 125,
+      "sections": [
+        {
+          "heading": "IEEE 829 Master Test Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Project: Food Waste Redistribution Platform",
+          "level": 2,
+          "line": 2
+        },
+        {
+          "heading": "1. Test Plan Identifier",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "2. References",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "3. Introduction",
+          "level": 2,
+          "line": 28
+        },
+        {
+          "heading": "4. Test Items",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "5. Software Risk Issues",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "6. Features to be Tested",
+          "level": 2,
+          "line": 66
+        },
+        {
+          "heading": "7. Features Not to be Tested",
+          "level": 2,
+          "line": 80
+        },
+        {
+          "heading": "8. Approach (Testing Strategy)",
+          "level": 2,
+          "line": 87
+        },
+        {
+          "heading": "9. Item Pass / Fail Criteria",
+          "level": 2,
+          "line": 102
+        },
+        {
+          "heading": "10. Suspension and Resumption Criteria",
+          "level": 2,
+          "line": 110
+        },
+        {
+          "heading": "11. Test Deliverables",
+          "level": 2,
+          "line": 116
+        },
+        {
+          "heading": "12. Testing Tasks & Schedule",
+          "level": 2,
+          "line": 126
+        },
+        {
+          "heading": "13. Environmental Needs",
+          "level": 2,
+          "line": 139
+        },
+        {
+          "heading": "14. Responsibilities",
+          "level": 2,
+          "line": 146
+        },
+        {
+          "heading": "15. Approvals",
+          "level": 2,
+          "line": 157
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 17
+      }
+    },
+    {
+      "path": "scripts/stqa_labs/lab1_fault_error_failure.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 127,
+      "nonEmptyLines": 108,
+      "functions": [
+        {
+          "name": "faulty_divide",
+          "startLine": 16,
+          "endLine": 25,
+          "params": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "correct_divide",
+          "startLine": 28,
+          "endLine": 32,
+          "params": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "run_divide_demonstration",
+          "startLine": 35,
+          "endLine": 62,
+          "params": []
+        },
+        {
+          "name": "run_estimation_model",
+          "startLine": 65,
+          "endLine": 121,
+          "params": [
+            "kloc"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "faulty_divide",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "correct_divide",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "run_divide_demonstration",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "run_estimation_model",
+          "line": 65,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "correct_divide",
+          "callee": "ZeroDivisionError",
+          "lineNumber": 31
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 36
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 37
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 38
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 48
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 49
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "faulty_divide",
+          "lineNumber": 51
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 52
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 54
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 56
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 58
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "type",
+          "lineNumber": 58
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 60
+        },
+        {
+          "caller": "run_divide_demonstration",
+          "callee": "print",
+          "lineNumber": 62
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 74
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 75
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 76
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "max",
+          "lineNumber": 82
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "round",
+          "lineNumber": 82
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 84
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 85
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 86
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 87
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 89
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 90
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 91
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 103
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 106
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 107
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 108
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "int",
+          "lineNumber": 110
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "round",
+          "lineNumber": 110
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 111
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "enumerate",
+          "lineNumber": 120
+        },
+        {
+          "caller": "run_estimation_model",
+          "callee": "print",
+          "lineNumber": 121
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 77,
+      "nonEmptyLines": 64,
+      "functions": [
+        {
+          "name": "compute_metrics",
+          "startLine": 10,
+          "endLine": 52,
+          "params": [
+            "name",
+            "kloc",
+            "defects",
+            "hours",
+            "total_tests",
+            "passed_tests"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "compute_metrics",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 11
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 12
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "name.upper",
+          "lineNumber": 12
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 13
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 14
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 15
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 16
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 17
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 18
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 19
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 36
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 37
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 38
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 39
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 40
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 41
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 44
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 51
+        },
+        {
+          "caller": "compute_metrics",
+          "callee": "print",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 150,
+      "nonEmptyLines": 130,
+      "functions": [
+        {
+          "name": "calculate_grade",
+          "startLine": 19,
+          "endLine": 42,
+          "params": [
+            "marks"
+          ]
+        },
+        {
+          "name": "project_haversine_distance",
+          "startLine": 45,
+          "endLine": 83,
+          "params": [
+            "lat1",
+            "lon1",
+            "lat2",
+            "lon2",
+            "max_radius_km"
+          ]
+        },
+        {
+          "name": "test_white_box_haversine",
+          "startLine": 86,
+          "endLine": 146,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "calculate_grade",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "project_haversine_distance",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "test_white_box_haversine",
+          "line": 86,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "project_haversine_distance",
+          "callee": "ValueError",
+          "lineNumber": 56
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "ValueError",
+          "lineNumber": 60
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.radians",
+          "lineNumber": 63
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.radians",
+          "lineNumber": 63
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.radians",
+          "lineNumber": 64
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.radians",
+          "lineNumber": 65
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.sin",
+          "lineNumber": 67
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.cos",
+          "lineNumber": 68
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.cos",
+          "lineNumber": 68
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.sin",
+          "lineNumber": 68
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.atan2",
+          "lineNumber": 76
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.sqrt",
+          "lineNumber": 76
+        },
+        {
+          "caller": "project_haversine_distance",
+          "callee": "math.sqrt",
+          "lineNumber": 76
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 87
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 89
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 91
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 92
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 133
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "project_haversine_distance",
+          "lineNumber": 135
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 138
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 143
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 145
+        },
+        {
+          "caller": "test_white_box_haversine",
+          "callee": "print",
+          "lineNumber": 146
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/test_health.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "test_health_check_returns_200_ok",
+          "startLine": 11,
+          "endLine": 22,
+          "params": [
+            "client"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_health_check_returns_200_ok",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_health_check_returns_200_ok",
+          "callee": "client.get",
+          "lineNumber": 15
+        },
+        {
+          "caller": "test_health_check_returns_200_ok",
+          "callee": "response.json",
+          "lineNumber": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

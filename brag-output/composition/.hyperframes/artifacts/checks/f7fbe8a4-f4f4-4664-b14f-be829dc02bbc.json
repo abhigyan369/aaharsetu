@@ -1,0 +1,478 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#discover-pointer\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#discover-pointer",
+        "dataAttributes": {},
+        "sourceFile": "/Users/abhigyankumar/food_waste_redistribution/brag-output/composition/compositions/discover.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.6s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      }
+    ],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"success-sound\" is 0.66s but its slot (data-duration) is 1.80s — the slot is shortened to the media length when rendered. Set data-duration to ~0.66s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "22",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 4,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 3.667,
+        "selector": "#donate-blank",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 790,
+          "top": 238,
+          "right": 1750,
+          "bottom": 1490.42,
+          "width": 960,
+          "height": 1252.42
+        },
+        "containerSelector": "#donate-browser > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 762,
+          "top": 238,
+          "right": 1778,
+          "bottom": 938,
+          "width": 1016,
+          "height": 700
+        },
+        "overflow": {
+          "bottom": 552.42
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "donate-blank",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/donate.html",
+        "bbox": {
+          "x": 790,
+          "y": 238,
+          "width": 960,
+          "height": 1252.42
+        },
+        "firstSeen": 3.667,
+        "lastSeen": 8.556,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          3.667,
+          6.111,
+          8.556
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 6.111,
+        "selector": "#donate-full",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 790,
+          "top": -171.23,
+          "right": 1750,
+          "bottom": 1081.2,
+          "width": 960,
+          "height": 1252.42
+        },
+        "containerSelector": "#donate-browser > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 762,
+          "top": 238,
+          "right": 1778,
+          "bottom": 938,
+          "width": 1016,
+          "height": 700
+        },
+        "overflow": {
+          "top": 409.23,
+          "bottom": 143.2
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "donate-full",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/donate.html",
+        "bbox": {
+          "x": 790,
+          "y": -171.23,
+          "width": 960,
+          "height": 1252.42
+        },
+        "firstSeen": 6.111,
+        "lastSeen": 8.556,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.111,
+          8.556
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 13.444,
+        "selector": "#discover-detail",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 790,
+          "top": 17.31,
+          "right": 1750,
+          "bottom": 986.9,
+          "width": 960,
+          "height": 969.59
+        },
+        "containerSelector": "#discover-browser > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 762,
+          "top": 238,
+          "right": 1778,
+          "bottom": 938,
+          "width": 1016,
+          "height": 700
+        },
+        "overflow": {
+          "top": 220.69,
+          "bottom": 48.9
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "discover-detail",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/discover.html",
+        "bbox": {
+          "x": 790,
+          "y": 17.31,
+          "width": 960,
+          "height": 969.59
+        },
+        "firstSeen": 13.444,
+        "lastSeen": 13.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.444
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 15.889,
+        "selector": "#discover-claimed",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 790,
+          "top": 238,
+          "right": 1750,
+          "bottom": 1110.39,
+          "width": 960,
+          "height": 872.39
+        },
+        "containerSelector": "#discover-browser > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 762,
+          "top": 238,
+          "right": 1778,
+          "bottom": 938,
+          "width": 1016,
+          "height": 700
+        },
+        "overflow": {
+          "bottom": 172.39
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "discover-claimed",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/discover.html",
+        "bbox": {
+          "x": 790,
+          "y": 238,
+          "width": 960,
+          "height": 872.39
+        },
+        "firstSeen": 15.889,
+        "lastSeen": 15.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.889
+        ]
+      }
+    ],
+    "duration": 22,
+    "samples": [
+      1.222,
+      3.667,
+      6.111,
+      8.556,
+      11,
+      13.444,
+      15.889,
+      18.333,
+      20.778
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.222,
+      6.111,
+      11,
+      15.889,
+      20.778
+    ],
+    "checked": 43,
+    "passed": 43
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"AVAILABLE\" at 25 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "AVAILABLE",
+        "selector": "#hook-state",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 1327.8,
+          "y": 353.13,
+          "width": 147.46,
+          "height": 33.8
+        },
+        "time": 0.5,
+        "times": [
+          0.5,
+          0.5
+        ],
+        "fontPx": 25,
+        "floorPx": 28,
+        "seconds": 2.5,
+        "elements": [
+          {
+            "selector": "#hook-state",
+            "text": "AVAILABLE",
+            "fontPx": 25,
+            "time": 0.5,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#hook-distance",
+            "text": "1.2 km away",
+            "fontPx": 27,
+            "time": 0.5,
+            "seconds": 2.5
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"AAHARSETU\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "AAHARSETU",
+        "selector": "#donate-browser > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/donate.html",
+        "bbox": {
+          "x": 1664.26,
+          "y": 197,
+          "width": 135.4,
+          "height": 24
+        },
+        "time": 3.125,
+        "times": [
+          3,
+          3.125,
+          3.125
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 5.625,
+        "elements": [
+          {
+            "selector": "#donate-browser > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "AAHARSETU",
+            "fontPx": 20,
+            "time": 3.125,
+            "seconds": 5.625
+          },
+          {
+            "selector": "#donate-browser > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Post a donation",
+            "fontPx": 24,
+            "time": 3.125,
+            "seconds": 5.625
+          },
+          {
+            "selector": "#donate > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "ILLUSTRATIVE DEMO",
+            "fontPx": 25,
+            "time": 3,
+            "seconds": 5.875
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"AAHARSETU\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "AAHARSETU",
+        "selector": "#discover-browser > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/discover.html",
+        "bbox": {
+          "x": 1637.48,
+          "y": 197,
+          "width": 135.41,
+          "height": 24
+        },
+        "time": 8.875,
+        "times": [
+          8.875,
+          8.875,
+          8.875
+        ],
+        "fontPx": 19.85,
+        "floorPx": 28,
+        "seconds": 8.625,
+        "elements": [
+          {
+            "selector": "#discover-browser > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "AAHARSETU",
+            "fontPx": 19.85,
+            "time": 8.875,
+            "seconds": 8.625
+          },
+          {
+            "selector": "#discover-browser > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Find food. Make a connection.",
+            "fontPx": 23.82,
+            "time": 8.875,
+            "seconds": 8.625
+          },
+          {
+            "selector": "#discover > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "ILLUSTRATIVE DEMO",
+            "fontPx": 25,
+            "time": 8.875,
+            "seconds": 8.625
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 176
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-00-at-1.2s.png",
+      ".hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-01-at-6.1s.png",
+      ".hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-02-at-11.0s.png",
+      ".hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-03-at-15.9s.png",
+      ".hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-04-at-20.8s.png"
+    ],
+    "times": [
+      1.222,
+      6.111,
+      11,
+      15.889,
+      20.778
+    ],
+    "findingFiles": []
+  }
+}

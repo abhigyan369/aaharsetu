@@ -1,0 +1,1957 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 10,
+  "filesSkipped": [
+    ".python-version",
+    "app/static/css/main.css",
+    "app/templates/admin/dashboard.html",
+    "app/templates/auth/login.html",
+    "app/templates/auth/signup.html",
+    "app/templates/donor/dashboard.html",
+    "app/templates/errors/404.html",
+    "frontend/index.html",
+    "frontend/src/components/Chat/UnifiedChatWidget.css",
+    "frontend/src/components/Connections/ConnectionsModal.css",
+    "frontend/src/components/Footer.css",
+    "frontend/src/components/Navbar.css",
+    "frontend/src/index.css",
+    "migrations/README",
+    "migrations/script.py.mako"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 10,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 9,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "app/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/core/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "app/db/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 26,
+      "nonEmptyLines": 26,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "private",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "type",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 12
+        },
+        {
+          "heading": "devDependencies",
+          "level": 1,
+          "line": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 17,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "main.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 1,
+          "endLine": 2,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 282,
+      "nonEmptyLines": 262,
+      "functions": [
+        {
+          "name": "upgrade",
+          "startLine": 47,
+          "endLine": 267,
+          "params": []
+        },
+        {
+          "name": "downgrade",
+          "startLine": 270,
+          "endLine": 282,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "upgrade",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "downgrade",
+          "line": 270,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "upgrade",
+          "callee": "op.get_bind",
+          "lineNumber": 48
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.inspect",
+          "lineNumber": 49
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_table_names",
+          "lineNumber": 50
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Enum",
+          "lineNumber": 53
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Enum",
+          "lineNumber": 54
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Enum",
+          "lineNumber": 55
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Enum",
+          "lineNumber": 59
+        },
+        {
+          "caller": "upgrade",
+          "callee": "userrole.create",
+          "lineNumber": 63
+        },
+        {
+          "caller": "upgrade",
+          "callee": "foodtype.create",
+          "lineNumber": 64
+        },
+        {
+          "caller": "upgrade",
+          "callee": "listingstatus.create",
+          "lineNumber": 65
+        },
+        {
+          "caller": "upgrade",
+          "callee": "claimstatus.create",
+          "lineNumber": 66
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_columns",
+          "lineNumber": 70
+        },
+        {
+          "caller": "upgrade",
+          "callee": "RuntimeError",
+          "lineNumber": 74
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_indexes",
+          "lineNumber": 75
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 76
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 77
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 77
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 78
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 79
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 79
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 81
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_table",
+          "lineNumber": 83
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 85
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 85
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 86
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 86
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 87
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 87
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 88
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 88
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 89
+        },
+        {
+          "caller": "upgrade",
+          "callee": "postgresql.ENUM",
+          "lineNumber": 91
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 94
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 94
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 95
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Boolean",
+          "lineNumber": 95
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 96
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 98
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.text",
+          "lineNumber": 99
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.PrimaryKeyConstraint",
+          "lineNumber": 102
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 104
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 104
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 105
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 105
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 106
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_columns",
+          "lineNumber": 110
+        },
+        {
+          "caller": "upgrade",
+          "callee": "RuntimeError",
+          "lineNumber": 114
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_indexes",
+          "lineNumber": 115
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 116
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 117
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 117
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 118
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 119
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 119
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 120
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 121
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 121
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 122
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 123
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 123
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 125
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 127
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 129
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_table",
+          "lineNumber": 131
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 133
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 133
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 134
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 134
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 135
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 135
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 136
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Text",
+          "lineNumber": 136
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 137
+        },
+        {
+          "caller": "upgrade",
+          "callee": "postgresql.ENUM",
+          "lineNumber": 139
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 142
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Float",
+          "lineNumber": 142
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 143
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 143
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 144
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Float",
+          "lineNumber": 144
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 145
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Float",
+          "lineNumber": 145
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 146
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 146
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 147
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 147
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 148
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 148
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 149
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 149
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 150
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 150
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 151
+        },
+        {
+          "caller": "upgrade",
+          "callee": "postgresql.ENUM",
+          "lineNumber": 153
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 160
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 162
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.text",
+          "lineNumber": 163
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.ForeignKeyConstraint",
+          "lineNumber": 166
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.PrimaryKeyConstraint",
+          "lineNumber": 169
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 171
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 171
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 172
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 172
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 173
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 173
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 174
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 174
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 175
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 176
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 177
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_columns",
+          "lineNumber": 181
+        },
+        {
+          "caller": "upgrade",
+          "callee": "RuntimeError",
+          "lineNumber": 185
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_indexes",
+          "lineNumber": 186
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 187
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 188
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 188
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 189
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 190
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 190
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 191
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 192
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 192
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 193
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 194
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 194
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 196
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 198
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_table",
+          "lineNumber": 200
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 202
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 202
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 203
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 203
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 204
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 204
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 205
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 207
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.text",
+          "lineNumber": 208
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 211
+        },
+        {
+          "caller": "upgrade",
+          "callee": "postgresql.ENUM",
+          "lineNumber": 213
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 217
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Text",
+          "lineNumber": 217
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.ForeignKeyConstraint",
+          "lineNumber": 218
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.ForeignKeyConstraint",
+          "lineNumber": 221
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.PrimaryKeyConstraint",
+          "lineNumber": 224
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 226
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 226
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 227
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 227
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 228
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 228
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 229
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 229
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 230
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 231
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_columns",
+          "lineNumber": 235
+        },
+        {
+          "caller": "upgrade",
+          "callee": "RuntimeError",
+          "lineNumber": 239
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_indexes",
+          "lineNumber": 240
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 241
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 242
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 242
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 243
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 244
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 244
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 246
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_table",
+          "lineNumber": 248
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 250
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 250
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 251
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 251
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 252
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Text",
+          "lineNumber": 252
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 253
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Boolean",
+          "lineNumber": 253
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 254
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 256
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.text",
+          "lineNumber": 257
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.ForeignKeyConstraint",
+          "lineNumber": 260
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.PrimaryKeyConstraint",
+          "lineNumber": 263
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 265
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 265
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 266
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 266
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 267
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.get_bind",
+          "lineNumber": 271
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.inspect",
+          "lineNumber": 272
+        },
+        {
+          "caller": "downgrade",
+          "callee": "inspector.get_table_names",
+          "lineNumber": 273
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_table",
+          "lineNumber": 277
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.Enum(name=\"claimstatus\").drop",
+          "lineNumber": 279
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.Enum",
+          "lineNumber": 279
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.Enum(name=\"listingstatus\").drop",
+          "lineNumber": 280
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.Enum",
+          "lineNumber": 280
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.Enum(name=\"foodtype\").drop",
+          "lineNumber": 281
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.Enum",
+          "lineNumber": 281
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.Enum(name=\"userrole\").drop",
+          "lineNumber": 282
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.Enum",
+          "lineNumber": 282
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 87,
+      "nonEmptyLines": 76,
+      "functions": [
+        {
+          "name": "upgrade",
+          "startLine": 24,
+          "endLine": 71,
+          "params": []
+        },
+        {
+          "name": "downgrade",
+          "startLine": 74,
+          "endLine": 87,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "upgrade",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "downgrade",
+          "line": 74,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "upgrade",
+          "callee": "op.get_bind",
+          "lineNumber": 25
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.inspect",
+          "lineNumber": 26
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_table_names",
+          "lineNumber": 27
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_columns",
+          "lineNumber": 31
+        },
+        {
+          "caller": "upgrade",
+          "callee": "RuntimeError",
+          "lineNumber": 35
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_indexes",
+          "lineNumber": 41
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 42
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 43
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 43
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 44
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 45
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 45
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 46
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 47
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 47
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 49
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_table",
+          "lineNumber": 51
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 53
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 53
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 54
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 54
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 55
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 55
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 56
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Text",
+          "lineNumber": 56
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 57
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 59
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.text",
+          "lineNumber": 60
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.ForeignKeyConstraint",
+          "lineNumber": 63
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.PrimaryKeyConstraint",
+          "lineNumber": 66
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 68
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 68
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 69
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 69
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 70
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 70
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 71
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.get_bind",
+          "lineNumber": 75
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.inspect",
+          "lineNumber": 76
+        },
+        {
+          "caller": "downgrade",
+          "callee": "inspector.get_table_names",
+          "lineNumber": 77
+        },
+        {
+          "caller": "downgrade",
+          "callee": "inspector.get_indexes",
+          "lineNumber": 78
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 80
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 81
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 82
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 82
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 83
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 84
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 84
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 85
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 86
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 86
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_table",
+          "lineNumber": 87
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "migrations/versions/d8e9012345ab_add_connections_table.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 101,
+      "nonEmptyLines": 90,
+      "functions": [
+        {
+          "name": "upgrade",
+          "startLine": 24,
+          "endLine": 85,
+          "params": []
+        },
+        {
+          "name": "downgrade",
+          "startLine": 88,
+          "endLine": 101,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "upgrade",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "downgrade",
+          "line": 88,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "upgrade",
+          "callee": "op.get_bind",
+          "lineNumber": 25
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.inspect",
+          "lineNumber": 26
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_table_names",
+          "lineNumber": 27
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.execute",
+          "lineNumber": 31
+        },
+        {
+          "caller": "upgrade",
+          "callee": "postgresql.ENUM",
+          "lineNumber": 40
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Enum",
+          "lineNumber": 44
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_table",
+          "lineNumber": 47
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 49
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 49
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 50
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 50
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 51
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 51
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 52
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 52
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 53
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Integer",
+          "lineNumber": 53
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 54
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 60
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 62
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.text",
+          "lineNumber": 63
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 66
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.DateTime",
+          "lineNumber": 68
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.text",
+          "lineNumber": 69
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.ForeignKeyConstraint",
+          "lineNumber": 72
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.ForeignKeyConstraint",
+          "lineNumber": 73
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.ForeignKeyConstraint",
+          "lineNumber": 74
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.ForeignKeyConstraint",
+          "lineNumber": 75
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.PrimaryKeyConstraint",
+          "lineNumber": 76
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.UniqueConstraint",
+          "lineNumber": 77
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 79
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 79
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 80
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 80
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 81
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 81
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 82
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 82
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 83
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.f",
+          "lineNumber": 83
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 84
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.create_index",
+          "lineNumber": 85
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.get_bind",
+          "lineNumber": 89
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.inspect",
+          "lineNumber": 90
+        },
+        {
+          "caller": "downgrade",
+          "callee": "inspector.get_table_names",
+          "lineNumber": 91
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 92
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 93
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 94
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 94
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 95
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 95
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 96
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 96
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 97
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 97
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_index",
+          "lineNumber": 98
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.f",
+          "lineNumber": 98
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_table",
+          "lineNumber": 99
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.execute",
+          "lineNumber": 101
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 35,
+      "functions": [
+        {
+          "name": "upgrade",
+          "startLine": 23,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "downgrade",
+          "startLine": 36,
+          "endLine": 46,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "upgrade",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "downgrade",
+          "line": 36,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "upgrade",
+          "callee": "op.get_bind",
+          "lineNumber": 24
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.inspect",
+          "lineNumber": 25
+        },
+        {
+          "caller": "upgrade",
+          "callee": "inspector.get_columns",
+          "lineNumber": 26
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.add_column",
+          "lineNumber": 29
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 29
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Float",
+          "lineNumber": 29
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.add_column",
+          "lineNumber": 31
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 31
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Float",
+          "lineNumber": 31
+        },
+        {
+          "caller": "upgrade",
+          "callee": "op.add_column",
+          "lineNumber": 33
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.Column",
+          "lineNumber": 33
+        },
+        {
+          "caller": "upgrade",
+          "callee": "sa.String",
+          "lineNumber": 33
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.get_bind",
+          "lineNumber": 37
+        },
+        {
+          "caller": "downgrade",
+          "callee": "sa.inspect",
+          "lineNumber": 38
+        },
+        {
+          "caller": "downgrade",
+          "callee": "inspector.get_columns",
+          "lineNumber": 39
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_column",
+          "lineNumber": 42
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_column",
+          "lineNumber": 44
+        },
+        {
+          "caller": "downgrade",
+          "callee": "op.drop_column",
+          "lineNumber": 46
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

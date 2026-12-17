@@ -1,0 +1,120 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "type": "document",
+      "name": "BLACK_BOX_TEST_DESIGN.md",
+      "filePath": "docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "summary": "Specifies verification checklists, login test cases, equivalence partitions, boundary values, claim decision tables, and listing lifecycle scenarios for academic testing labs.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "type": "document",
+      "name": "DEFECT_REPORTING_AND_METRICS.md",
+      "filePath": "docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "summary": "Documents a defect lifecycle, example defect reports, top-down integration testing, and quality/productivity formulas. Historical defect examples are not proof of current open defects.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "type": "document",
+      "name": "FINAL_TEST_SUMMARY_REPORT.md",
+      "filePath": "docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "summary": "Records an academic testing evaluation, module results, defect summaries, metrics, and sign-off recommendations. Recorded counts are historical rather than a live test run.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+      "type": "document",
+      "name": "IEEE_829_TEST_PLAN.md",
+      "filePath": "docs/stqa/IEEE_829_TEST_PLAN.md",
+      "summary": "Defines the academic IEEE 829 test plan: scope, risks, strategy, pass/fail criteria, deliverables, schedule, environment, and responsibilities.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "type": "document",
+      "name": "PRESENTATION_AND_VIVA_GUIDE.md",
+      "filePath": "docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "summary": "Offers a 12-slide presentation script, lab demonstrations, syllabus mapping, and viva answers for explaining testing and the application architecture.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "type": "document",
+      "name": "WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "filePath": "docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "summary": "Explains control-flow graphs, cyclomatic complexity, grade-calculation and Haversine examples, and coverage concepts. Coverage claims should be checked against actual instrumentation.",
+      "tags": [
+        "documentation",
+        "learning"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "target": "file:tests/test_edge_cases.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "target": "file:tests/conftest.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "target": "file:tests/test_listings.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/IEEE_829_TEST_PLAN.md",
+      "target": "file:tests/conftest.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "target": "file:app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "target": "file:app/core/utils.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

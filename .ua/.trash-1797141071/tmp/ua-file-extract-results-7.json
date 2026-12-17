@@ -1,0 +1,734 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [
+    "alembic.ini",
+    "pytest.ini",
+    "requirements.txt"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 6
+    }
+  },
+  "results": [
+    {
+      "path": ".env.example",
+      "language": "config",
+      "fileCategory": "config",
+      "totalLines": 99,
+      "nonEmptyLines": 94,
+      "definitions": [
+        {
+          "name": "APP_ENV",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "APP_NAME",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "DEBUG",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        },
+        {
+          "name": "CORS_ORIGINS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "DATABASE_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 19,
+          "endLine": 19
+        },
+        {
+          "name": "SECRET_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "name": "ALGORITHM",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "ACCESS_TOKEN_EXPIRE_MINUTES",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "name": "EMAILS_ENABLED",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 34,
+          "endLine": 34
+        },
+        {
+          "name": "EMAILS_FROM_NAME",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 35,
+          "endLine": 35
+        },
+        {
+          "name": "EMAILS_FROM_EMAIL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 36,
+          "endLine": 36
+        },
+        {
+          "name": "SMTP_HOST",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 42,
+          "endLine": 42
+        },
+        {
+          "name": "SMTP_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 43,
+          "endLine": 43
+        },
+        {
+          "name": "SMTP_USE_TLS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 44,
+          "endLine": 44
+        },
+        {
+          "name": "SMTP_USER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 45,
+          "endLine": 45
+        },
+        {
+          "name": "SMTP_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 46,
+          "endLine": 46
+        },
+        {
+          "name": "CLOUDINARY_CLOUD_NAME",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 96,
+          "endLine": 96
+        },
+        {
+          "name": "CLOUDINARY_API_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 97,
+          "endLine": 97
+        },
+        {
+          "name": "CLOUDINARY_API_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 98,
+          "endLine": 98
+        },
+        {
+          "name": "CLOUDINARY_UPLOAD_FOLDER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 99,
+          "endLine": 99
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 20
+      }
+    },
+    {
+      "path": "DEPLOYMENT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 95,
+      "nonEmptyLines": 75,
+      "sections": [
+        {
+          "heading": "Render Deployment Guide - AaharSetu (Food Waste Redistribution Platform)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Deployment Option 1: Render Blueprint (Recommended)",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Steps:",
+          "level": 3,
+          "line": 11
+        },
+        {
+          "heading": "Deployment Option 2: Manual Web Service & Database Setup",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "1. Create a PostgreSQL Database",
+          "level": 3,
+          "line": 28
+        },
+        {
+          "heading": "2. Create a Web Service",
+          "level": 3,
+          "line": 36
+        },
+        {
+          "heading": "Environment Variables Reference",
+          "level": 2,
+          "line": 52
+        },
+        {
+          "heading": "Seeding Admin Credentials on Render",
+          "level": 2,
+          "line": 70
+        },
+        {
+          "heading": "Method 1: Automatic Seeding on Deployment (Recommended)",
+          "level": 3,
+          "line": 74
+        },
+        {
+          "heading": "Method 2: Manual Run via Render Shell",
+          "level": 3,
+          "line": 82
+        },
+        {
+          "heading": "Architecture Summary",
+          "level": 2,
+          "line": 91
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "INTERVIEW_QUESTIONS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 458,
+      "nonEmptyLines": 364,
+      "sections": [
+        {
+          "heading": "🎯 Comprehensive Interview Preparation Guide: Food Waste Redistribution Platform",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "📁 Executive Summary & Codebase Architecture Map",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "🗂️ Section 1: Core Technical Deep Dives (Basic → Advanced → Deep Technical)",
+          "level": 2,
+          "line": 28
+        },
+        {
+          "heading": "1. Project Background, Motivation & Problem Solved",
+          "level": 3,
+          "line": 30
+        },
+        {
+          "heading": "2. Architecture & Data Flow",
+          "level": 3,
+          "line": 46
+        },
+        {
+          "heading": "3. Tech-Stack Choices & Trade-Offs",
+          "level": 3,
+          "line": 78
+        },
+        {
+          "heading": "Q: Why FastAPI over Django or Flask?",
+          "level": 4,
+          "line": 80
+        },
+        {
+          "heading": "Q: Why SQLAlchemy 2.0 Async (`asyncpg`) over sync SQLAlchemy or Django ORM?",
+          "level": 4,
+          "line": 85
+        },
+        {
+          "heading": "Q: Why APScheduler over Celery + Redis?",
+          "level": 4,
+          "line": 88
+        },
+        {
+          "heading": "4. Code & Implementation Details",
+          "level": 3,
+          "line": 95
+        },
+        {
+          "heading": "Q: How does double-claiming prevention work in [`app/routers/listings.py`](file:///Users/abhigyankumar/food_waste_redistribution/app/routers/listings.py#L494-L565)?",
+          "level": 4,
+          "line": 97
+        },
+        {
+          "heading": "Q: How is non-blocking image upload implemented in [`app/core/cloudinary_service.py`](file:///Users/abhigyankumar/food_waste_redistribution/app/core/cloudinary_service.py#L201-L218)?",
+          "level": 4,
+          "line": 112
+        },
+        {
+          "heading": "Q: How does spatial Haversine distance filtering work in [`app/core/utils.py`](file:///Users/abhigyankumar/food_waste_redistribution/app/core/utils.py#L24-L111)?",
+          "level": 4,
+          "line": 125
+        },
+        {
+          "heading": "5. Authentication & Security Architecture",
+          "level": 3,
+          "line": 136
+        },
+        {
+          "heading": "Q: What is the authentication flow and key security primitives?",
+          "level": 4,
+          "line": 138
+        },
+        {
+          "heading": "6. AI/LLM Usage Verification",
+          "level": 3,
+          "line": 147
+        },
+        {
+          "heading": "7. Bugs, Weaknesses, Technical Debt & Anti-Patterns",
+          "level": 3,
+          "line": 154
+        },
+        {
+          "heading": "🚨 1. Spatial Search Does Not Scale in SQL ([`app/routers/listings.py:331-362`](file:///Users/abhigyankumar/food_waste_redistribution/app/routers/listings.py#L331-L362))",
+          "level": 4,
+          "line": 158
+        },
+        {
+          "heading": "🚨 2. Non-Standard REST Mutation via GET ([`app/routers/notifications.py:99`](file:///Users/abhigyankumar/food_waste_redistribution/app/routers/notifications.py#L99))",
+          "level": 4,
+          "line": 165
+        },
+        {
+          "heading": "🚨 3. In-Process Scheduler Duplicate Job Vulnerability ([`app/core/scheduler.py:64`](file:///Users/abhigyankumar/food_waste_redistribution/app/core/scheduler.py#L64))",
+          "level": 4,
+          "line": 170
+        },
+        {
+          "heading": "🚨 4. Fragile Notification Deduplication ([`app/core/scheduler.py:142`](file:///Users/abhigyankumar/food_waste_redistribution/app/core/scheduler.py#L142))",
+          "level": 4,
+          "line": 175
+        },
+        {
+          "heading": "🚨 5. In-Memory SQLite vs. Production PostgreSQL Test Discrepancy ([`tests/conftest.py:44`](file:///Users/abhigyankumar/food_waste_redistribution/tests/conftest.py#L44))",
+          "level": 4,
+          "line": 180
+        },
+        {
+          "heading": "🎭 Section 2: Behavioral & Project-Experience Questions",
+          "level": 2,
+          "line": 187
+        },
+        {
+          "heading": "Q1: What was the single biggest engineering challenge you faced in this project?",
+          "level": 4,
+          "line": 189
+        },
+        {
+          "heading": "Q2: Tell me about a difficult bug you encountered and how you debugged it.",
+          "level": 4,
+          "line": 192
+        },
+        {
+          "heading": "Q3: What design decision are you most proud of?",
+          "level": 4,
+          "line": 195
+        },
+        {
+          "heading": "Q4: What mistake did you make during development, and what did you learn?",
+          "level": 4,
+          "line": 198
+        },
+        {
+          "heading": "Q5: If you had one more month to work on this project, what would you improve?",
+          "level": 4,
+          "line": 201
+        },
+        {
+          "heading": "🏆 Section 3: Top 50 Questions You MUST Know",
+          "level": 2,
+          "line": 210
+        },
+        {
+          "heading": "🔹 Architecture & General Design (1–10)",
+          "level": 3,
+          "line": 212
+        },
+        {
+          "heading": "🔹 Authentication & Security (11–20)",
+          "level": 3,
+          "line": 236
+        },
+        {
+          "heading": "🔹 Database & Concurrency (21–30)",
+          "level": 3,
+          "line": 260
+        },
+        {
+          "heading": "🔹 Background Jobs, Email & External Services (31–40)",
+          "level": 3,
+          "line": 284
+        },
+        {
+          "heading": "🔹 Testing, Docker & Deployment (41–50)",
+          "level": 3,
+          "line": 308
+        },
+        {
+          "heading": "🎙️ Section 4: 20-Question Realistic Mock Interview",
+          "level": 2,
+          "line": 332
+        },
+        {
+          "heading": "Question 1: \"Tell me about your project.\"",
+          "level": 3,
+          "line": 336
+        },
+        {
+          "heading": "Question 2: \"Why did you choose FastAPI over traditional frameworks like Django or Flask?\"",
+          "level": 3,
+          "line": 342
+        },
+        {
+          "heading": "Question 3: \"Walk me through how you prevent two receivers from claiming the exact same listing at the same time.\"",
+          "level": 3,
+          "line": 348
+        },
+        {
+          "heading": "Question 4: \"Why use database row locking instead of an in-memory lock in Python using `asyncio.Lock()`?\"",
+          "level": 3,
+          "line": 354
+        },
+        {
+          "heading": "Question 5: \"I noticed you use Cloudinary for image uploads. The Cloudinary Python SDK is synchronous. Did that cause any issues in your async routes?\"",
+          "level": 3,
+          "line": 360
+        },
+        {
+          "heading": "Question 6: \"How do you calculate distance for nearby food listings, and what are the limitations of your approach?\"",
+          "level": 3,
+          "line": 366
+        },
+        {
+          "heading": "Question 7: \"How does your background scheduler work, and how did you integrate it with FastAPI?\"",
+          "level": 3,
+          "line": 372
+        },
+        {
+          "heading": "Question 8: \"What happens to email delivery if the SMTP server goes down or times out?\"",
+          "level": 3,
+          "line": 378
+        },
+        {
+          "heading": "Question 9: \"How does authentication work for both API clients and browser clients in your app?\"",
+          "level": 3,
+          "line": 384
+        },
+        {
+          "heading": "Question 10: \"How do you protect your login endpoint against timing attacks?\"",
+          "level": 3,
+          "line": 390
+        },
+        {
+          "heading": "Question 11: \"Explain how user roles are enforced across different API endpoints.\"",
+          "level": 3,
+          "line": 396
+        },
+        {
+          "heading": "Question 12: \"Why do you create Admin accounts via a CLI script instead of an API route?\"",
+          "level": 3,
+          "line": 402
+        },
+        {
+          "heading": "Question 13: \"Tell me about your test setup. Why do you mock external services?\"",
+          "level": 3,
+          "line": 408
+        },
+        {
+          "heading": "Question 14: \"I noticed your test setup uses SQLite in-memory, but production uses PostgreSQL. What problems can that cause?\"",
+          "level": 3,
+          "line": 414
+        },
+        {
+          "heading": "Question 15: \"Why did you build a multi-stage Dockerfile?\"",
+          "level": 3,
+          "line": 420
+        },
+        {
+          "heading": "Question 16: \"Why do you run the Docker container under a non-root user?\"",
+          "level": 3,
+          "line": 426
+        },
+        {
+          "heading": "Question 17: \"How does `scripts/start.sh` handle startup orchestration in production?\"",
+          "level": 3,
+          "line": 432
+        },
+        {
+          "heading": "Question 18: \"What is a flaw in your notification code that you would refactor if you had more time?\"",
+          "level": 3,
+          "line": 438
+        },
+        {
+          "heading": "Question 19: \"How does your application handle database session scoping per request?\"",
+          "level": 3,
+          "line": 444
+        },
+        {
+          "heading": "Question 20: \"If this application experienced 100x traffic tomorrow, what parts of the system would break first and how would you fix them?\"",
+          "level": 3,
+          "line": 450
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 55
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 246,
+      "nonEmptyLines": 188,
+      "sections": [
+        {
+          "heading": "🌱 Food Waste Redistribution Platform",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "📁 Project Structure",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "🚀 Running Locally",
+          "level": 2,
+          "line": 58
+        },
+        {
+          "heading": "Prerequisites",
+          "level": 3,
+          "line": 60
+        },
+        {
+          "heading": "1. Clone and create a virtual environment",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "2. Install dependencies",
+          "level": 3,
+          "line": 75
+        },
+        {
+          "heading": "3. Set up environment variables",
+          "level": 3,
+          "line": 81
+        },
+        {
+          "heading": "4. Create the database",
+          "level": 3,
+          "line": 93
+        },
+        {
+          "heading": "5. Run Alembic migrations",
+          "level": 3,
+          "line": 103
+        },
+        {
+          "heading": "6. Start the development server",
+          "level": 3,
+          "line": 113
+        },
+        {
+          "heading": "🐳 Option B: Running with Docker Compose (Recommended)",
+          "level": 3,
+          "line": 124
+        },
+        {
+          "heading": "1. Start services with Docker Compose",
+          "level": 4,
+          "line": 128
+        },
+        {
+          "heading": "2. Stopping services",
+          "level": 4,
+          "line": 141
+        },
+        {
+          "heading": "🔑 Key Concepts (Interview Reference)",
+          "level": 2,
+          "line": 153
+        },
+        {
+          "heading": "Why FastAPI?",
+          "level": 3,
+          "line": 155
+        },
+        {
+          "heading": "Why SQLAlchemy Async?",
+          "level": 3,
+          "line": 160
+        },
+        {
+          "heading": "Why Alembic?",
+          "level": 3,
+          "line": 165
+        },
+        {
+          "heading": "Why pydantic-settings?",
+          "level": 3,
+          "line": 171
+        },
+        {
+          "heading": "JWT Auth Flow (Phase 3)",
+          "level": 3,
+          "line": 176
+        },
+        {
+          "heading": "Multi-Stage Builds (Phase 10)",
+          "level": 3,
+          "line": 182
+        },
+        {
+          "heading": "Container Security & Non-Root User (Phase 10)",
+          "level": 3,
+          "line": 187
+        },
+        {
+          "heading": "🌐 Production Deployment & CI/CD (Phase 11)",
+          "level": 2,
+          "line": 194
+        },
+        {
+          "heading": "Deploying on Render (Recommended)",
+          "level": 3,
+          "line": 196
+        },
+        {
+          "heading": "🗺️ Build Phases",
+          "level": 2,
+          "line": 209
+        },
+        {
+          "heading": "🧪 ST&QA (Software Testing & Quality Assurance) Academic Deliverables",
+          "level": 2,
+          "line": 227
+        },
+        {
+          "heading": "🤝 Contributing",
+          "level": 2,
+          "line": 243
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 26
+      }
+    },
+    {
+      "path": "pyproject.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 29,
+      "nonEmptyLines": 29,
+      "sections": [
+        {
+          "heading": "project",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "render.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 32,
+      "nonEmptyLines": 30,
+      "sections": [
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "databases",
+          "level": 1,
+          "line": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    }
+  ]
+}

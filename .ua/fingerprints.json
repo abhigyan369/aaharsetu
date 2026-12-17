@@ -1,0 +1,6392 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "2578f8b038629ad6a27bc9aec6995227b9931010",
+  "generatedAt": "2026-12-13T05:48:23.306Z",
+  "files": {
+    ".dockerignore": {
+      "filePath": ".dockerignore",
+      "contentHash": "bd20a07fe1c3606e608402afb141338981981ed00f19e3a038701d61bed2e738",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "648099cf344924d5892c90282a6e8a2a3026c11547597765ac59fa5645cbe4d1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 100,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/tests.yml": {
+      "filePath": ".github/workflows/tests.yml",
+      "contentHash": "de44e27715214a5d585d95273cc5cc4920265fa372e988ab94a45b4a88a43d68",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": false
+    },
+    ".python-version": {
+      "filePath": ".python-version",
+      "contentHash": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "DEPLOYMENT.md": {
+      "filePath": "DEPLOYMENT.md",
+      "contentHash": "1c041e8b8b4143c6b4863c152470975be65bc19374ff9d9541a956387a09664f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": false
+    },
+    "Dockerfile": {
+      "filePath": "Dockerfile",
+      "contentHash": "798532088e88978171fecd306a96ae3b6e167a46508d8373d67d608675258e6b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    "INTERVIEW_QUESTIONS.md": {
+      "filePath": "INTERVIEW_QUESTIONS.md",
+      "contentHash": "02c169afb8c7ac83467d5903fdd16671d6b34ec2e6b1413cc5cecf1bfb4d2a9f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 459,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "59aeb0cfaa7ad3791e963a541e5736d8aaed0fce0f2f0546aa8b6be25384af51",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 247,
+      "hasStructuralAnalysis": false
+    },
+    "alembic.ini": {
+      "filePath": "alembic.ini",
+      "contentHash": "14ce529c7df957a1e68baf766c38468f1a61021a81d684d5230064af2efc138c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 152,
+      "hasStructuralAnalysis": false
+    },
+    "app/__init__.py": {
+      "filePath": "app/__init__.py",
+      "contentHash": "85bdfa0ef60fc3aaf1305db7e87869a19acf7d2788332db29d3ea2efe1756646",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "app/core/__init__.py": {
+      "filePath": "app/core/__init__.py",
+      "contentHash": "d5097c901f366f65833b898d2ccb3faf241d44780669194d572b49619a9920f8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "app/core/cloudinary_service.py": {
+      "filePath": "app/core/cloudinary_service.py",
+      "contentHash": "ade6b21f9f7c6f36087f845ed26245299fc0d7d4ca565ba8e006fce705bc3ac4",
+      "functions": [
+        {
+          "name": "_configure_cloudinary",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "_validate_image_file",
+          "params": [
+            "filename",
+            "content_type",
+            "size"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 47
+        },
+        {
+          "name": "upload_image",
+          "params": [
+            "file"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 83
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "io",
+          "specifiers": [
+            "io"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "functools",
+          "specifiers": [
+            "partial"
+          ]
+        },
+        {
+          "source": "cloudinary",
+          "specifiers": [
+            "cloudinary"
+          ]
+        },
+        {
+          "source": "cloudinary.uploader",
+          "specifiers": [
+            "cloudinary.uploader"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "HTTPException",
+            "UploadFile",
+            "status"
+          ]
+        },
+        {
+          "source": "app.core.config",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "_configure_cloudinary",
+        "_validate_image_file",
+        "upload_image"
+      ],
+      "totalLines": 240,
+      "hasStructuralAnalysis": true
+    },
+    "app/core/config.py": {
+      "filePath": "app/core/config.py",
+      "contentHash": "d53fc075544a177a92911b96b213fc35e3414f9d63a0cc2e7fa31bab9a25ad06",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Settings",
+          "methods": [
+            "assemble_cors_origins",
+            "assemble_db_connection"
+          ],
+          "properties": [
+            "APP_NAME",
+            "APP_ENV",
+            "DEBUG",
+            "CORS_ORIGINS",
+            "DATABASE_URL",
+            "SECRET_KEY",
+            "ALGORITHM",
+            "ACCESS_TOKEN_EXPIRE_MINUTES",
+            "REFRESH_TOKEN_EXPIRE_DAYS",
+            "EMAILS_ENABLED",
+            "SMTP_HOST",
+            "SMTP_PORT",
+            "SMTP_USE_TLS",
+            "SMTP_USER",
+            "SMTP_PASSWORD",
+            "EMAILS_FROM_EMAIL",
+            "EMAILS_FROM_NAME",
+            "CLOUDINARY_CLOUD_NAME",
+            "CLOUDINARY_API_KEY",
+            "CLOUDINARY_API_SECRET",
+            "CLOUDINARY_UPLOAD_FOLDER"
+          ],
+          "exported": true,
+          "lineCount": 92
+        }
+      ],
+      "imports": [
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "field_validator"
+          ]
+        },
+        {
+          "source": "pydantic_settings",
+          "specifiers": [
+            "BaseSettings",
+            "SettingsConfigDict"
+          ]
+        }
+      ],
+      "exports": [
+        "Settings"
+      ],
+      "totalLines": 120,
+      "hasStructuralAnalysis": true
+    },
+    "app/core/dependencies.py": {
+      "filePath": "app/core/dependencies.py",
+      "contentHash": "6405ce6a71b4a8003b595f08ac6ed3ada2e6167cf818c05199a182237e1f1038",
+      "functions": [
+        {
+          "name": "get_current_user",
+          "params": [
+            "request",
+            "header_token",
+            "db"
+          ],
+          "returnType": "User",
+          "exported": true,
+          "lineCount": 81
+        },
+        {
+          "name": "require_role",
+          "params": [],
+          "returnType": "Callable",
+          "exported": true,
+          "lineCount": 59
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated",
+            "Callable"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "Depends",
+            "HTTPException",
+            "Request",
+            "status"
+          ]
+        },
+        {
+          "source": "fastapi.security",
+          "specifiers": [
+            "OAuth2PasswordBearer"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.core.security",
+          "specifiers": [
+            "decode_access_token"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "get_db"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User",
+            "UserRole"
+          ]
+        },
+        {
+          "source": "app.schemas.token",
+          "specifiers": [
+            "TokenData"
+          ]
+        }
+      ],
+      "exports": [
+        "get_current_user",
+        "require_role"
+      ],
+      "totalLines": 213,
+      "hasStructuralAnalysis": true
+    },
+    "app/core/email_service.py": {
+      "filePath": "app/core/email_service.py",
+      "contentHash": "8cb3ee7b0b544f4444ec048edbfeca6a520b985ddafe887925766f3144d7dc44",
+      "functions": [
+        {
+          "name": "render_claim_notification",
+          "params": [
+            "listing_title",
+            "receiver_name",
+            "pickup_window_start",
+            "pickup_window_end"
+          ],
+          "returnType": "tuple[str, str]",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "render_expiry_warning",
+          "params": [
+            "listing_title",
+            "expiry_time"
+          ],
+          "returnType": "tuple[str, str]",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "send_email",
+          "params": [
+            "to_email",
+            "subject",
+            "body"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 89
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "email.message",
+          "specifiers": [
+            "EmailMessage"
+          ]
+        },
+        {
+          "source": "aiosmtplib",
+          "specifiers": [
+            "aiosmtplib"
+          ]
+        },
+        {
+          "source": "app.core.config",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "render_claim_notification",
+        "render_expiry_warning",
+        "send_email"
+      ],
+      "totalLines": 207,
+      "hasStructuralAnalysis": true
+    },
+    "app/core/notification_service.py": {
+      "filePath": "app/core/notification_service.py",
+      "contentHash": "53b4ff3b983adce73c2add55fb5e1877af272716ed88c2666970d1e37b692c1c",
+      "functions": [
+        {
+          "name": "create_notification",
+          "params": [
+            "db",
+            "user_id",
+            "message"
+          ],
+          "returnType": "Notification",
+          "exported": true,
+          "lineCount": 45
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.models.notification",
+          "specifiers": [
+            "Notification"
+          ]
+        }
+      ],
+      "exports": [
+        "create_notification"
+      ],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "app/core/scheduler.py": {
+      "filePath": "app/core/scheduler.py",
+      "contentHash": "c59ad5f4cf0805d71c0203730e92f8ac7cab93e16c917e1d4c90ad5589526cd8",
+      "functions": [
+        {
+          "name": "check_expiring_listings",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 54
+        },
+        {
+          "name": "_warn_donor_for_listing",
+          "params": [
+            "session",
+            "listing"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 91
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timedelta",
+            "timezone"
+          ]
+        },
+        {
+          "source": "apscheduler.schedulers.asyncio",
+          "specifiers": [
+            "AsyncIOScheduler"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "app.core.email_service",
+          "specifiers": [
+            "render_expiry_warning",
+            "send_email"
+          ]
+        },
+        {
+          "source": "app.core.notification_service",
+          "specifiers": [
+            "create_notification"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "AsyncSessionLocal"
+          ]
+        },
+        {
+          "source": "app.models.food_listing",
+          "specifiers": [
+            "FoodListing",
+            "ListingStatus"
+          ]
+        },
+        {
+          "source": "app.models.notification",
+          "specifiers": [
+            "Notification"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User"
+          ]
+        }
+      ],
+      "exports": [
+        "check_expiring_listings",
+        "_warn_donor_for_listing"
+      ],
+      "totalLines": 215,
+      "hasStructuralAnalysis": true
+    },
+    "app/core/security.py": {
+      "filePath": "app/core/security.py",
+      "contentHash": "ec61df0fa16b9d100712795606b9cd29d6b0d314dc9eecc1e1b93f16ef4a0237",
+      "functions": [
+        {
+          "name": "hash_password",
+          "params": [
+            "plain_password"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "verify_password",
+          "params": [
+            "plain_password",
+            "hashed_password"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "create_access_token",
+          "params": [
+            "subject",
+            "expires_delta"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "create_refresh_token",
+          "params": [
+            "subject",
+            "expires_delta"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "decode_access_token",
+          "params": [
+            "token"
+          ],
+          "returnType": "dict | None",
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timedelta",
+            "timezone"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "jose",
+          "specifiers": [
+            "JWTError",
+            "jwt"
+          ]
+        },
+        {
+          "source": "passlib.context",
+          "specifiers": [
+            "CryptContext"
+          ]
+        },
+        {
+          "source": "app.core.config",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "hash_password",
+        "verify_password",
+        "create_access_token",
+        "create_refresh_token",
+        "decode_access_token"
+      ],
+      "totalLines": 139,
+      "hasStructuralAnalysis": true
+    },
+    "app/core/utils.py": {
+      "filePath": "app/core/utils.py",
+      "contentHash": "4781bc31a4126f6f5c7cf0606832d4eb112fe6a9638fab661df86720af8fd582",
+      "functions": [
+        {
+          "name": "is_past_expiry",
+          "params": [
+            "expiry_time"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "haversine",
+          "params": [
+            "lat1",
+            "lon1",
+            "lat2",
+            "lon2"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 87
+        },
+        {
+          "name": "is_within_distance",
+          "params": [
+            "user_lat",
+            "user_lon",
+            "listing_lat",
+            "listing_lon",
+            "max_km"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        }
+      ],
+      "exports": [
+        "is_past_expiry",
+        "haversine",
+        "is_within_distance"
+      ],
+      "totalLines": 147,
+      "hasStructuralAnalysis": true
+    },
+    "app/db/__init__.py": {
+      "filePath": "app/db/__init__.py",
+      "contentHash": "ffa4525842280f5f0514c617f4ff6c41d4b79db91a4863837ad78411c08f7b7a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "app/db/base.py": {
+      "filePath": "app/db/base.py",
+      "contentHash": "c13d9cdd3e1e964e67b3a2a111306d2f51b4706d2024798b1084d5d17ba1b55e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Base",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "DeclarativeBase"
+          ]
+        }
+      ],
+      "exports": [
+        "Base"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "app/db/database.py": {
+      "filePath": "app/db/database.py",
+      "contentHash": "007725c1f143a67871be05700b2a48f484fd85b212d60a144058e40175cf0d8c",
+      "functions": [
+        {
+          "name": "get_db",
+          "params": [],
+          "returnType": "AsyncGenerator[AsyncSession, None]",
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "collections.abc",
+          "specifiers": [
+            "AsyncGenerator"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession",
+            "async_sessionmaker",
+            "create_async_engine"
+          ]
+        },
+        {
+          "source": "app.core.config",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "get_db"
+      ],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "app/main.py": {
+      "filePath": "app/main.py",
+      "contentHash": "31d5c24d281b69afc4f9cbd93c1e4b6a6da046406e5c94a23f76e4a3efebcdbc",
+      "functions": [
+        {
+          "name": "lifespan",
+          "params": [
+            "app"
+          ],
+          "exported": true,
+          "lineCount": 57
+        },
+        {
+          "name": "health_check",
+          "params": [
+            "db"
+          ],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "contextlib",
+          "specifiers": [
+            "asynccontextmanager"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "Depends",
+            "FastAPI",
+            "Request",
+            "status"
+          ]
+        },
+        {
+          "source": "fastapi.responses",
+          "specifiers": [
+            "JSONResponse"
+          ]
+        },
+        {
+          "source": "fastapi.staticfiles",
+          "specifiers": [
+            "StaticFiles"
+          ]
+        },
+        {
+          "source": "fastapi.templating",
+          "specifiers": [
+            "Jinja2Templates"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.core.config",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "get_db"
+          ]
+        },
+        {
+          "source": "fastapi.middleware.cors",
+          "specifiers": [
+            "CORSMiddleware"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "fastapi.responses",
+          "specifiers": [
+            "FileResponse"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter"
+          ]
+        },
+        {
+          "source": "app.routers",
+          "specifiers": [
+            "auth"
+          ]
+        },
+        {
+          "source": "app.routers",
+          "specifiers": [
+            "listings"
+          ]
+        },
+        {
+          "source": "app.routers",
+          "specifiers": [
+            "notifications"
+          ]
+        },
+        {
+          "source": "app.routers",
+          "specifiers": [
+            "admin"
+          ]
+        },
+        {
+          "source": "app.routers",
+          "specifiers": [
+            "chat"
+          ]
+        },
+        {
+          "source": "app.routers",
+          "specifiers": [
+            "connections"
+          ]
+        },
+        {
+          "source": "app.routers",
+          "specifiers": [
+            "pages"
+          ]
+        }
+      ],
+      "exports": [
+        "lifespan",
+        "health_check"
+      ],
+      "totalLines": 225,
+      "hasStructuralAnalysis": true
+    },
+    "app/models/__init__.py": {
+      "filePath": "app/models/__init__.py",
+      "contentHash": "b210285dcd7b1a250b034e38345eaa12e8072f03f1161ed43dddcb3362c756a5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "app.models.food_listing",
+          "specifiers": [
+            "FoodListing"
+          ]
+        },
+        {
+          "source": "app.models.claim",
+          "specifiers": [
+            "Claim"
+          ]
+        },
+        {
+          "source": "app.models.notification",
+          "specifiers": [
+            "Notification"
+          ]
+        },
+        {
+          "source": "app.models.chat_message",
+          "specifiers": [
+            "ChatMessage"
+          ]
+        },
+        {
+          "source": "app.models.connection",
+          "specifiers": [
+            "Connection",
+            "ConnectionStatus"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "app/models/chat_message.py": {
+      "filePath": "app/models/chat_message.py",
+      "contentHash": "5190d17e61e65336e623cc55143ee068d3985f0a5aac194c6d1d7cfcd5bd96ae",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ChatMessage",
+          "methods": [
+            "__repr__"
+          ],
+          "properties": [
+            "id",
+            "sender_id",
+            "channel_id",
+            "message",
+            "created_at",
+            "sender"
+          ],
+          "exported": true,
+          "lineCount": 28
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "TYPE_CHECKING"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "DateTime",
+            "ForeignKey",
+            "Index",
+            "String",
+            "Text",
+            "func"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "Mapped",
+            "mapped_column",
+            "relationship"
+          ]
+        },
+        {
+          "source": "app.db.base",
+          "specifiers": [
+            "Base"
+          ]
+        }
+      ],
+      "exports": [
+        "ChatMessage"
+      ],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "app/models/claim.py": {
+      "filePath": "app/models/claim.py",
+      "contentHash": "9a802d6e80d57a51295b9cb2ff9ec0a18edb19f4dc0a7836cb623d0c01830fbd",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ClaimStatus",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "Claim",
+          "methods": [
+            "__repr__"
+          ],
+          "properties": [
+            "id",
+            "listing_id",
+            "receiver_id",
+            "claimed_at",
+            "status",
+            "notes",
+            "listing",
+            "receiver"
+          ],
+          "exported": true,
+          "lineCount": 59
+        }
+      ],
+      "imports": [
+        {
+          "source": "enum",
+          "specifiers": [
+            "enum"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "TYPE_CHECKING"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "DateTime",
+            "Enum",
+            "ForeignKey",
+            "Index",
+            "Text",
+            "func"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "Mapped",
+            "mapped_column",
+            "relationship"
+          ]
+        },
+        {
+          "source": "app.db.base",
+          "specifiers": [
+            "Base"
+          ]
+        }
+      ],
+      "exports": [
+        "ClaimStatus",
+        "Claim"
+      ],
+      "totalLines": 110,
+      "hasStructuralAnalysis": true
+    },
+    "app/models/connection.py": {
+      "filePath": "app/models/connection.py",
+      "contentHash": "b13eca1d7b88020ba7cdd3d68a9280de2434a1a83ebb8288cde9d99e01fb8e4f",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ConnectionStatus",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "Connection",
+          "methods": [
+            "__repr__"
+          ],
+          "properties": [
+            "id",
+            "requester_id",
+            "addressee_id",
+            "donor_id",
+            "receiver_id",
+            "status",
+            "created_at",
+            "updated_at",
+            "requester",
+            "addressee",
+            "donor",
+            "receiver"
+          ],
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "imports": [
+        {
+          "source": "enum",
+          "specifiers": [
+            "enum"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "TYPE_CHECKING"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "DateTime",
+            "Enum",
+            "ForeignKey",
+            "Index",
+            "UniqueConstraint",
+            "func"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "Mapped",
+            "mapped_column",
+            "relationship"
+          ]
+        },
+        {
+          "source": "app.db.base",
+          "specifiers": [
+            "Base"
+          ]
+        }
+      ],
+      "exports": [
+        "ConnectionStatus",
+        "Connection"
+      ],
+      "totalLines": 87,
+      "hasStructuralAnalysis": true
+    },
+    "app/models/food_listing.py": {
+      "filePath": "app/models/food_listing.py",
+      "contentHash": "09e999b872a3c33901175a1cdd90e14af026978852ced242c31f7ee26f5693d1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "FoodType",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "ListingStatus",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "FoodListing",
+          "methods": [
+            "__repr__"
+          ],
+          "properties": [
+            "id",
+            "donor_id",
+            "title",
+            "description",
+            "food_type",
+            "quantity",
+            "quantity_unit",
+            "latitude",
+            "longitude",
+            "address",
+            "pickup_window_start",
+            "pickup_window_end",
+            "expiry_time",
+            "image_url",
+            "status",
+            "created_at",
+            "donor",
+            "claims"
+          ],
+          "exported": true,
+          "lineCount": 90
+        }
+      ],
+      "imports": [
+        {
+          "source": "enum",
+          "specifiers": [
+            "enum"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "TYPE_CHECKING"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "DateTime",
+            "Enum",
+            "Float",
+            "ForeignKey",
+            "Index",
+            "String",
+            "Text",
+            "func"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "Mapped",
+            "mapped_column",
+            "relationship"
+          ]
+        },
+        {
+          "source": "app.db.base",
+          "specifiers": [
+            "Base"
+          ]
+        }
+      ],
+      "exports": [
+        "FoodType",
+        "ListingStatus",
+        "FoodListing"
+      ],
+      "totalLines": 146,
+      "hasStructuralAnalysis": true
+    },
+    "app/models/notification.py": {
+      "filePath": "app/models/notification.py",
+      "contentHash": "116e5a6b1d602a84cf7d8765c2bb194aa8ece2460336a3bacc9f2b7a3c34aea3",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Notification",
+          "methods": [
+            "__repr__"
+          ],
+          "properties": [
+            "id",
+            "user_id",
+            "message",
+            "is_read",
+            "created_at",
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "TYPE_CHECKING"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "Boolean",
+            "DateTime",
+            "ForeignKey",
+            "Index",
+            "Text",
+            "func"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "Mapped",
+            "mapped_column",
+            "relationship"
+          ]
+        },
+        {
+          "source": "app.db.base",
+          "specifiers": [
+            "Base"
+          ]
+        }
+      ],
+      "exports": [
+        "Notification"
+      ],
+      "totalLines": 73,
+      "hasStructuralAnalysis": true
+    },
+    "app/models/user.py": {
+      "filePath": "app/models/user.py",
+      "contentHash": "7504b440b330696a7dfc8a3a8d38ce3c435574a21cf67cb8cbdd763810338a46",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserRole",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "User",
+          "methods": [
+            "__repr__"
+          ],
+          "properties": [
+            "id",
+            "name",
+            "email",
+            "hashed_password",
+            "role",
+            "phone",
+            "latitude",
+            "longitude",
+            "address",
+            "is_verified",
+            "created_at",
+            "listings",
+            "claims",
+            "notifications"
+          ],
+          "exported": true,
+          "lineCount": 76
+        }
+      ],
+      "imports": [
+        {
+          "source": "enum",
+          "specifiers": [
+            "enum"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "TYPE_CHECKING"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "Boolean",
+            "DateTime",
+            "Enum",
+            "Float",
+            "Index",
+            "String",
+            "func"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "Mapped",
+            "mapped_column",
+            "relationship"
+          ]
+        },
+        {
+          "source": "app.db.base",
+          "specifiers": [
+            "Base"
+          ]
+        }
+      ],
+      "exports": [
+        "UserRole",
+        "User"
+      ],
+      "totalLines": 131,
+      "hasStructuralAnalysis": true
+    },
+    "app/routers/__init__.py": {
+      "filePath": "app/routers/__init__.py",
+      "contentHash": "24bc54f68585b8357a59bff0646e15ff2caa564515da92576862a7f933894e87",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "app/routers/admin.py": {
+      "filePath": "app/routers/admin.py",
+      "contentHash": "0e58b2d260b9ac324ad3be2e3fde9c7c9c3f2665bd58da376fe78ed6f3e00d1e",
+      "functions": [
+        {
+          "name": "_gather_stats",
+          "params": [
+            "db"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 157
+        },
+        {
+          "name": "get_admin_stats",
+          "params": [
+            "current_admin",
+            "db"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "admin_dashboard",
+          "params": [
+            "request",
+            "current_admin",
+            "db"
+          ],
+          "returnType": "Any",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date",
+            "datetime",
+            "timedelta",
+            "timezone"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter",
+            "Request"
+          ]
+        },
+        {
+          "source": "fastapi.responses",
+          "specifiers": [
+            "FileResponse",
+            "HTMLResponse"
+          ]
+        },
+        {
+          "source": "fastapi.templating",
+          "specifiers": [
+            "Jinja2Templates"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "cast",
+            "Date",
+            "func",
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "Depends"
+          ]
+        },
+        {
+          "source": "app.core.dependencies",
+          "specifiers": [
+            "AdminUser"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "get_db"
+          ]
+        },
+        {
+          "source": "app.models.claim",
+          "specifiers": [
+            "Claim",
+            "ClaimStatus"
+          ]
+        },
+        {
+          "source": "app.models.food_listing",
+          "specifiers": [
+            "FoodListing",
+            "FoodType",
+            "ListingStatus"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User",
+            "UserRole"
+          ]
+        }
+      ],
+      "exports": [
+        "_gather_stats",
+        "get_admin_stats",
+        "admin_dashboard"
+      ],
+      "totalLines": 279,
+      "hasStructuralAnalysis": true
+    },
+    "app/routers/auth.py": {
+      "filePath": "app/routers/auth.py",
+      "contentHash": "31a2993624773e61143de20d984802f57ea6b5014dea2763f0695914ad169d29",
+      "functions": [
+        {
+          "name": "signup",
+          "params": [
+            "user_in",
+            "db"
+          ],
+          "returnType": "User",
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "login",
+          "params": [
+            "form_data",
+            "db"
+          ],
+          "returnType": "TokenResponse",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "get_me",
+          "params": [
+            "current_user"
+          ],
+          "returnType": "User",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "update_me",
+          "params": [
+            "payload",
+            "current_user",
+            "db"
+          ],
+          "returnType": "User",
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter",
+            "Depends",
+            "HTTPException",
+            "status"
+          ]
+        },
+        {
+          "source": "fastapi.security",
+          "specifiers": [
+            "OAuth2PasswordRequestForm"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.exc",
+          "specifiers": [
+            "IntegrityError"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.core.dependencies",
+          "specifiers": [
+            "CurrentUser"
+          ]
+        },
+        {
+          "source": "app.core.security",
+          "specifiers": [
+            "create_access_token",
+            "create_refresh_token",
+            "hash_password",
+            "verify_password"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "get_db"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User",
+            "UserRole"
+          ]
+        },
+        {
+          "source": "app.schemas.token",
+          "specifiers": [
+            "TokenResponse"
+          ]
+        },
+        {
+          "source": "app.schemas.user",
+          "specifiers": [
+            "UserCreate",
+            "UserRead",
+            "UserUpdate"
+          ]
+        }
+      ],
+      "exports": [
+        "signup",
+        "login",
+        "get_me",
+        "update_me"
+      ],
+      "totalLines": 178,
+      "hasStructuralAnalysis": true
+    },
+    "app/routers/chat.py": {
+      "filePath": "app/routers/chat.py",
+      "contentHash": "e1f5364ff7a93eb5ef616c30bb3e4cf979da321022692548d02b3bde42951cdf",
+      "functions": [
+        {
+          "name": "get_chat_history",
+          "params": [
+            "channel_id",
+            "limit",
+            "db"
+          ],
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "websocket_chat_endpoint",
+          "params": [
+            "websocket",
+            "token"
+          ],
+          "exported": true,
+          "lineCount": 94
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConnectionManager",
+          "methods": [
+            "__init__",
+            "connect",
+            "disconnect",
+            "broadcast"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Dict",
+            "List",
+            "Optional"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter",
+            "Depends",
+            "Query",
+            "WebSocket",
+            "WebSocketDisconnect",
+            "status",
+            "HTTPException"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "selectinload"
+          ]
+        },
+        {
+          "source": "app.core.security",
+          "specifiers": [
+            "decode_access_token"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "AsyncSessionLocal",
+            "get_db"
+          ]
+        },
+        {
+          "source": "app.models.chat_message",
+          "specifiers": [
+            "ChatMessage"
+          ]
+        },
+        {
+          "source": "app.models.connection",
+          "specifiers": [
+            "Connection",
+            "ConnectionStatus"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "app.schemas.chat",
+          "specifiers": [
+            "ChatMessageOut"
+          ]
+        }
+      ],
+      "exports": [
+        "ConnectionManager",
+        "get_chat_history",
+        "websocket_chat_endpoint"
+      ],
+      "totalLines": 207,
+      "hasStructuralAnalysis": true
+    },
+    "app/routers/connections.py": {
+      "filePath": "app/routers/connections.py",
+      "contentHash": "647ef1896ebc692fcafb212f1c1a7326bfe8ce7bb1f9b6f19b1c1b45b93b6cf7",
+      "functions": [
+        {
+          "name": "send_connection_request",
+          "params": [
+            "payload",
+            "current_user",
+            "db"
+          ],
+          "returnType": "ConnectionRead",
+          "exported": true,
+          "lineCount": 107
+        },
+        {
+          "name": "accept_connection",
+          "params": [
+            "connection_id",
+            "current_user",
+            "db"
+          ],
+          "returnType": "ConnectionRead",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "decline_connection",
+          "params": [
+            "connection_id",
+            "current_user",
+            "db"
+          ],
+          "returnType": "ConnectionRead",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "list_connections",
+          "params": [
+            "current_user",
+            "db",
+            "status"
+          ],
+          "returnType": "List[ConnectionRead]",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "get_connection_status_with_peer",
+          "params": [
+            "peer_id",
+            "current_user",
+            "db"
+          ],
+          "returnType": "ConnectionStatusResponse",
+          "exported": true,
+          "lineCount": 28
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated",
+            "List",
+            "Optional"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter",
+            "Depends",
+            "HTTPException",
+            "Query",
+            "status"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "or_",
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "selectinload"
+          ]
+        },
+        {
+          "source": "app.core.dependencies",
+          "specifiers": [
+            "get_current_user"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "get_db"
+          ]
+        },
+        {
+          "source": "app.models.connection",
+          "specifiers": [
+            "Connection",
+            "ConnectionStatus"
+          ]
+        },
+        {
+          "source": "app.models.notification",
+          "specifiers": [
+            "Notification"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User",
+            "UserRole"
+          ]
+        },
+        {
+          "source": "app.schemas.connection",
+          "specifiers": [
+            "ConnectionCreate",
+            "ConnectionRead",
+            "ConnectionStatusResponse"
+          ]
+        }
+      ],
+      "exports": [
+        "send_connection_request",
+        "accept_connection",
+        "decline_connection",
+        "list_connections",
+        "get_connection_status_with_peer"
+      ],
+      "totalLines": 278,
+      "hasStructuralAnalysis": true
+    },
+    "app/routers/listings.py": {
+      "filePath": "app/routers/listings.py",
+      "contentHash": "7abad8edf4d2d5ab804def80a647a8107995d98e28bdcf9b2f946b46b10f475d",
+      "functions": [
+        {
+          "name": "expire_stale_listings",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "get_listing_or_404",
+          "params": [
+            "listing_id",
+            "db"
+          ],
+          "returnType": "FoodListing",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "create_listing",
+          "params": [
+            "background_tasks",
+            "current_user",
+            "db",
+            "title",
+            "food_type",
+            "quantity",
+            "quantity_unit",
+            "description",
+            "latitude",
+            "longitude",
+            "address",
+            "pickup_window_start",
+            "pickup_window_end",
+            "expiry_time",
+            "image"
+          ],
+          "returnType": "FoodListingRead",
+          "exported": true,
+          "lineCount": 108
+        },
+        {
+          "name": "list_listings",
+          "params": [
+            "db",
+            "food_type",
+            "listing_status",
+            "lat",
+            "lon",
+            "lng",
+            "max_distance_km",
+            "limit",
+            "offset"
+          ],
+          "returnType": "FoodListingListResponse",
+          "exported": true,
+          "lineCount": 96
+        },
+        {
+          "name": "get_new_listing_page",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "get_listing",
+          "params": [
+            "listing_id",
+            "request",
+            "db"
+          ],
+          "returnType": "Any",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "update_listing",
+          "params": [
+            "listing_id",
+            "payload",
+            "current_user",
+            "db"
+          ],
+          "returnType": "FoodListingRead",
+          "exported": true,
+          "lineCount": 52
+        },
+        {
+          "name": "cancel_listing",
+          "params": [
+            "listing_id",
+            "current_user",
+            "db"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 33
+        },
+        {
+          "name": "claim_listing",
+          "params": [
+            "listing_id",
+            "background_tasks",
+            "current_user",
+            "db",
+            "payload"
+          ],
+          "returnType": "ClaimRead",
+          "exported": true,
+          "lineCount": 162
+        },
+        {
+          "name": "complete_listing",
+          "params": [
+            "listing_id",
+            "current_user",
+            "db"
+          ],
+          "returnType": "ClaimRead",
+          "exported": true,
+          "lineCount": 78
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated",
+            "Any"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter",
+            "BackgroundTasks",
+            "Body",
+            "Depends",
+            "File",
+            "Form",
+            "HTTPException",
+            "Query",
+            "Request",
+            "UploadFile",
+            "status"
+          ]
+        },
+        {
+          "source": "fastapi.responses",
+          "specifiers": [
+            "FileResponse"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "func",
+            "or_",
+            "select",
+            "update"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "selectinload"
+          ]
+        },
+        {
+          "source": "app.core.cloudinary_service",
+          "specifiers": [
+            "upload_image"
+          ]
+        },
+        {
+          "source": "app.core.dependencies",
+          "specifiers": [
+            "CurrentUser",
+            "DonorUser",
+            "ReceiverUser",
+            "get_current_user"
+          ]
+        },
+        {
+          "source": "app.core.email_service",
+          "specifiers": [
+            "render_claim_notification",
+            "send_email"
+          ]
+        },
+        {
+          "source": "app.core.notification_service",
+          "specifiers": [
+            "create_notification"
+          ]
+        },
+        {
+          "source": "app.core.utils",
+          "specifiers": [
+            "haversine",
+            "is_past_expiry",
+            "is_within_distance"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "AsyncSessionLocal",
+            "get_db"
+          ]
+        },
+        {
+          "source": "app.models.claim",
+          "specifiers": [
+            "Claim",
+            "ClaimStatus"
+          ]
+        },
+        {
+          "source": "app.models.connection",
+          "specifiers": [
+            "Connection",
+            "ConnectionStatus"
+          ]
+        },
+        {
+          "source": "app.models.food_listing",
+          "specifiers": [
+            "FoodListing",
+            "FoodType",
+            "ListingStatus"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User",
+            "UserRole"
+          ]
+        },
+        {
+          "source": "app.schemas.claim",
+          "specifiers": [
+            "ClaimCreate",
+            "ClaimRead"
+          ]
+        },
+        {
+          "source": "app.schemas.food_listing",
+          "specifiers": [
+            "FoodListingCreate",
+            "FoodListingListResponse",
+            "FoodListingRead",
+            "FoodListingSummary",
+            "FoodListingUpdate"
+          ]
+        }
+      ],
+      "exports": [
+        "expire_stale_listings",
+        "get_listing_or_404",
+        "create_listing",
+        "list_listings",
+        "get_new_listing_page",
+        "get_listing",
+        "update_listing",
+        "cancel_listing",
+        "claim_listing",
+        "complete_listing"
+      ],
+      "totalLines": 769,
+      "hasStructuralAnalysis": true
+    },
+    "app/routers/notifications.py": {
+      "filePath": "app/routers/notifications.py",
+      "contentHash": "65c40f694e307fa8b38409724061f9f4f18c3e600157d9648917ffcc054acf3e",
+      "functions": [
+        {
+          "name": "list_notifications",
+          "params": [
+            "current_user",
+            "db",
+            "limit",
+            "offset",
+            "unread_only"
+          ],
+          "returnType": "list[NotificationRead]",
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "mark_notification_read",
+          "params": [
+            "notification_id",
+            "current_user",
+            "db"
+          ],
+          "returnType": "NotificationRead",
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter",
+            "Depends",
+            "HTTPException",
+            "Query",
+            "status"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.core.dependencies",
+          "specifiers": [
+            "CurrentUser"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "get_db"
+          ]
+        },
+        {
+          "source": "app.models.notification",
+          "specifiers": [
+            "Notification"
+          ]
+        },
+        {
+          "source": "app.schemas.notification",
+          "specifiers": [
+            "NotificationRead"
+          ]
+        }
+      ],
+      "exports": [
+        "list_notifications",
+        "mark_notification_read"
+      ],
+      "totalLines": 147,
+      "hasStructuralAnalysis": true
+    },
+    "app/routers/pages.py": {
+      "filePath": "app/routers/pages.py",
+      "contentHash": "906eeb2acf6c82e40da8982d79dbe191f3115cf224bc68e1e13a208e7bb98eac",
+      "functions": [
+        {
+          "name": "_set_auth_cookie",
+          "params": [
+            "response",
+            "token"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "_get_current_user_from_cookie",
+          "params": [
+            "request"
+          ],
+          "returnType": "TokenData | None",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "_fetch_user",
+          "params": [
+            "token_data",
+            "db"
+          ],
+          "returnType": "User | None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "_require_login",
+          "params": [
+            "request",
+            "token_data"
+          ],
+          "returnType": "RedirectResponse | None",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "landing_page",
+          "params": [
+            "request",
+            "db"
+          ],
+          "returnType": "HTMLResponse",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "signup_page",
+          "params": [
+            "request",
+            "role"
+          ],
+          "returnType": "HTMLResponse",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "login_page",
+          "params": [
+            "request",
+            "msg"
+          ],
+          "returnType": "HTMLResponse",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "login_submit",
+          "params": [
+            "request",
+            "db",
+            "email",
+            "password"
+          ],
+          "returnType": "RedirectResponse",
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "logout",
+          "params": [],
+          "returnType": "RedirectResponse",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "donor_dashboard",
+          "params": [
+            "request",
+            "db"
+          ],
+          "returnType": "HTMLResponse | RedirectResponse",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "browse_listings",
+          "params": [
+            "request",
+            "db",
+            "food_type",
+            "sort"
+          ],
+          "returnType": "HTMLResponse",
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "listing_detail",
+          "params": [
+            "listing_id",
+            "request",
+            "db"
+          ],
+          "returnType": "HTMLResponse | RedirectResponse",
+          "exported": true,
+          "lineCount": 67
+        },
+        {
+          "name": "notifications_page",
+          "params": [
+            "request",
+            "db"
+          ],
+          "returnType": "HTMLResponse | RedirectResponse",
+          "exported": true,
+          "lineCount": 34
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter",
+            "Depends",
+            "Form",
+            "Request",
+            "status"
+          ]
+        },
+        {
+          "source": "fastapi.responses",
+          "specifiers": [
+            "HTMLResponse",
+            "RedirectResponse"
+          ]
+        },
+        {
+          "source": "fastapi.templating",
+          "specifiers": [
+            "Jinja2Templates"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "or_",
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "selectinload"
+          ]
+        },
+        {
+          "source": "app.core.security",
+          "specifiers": [
+            "create_access_token",
+            "decode_access_token",
+            "hash_password",
+            "verify_password"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "get_db"
+          ]
+        },
+        {
+          "source": "app.models.claim",
+          "specifiers": [
+            "Claim",
+            "ClaimStatus"
+          ]
+        },
+        {
+          "source": "app.models.food_listing",
+          "specifiers": [
+            "FoodListing",
+            "FoodType",
+            "ListingStatus"
+          ]
+        },
+        {
+          "source": "app.models.notification",
+          "specifiers": [
+            "Notification"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User",
+            "UserRole"
+          ]
+        },
+        {
+          "source": "app.schemas.token",
+          "specifiers": [
+            "TokenData"
+          ]
+        },
+        {
+          "source": "app.core.config",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "_set_auth_cookie",
+        "_get_current_user_from_cookie",
+        "_fetch_user",
+        "_require_login",
+        "landing_page",
+        "signup_page",
+        "login_page",
+        "login_submit",
+        "logout",
+        "donor_dashboard",
+        "browse_listings",
+        "listing_detail",
+        "notifications_page"
+      ],
+      "totalLines": 457,
+      "hasStructuralAnalysis": true
+    },
+    "app/schemas/__init__.py": {
+      "filePath": "app/schemas/__init__.py",
+      "contentHash": "322ff53dc72d6647533741aa0a5d57fca1f30fea524bdac6490ed6ada8d3a878",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "app.schemas.user",
+          "specifiers": [
+            "UserBase",
+            "UserCreate",
+            "UserUpdate",
+            "UserRead",
+            "UserPublic"
+          ]
+        },
+        {
+          "source": "app.schemas.food_listing",
+          "specifiers": [
+            "FoodListingBase",
+            "FoodListingCreate",
+            "FoodListingUpdate",
+            "FoodListingRead",
+            "FoodListingSummary"
+          ]
+        },
+        {
+          "source": "app.schemas.claim",
+          "specifiers": [
+            "ClaimBase",
+            "ClaimCreate",
+            "ClaimUpdate",
+            "ClaimRead",
+            "ClaimSummary"
+          ]
+        },
+        {
+          "source": "app.schemas.notification",
+          "specifiers": [
+            "NotificationRead",
+            "NotificationCreate",
+            "NotificationUpdate"
+          ]
+        },
+        {
+          "source": "app.schemas.connection",
+          "specifiers": [
+            "ConnectionCreate",
+            "ConnectionUpdate",
+            "ConnectionRead",
+            "ConnectionStatusResponse"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "app/schemas/chat.py": {
+      "filePath": "app/schemas/chat.py",
+      "contentHash": "ed900b478a2dad4a8156d32d454fc4fba099ed5e5c6196d5bbd236a5140d30fb",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ChatMessageCreate",
+          "methods": [],
+          "properties": [
+            "channel_id",
+            "message"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "ChatMessageOut",
+          "methods": [],
+          "properties": [
+            "id",
+            "sender_id",
+            "sender_name",
+            "sender_role",
+            "channel_id",
+            "message",
+            "created_at"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "Field"
+          ]
+        }
+      ],
+      "exports": [
+        "ChatMessageCreate",
+        "ChatMessageOut"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "app/schemas/claim.py": {
+      "filePath": "app/schemas/claim.py",
+      "contentHash": "a48c69e5522c2e0d8ba54159af129de0148547c48ebe55aa43fc4d2240697a96",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ClaimBase",
+          "methods": [],
+          "properties": [
+            "notes"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "ClaimCreate",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "ClaimUpdate",
+          "methods": [],
+          "properties": [
+            "status",
+            "notes"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "ClaimRead",
+          "methods": [],
+          "properties": [
+            "id",
+            "listing_id",
+            "receiver_id",
+            "claimed_at",
+            "status",
+            "receiver"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "ClaimSummary",
+          "methods": [],
+          "properties": [
+            "id",
+            "receiver_id",
+            "claimed_at",
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "ConfigDict",
+            "Field"
+          ]
+        },
+        {
+          "source": "app.models.claim",
+          "specifiers": [
+            "ClaimStatus"
+          ]
+        },
+        {
+          "source": "app.schemas.user",
+          "specifiers": [
+            "UserPublic"
+          ]
+        }
+      ],
+      "exports": [
+        "ClaimBase",
+        "ClaimCreate",
+        "ClaimUpdate",
+        "ClaimRead",
+        "ClaimSummary"
+      ],
+      "totalLines": 78,
+      "hasStructuralAnalysis": true
+    },
+    "app/schemas/connection.py": {
+      "filePath": "app/schemas/connection.py",
+      "contentHash": "189e6757219dcc950e8952ec478ee5140200651f27e0eca0b952ac41b1405569",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ConnectionCreate",
+          "methods": [],
+          "properties": [
+            "peer_id"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ConnectionUpdate",
+          "methods": [],
+          "properties": [
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ConnectionRead",
+          "methods": [],
+          "properties": [
+            "id",
+            "requester_id",
+            "addressee_id",
+            "donor_id",
+            "receiver_id",
+            "status",
+            "created_at",
+            "updated_at",
+            "requester",
+            "addressee",
+            "donor",
+            "receiver"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "ConnectionStatusResponse",
+          "methods": [],
+          "properties": [
+            "status",
+            "connection_id"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "ConfigDict",
+            "Field"
+          ]
+        },
+        {
+          "source": "app.models.connection",
+          "specifiers": [
+            "ConnectionStatus"
+          ]
+        },
+        {
+          "source": "app.schemas.user",
+          "specifiers": [
+            "UserPublic"
+          ]
+        }
+      ],
+      "exports": [
+        "ConnectionCreate",
+        "ConnectionUpdate",
+        "ConnectionRead",
+        "ConnectionStatusResponse"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "app/schemas/food_listing.py": {
+      "filePath": "app/schemas/food_listing.py",
+      "contentHash": "ff49cafa6458fa54769304a0ec2907c74f2781e14062a4c411904c01532dce81",
+      "functions": [],
+      "classes": [
+        {
+          "name": "FoodListingBase",
+          "methods": [
+            "validate_pickup_window"
+          ],
+          "properties": [
+            "title",
+            "description",
+            "food_type",
+            "quantity",
+            "quantity_unit",
+            "latitude",
+            "longitude",
+            "address",
+            "pickup_window_start",
+            "pickup_window_end",
+            "expiry_time",
+            "image_url"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "FoodListingCreate",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "FoodListingUpdate",
+          "methods": [],
+          "properties": [
+            "title",
+            "description",
+            "food_type",
+            "quantity",
+            "quantity_unit",
+            "latitude",
+            "longitude",
+            "address",
+            "pickup_window_start",
+            "pickup_window_end",
+            "expiry_time",
+            "image_url"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "FoodListingRead",
+          "methods": [],
+          "properties": [
+            "id",
+            "donor_id",
+            "status",
+            "created_at",
+            "donor"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "FoodListingSummary",
+          "methods": [],
+          "properties": [
+            "id",
+            "title",
+            "food_type",
+            "quantity",
+            "quantity_unit",
+            "address",
+            "expiry_time",
+            "status",
+            "image_url",
+            "donor_id",
+            "distance_km"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "FoodListingListResponse",
+          "methods": [],
+          "properties": [
+            "total",
+            "limit",
+            "offset",
+            "items"
+          ],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "ConfigDict",
+            "Field",
+            "model_validator"
+          ]
+        },
+        {
+          "source": "app.models.food_listing",
+          "specifiers": [
+            "FoodType",
+            "ListingStatus"
+          ]
+        },
+        {
+          "source": "app.schemas.user",
+          "specifiers": [
+            "UserPublic"
+          ]
+        }
+      ],
+      "exports": [
+        "FoodListingBase",
+        "FoodListingCreate",
+        "FoodListingUpdate",
+        "FoodListingRead",
+        "FoodListingSummary",
+        "FoodListingListResponse"
+      ],
+      "totalLines": 141,
+      "hasStructuralAnalysis": true
+    },
+    "app/schemas/notification.py": {
+      "filePath": "app/schemas/notification.py",
+      "contentHash": "81a305f6d062436c6b6e4647e080d1ec100c077f75960039c02e4a687f1db785",
+      "functions": [],
+      "classes": [
+        {
+          "name": "NotificationRead",
+          "methods": [],
+          "properties": [
+            "id",
+            "user_id",
+            "message",
+            "is_read",
+            "created_at"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "NotificationCreate",
+          "methods": [],
+          "properties": [
+            "user_id",
+            "message"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "NotificationUpdate",
+          "methods": [],
+          "properties": [
+            "is_read"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "ConfigDict"
+          ]
+        }
+      ],
+      "exports": [
+        "NotificationRead",
+        "NotificationCreate",
+        "NotificationUpdate"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "app/schemas/token.py": {
+      "filePath": "app/schemas/token.py",
+      "contentHash": "998d8b49b01ccb2534a8d8eb95e8f60982ae50b68e4d4461e8827bebd1f2a052",
+      "functions": [],
+      "classes": [
+        {
+          "name": "TokenResponse",
+          "methods": [],
+          "properties": [
+            "access_token",
+            "refresh_token",
+            "token_type"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "TokenData",
+          "methods": [],
+          "properties": [
+            "user_id"
+          ],
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "imports": [
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel"
+          ]
+        }
+      ],
+      "exports": [
+        "TokenResponse",
+        "TokenData"
+      ],
+      "totalLines": 61,
+      "hasStructuralAnalysis": true
+    },
+    "app/schemas/user.py": {
+      "filePath": "app/schemas/user.py",
+      "contentHash": "feec628c391496e85d063f623c68d1288d5d06edf9f3deee39ea1a43b8939401",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserBase",
+          "methods": [],
+          "properties": [
+            "name",
+            "email",
+            "phone",
+            "role",
+            "latitude",
+            "longitude",
+            "address"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "UserCreate",
+          "methods": [],
+          "properties": [
+            "password"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "UserUpdate",
+          "methods": [],
+          "properties": [
+            "name",
+            "phone",
+            "is_verified",
+            "latitude",
+            "longitude",
+            "address"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "UserRead",
+          "methods": [],
+          "properties": [
+            "id",
+            "is_verified",
+            "created_at"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "UserPublic",
+          "methods": [],
+          "properties": [
+            "id",
+            "name",
+            "role",
+            "latitude",
+            "longitude",
+            "address"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "ConfigDict",
+            "EmailStr",
+            "Field"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "UserRole"
+          ]
+        }
+      ],
+      "exports": [
+        "UserBase",
+        "UserCreate",
+        "UserUpdate",
+        "UserRead",
+        "UserPublic"
+      ],
+      "totalLines": 101,
+      "hasStructuralAnalysis": true
+    },
+    "app/static/css/main.css": {
+      "filePath": "app/static/css/main.css",
+      "contentHash": "d2e42dbd34e3499248bdde4aa03c115721086a10c978281111dfe577feee76b2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 919,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/admin/dashboard.html": {
+      "filePath": "app/templates/admin/dashboard.html",
+      "contentHash": "5a84a73ca74c16582a89d74a49b5df17164fdfdb1dab13307007465f4315f6ae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 523,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/auth/login.html": {
+      "filePath": "app/templates/auth/login.html",
+      "contentHash": "257da69d3c178b9e4240b6bb5b53c0a94650f50b99cf0291c0c17ae1943ac68c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 88,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/auth/signup.html": {
+      "filePath": "app/templates/auth/signup.html",
+      "contentHash": "1c6b7edaf2c6646c471235c1a99d30713d2a72a007302388fa75da2d30e07766",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 173,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/base.html": {
+      "filePath": "app/templates/base.html",
+      "contentHash": "0fad2564e5962eed417bd4806275f26b7b460f18175004d9df538f0e45e1b79f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 156,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/browse.html": {
+      "filePath": "app/templates/browse.html",
+      "contentHash": "8e0851fb7c1ef3d62ae645d7e18fac09fd06935a15b57714c4a2cbd58f4772f7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 267,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/donor/dashboard.html": {
+      "filePath": "app/templates/donor/dashboard.html",
+      "contentHash": "537964241c4189df2b3139b51fe199ab33c2a0272054bd9b94c3ea2b214d025a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 325,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/errors/404.html": {
+      "filePath": "app/templates/errors/404.html",
+      "contentHash": "5608ca8bb8476268f03d5ac644767db93424d43f9a97d9ba0c621debb28a8869",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/index.html": {
+      "filePath": "app/templates/index.html",
+      "contentHash": "eee197d6ccfcfda074a5fde43dc5cd7ff47f982e1b90333e6fc022fdfb1ec502",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 119,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/listing_detail.html": {
+      "filePath": "app/templates/listing_detail.html",
+      "contentHash": "42f6407b3edb0455c8bd36f8a22692af4814d53d1fb4df94f63ca5dd93ef853c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 443,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/notifications.html": {
+      "filePath": "app/templates/notifications.html",
+      "contentHash": "2692dea0e6f7bfbc005d119427bb2691692b253cde1ea495c9f263d1ee508436",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 67,
+      "hasStructuralAnalysis": false
+    },
+    "docker-compose.yml": {
+      "filePath": "docker-compose.yml",
+      "contentHash": "c21c87351176daa5640ba6a40d1cb1558192d10087f9c8de807eebe04d36ee13",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": false
+    },
+    "docs/stqa/BLACK_BOX_TEST_DESIGN.md": {
+      "filePath": "docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "contentHash": "bbd5391ac121152a4c0c9f342f046b0a95a2e50bca761427eff7d643000a9900",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 183,
+      "hasStructuralAnalysis": false
+    },
+    "docs/stqa/DEFECT_REPORTING_AND_METRICS.md": {
+      "filePath": "docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "contentHash": "316c9a235bdfc30fe73fe5467d813205f1a04acae3502b5ea147f82b117508fe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 204,
+      "hasStructuralAnalysis": false
+    },
+    "docs/stqa/FINAL_TEST_SUMMARY_REPORT.md": {
+      "filePath": "docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "contentHash": "5de771eeeeaf37b1d169580dddda79a082776d2e1135b83ed7023cb8ed61479f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": false
+    },
+    "docs/stqa/IEEE_829_TEST_PLAN.md": {
+      "filePath": "docs/stqa/IEEE_829_TEST_PLAN.md",
+      "contentHash": "6815718a4bf994e479eca3f5d8e5eb9b76e5ef178e2d9ef3036a9e63a9975e82",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 162,
+      "hasStructuralAnalysis": false
+    },
+    "docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md": {
+      "filePath": "docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "contentHash": "bbf1715d17e392b16afde28ee90614acaae9ceef2f9011b0041d85a1d4e0f5d4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 311,
+      "hasStructuralAnalysis": false
+    },
+    "docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md": {
+      "filePath": "docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "contentHash": "7f795e49842b34f2e7e547476e4c554c669a36b74b72bb586680acbc9bc592dd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 210,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/index.html": {
+      "filePath": "frontend/index.html",
+      "contentHash": "c736926431bf9130ca773ff08d35ba5236e91c25aaf201a40107f414f3b13270",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/package.json": {
+      "filePath": "frontend/package.json",
+      "contentHash": "5bd138da0b4b9759b6086421a1bdf3eba20bea96827d84c62957a365f7440ce2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/src/App.jsx": {
+      "filePath": "frontend/src/App.jsx",
+      "contentHash": "019081de5610db60a720ffe1c6b32fc665bb886237a07cecd3e58243e43af223",
+      "functions": [
+        {
+          "name": "App",
+          "params": [],
+          "exported": true,
+          "lineCount": 51
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Router",
+            "Routes",
+            "Route"
+          ]
+        },
+        {
+          "source": "./context/AuthContext",
+          "specifiers": [
+            "AuthProvider"
+          ]
+        },
+        {
+          "source": "./components/Navbar",
+          "specifiers": [
+            "Navbar"
+          ]
+        },
+        {
+          "source": "./components/Footer",
+          "specifiers": [
+            "Footer"
+          ]
+        },
+        {
+          "source": "./components/ProtectedRoute",
+          "specifiers": [
+            "ProtectedRoute"
+          ]
+        },
+        {
+          "source": "./pages/HomePage",
+          "specifiers": [
+            "HomePage"
+          ]
+        },
+        {
+          "source": "./pages/LoginPage",
+          "specifiers": [
+            "LoginPage"
+          ]
+        },
+        {
+          "source": "./pages/SignupPage",
+          "specifiers": [
+            "SignupPage"
+          ]
+        },
+        {
+          "source": "./pages/BrowsePage",
+          "specifiers": [
+            "BrowsePage"
+          ]
+        },
+        {
+          "source": "./pages/ListingDetailPage",
+          "specifiers": [
+            "ListingDetailPage"
+          ]
+        },
+        {
+          "source": "./pages/DonorDashboardPage",
+          "specifiers": [
+            "DonorDashboardPage"
+          ]
+        },
+        {
+          "source": "./pages/CreateListingPage",
+          "specifiers": [
+            "CreateListingPage"
+          ]
+        },
+        {
+          "source": "./pages/AdminDashboardPage",
+          "specifiers": [
+            "AdminDashboardPage"
+          ]
+        },
+        {
+          "source": "./components/Chat/UnifiedChatWidget",
+          "specifiers": [
+            "UnifiedChatWidget"
+          ]
+        }
+      ],
+      "exports": [
+        "App"
+      ],
+      "totalLines": 71,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/Chat/UnifiedChatWidget.css": {
+      "filePath": "frontend/src/components/Chat/UnifiedChatWidget.css",
+      "contentHash": "150f0e214b705ff270087f832288c1df3e7a24c1d1e28c8511081a27a532e101",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 453,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/src/components/Chat/UnifiedChatWidget.jsx": {
+      "filePath": "frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "contentHash": "32ad55bfecf2628c744cf52fa933afd551972cfe99446dbf4bc2ed4178aa91ec",
+      "functions": [
+        {
+          "name": "UnifiedChatWidget",
+          "params": [],
+          "exported": true,
+          "lineCount": 348
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect",
+            "useRef"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "MessageSquare",
+            "Lock",
+            "ChevronLeft",
+            "UserCheck"
+          ]
+        },
+        {
+          "source": "../../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../../services/api",
+          "specifiers": [
+            "chatApi",
+            "connectionsApi"
+          ]
+        },
+        {
+          "source": "./UnifiedChatWidget.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "UnifiedChatWidget"
+      ],
+      "totalLines": 368,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/Connections/ConnectionsModal.css": {
+      "filePath": "frontend/src/components/Connections/ConnectionsModal.css",
+      "contentHash": "7d403096ba8547fa745d6e1a92ab76cde363b5ebbb14e6d56b10d2164a8389a8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 243,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/src/components/Connections/ConnectionsModal.jsx": {
+      "filePath": "frontend/src/components/Connections/ConnectionsModal.jsx",
+      "contentHash": "bd84d78249ccf557f7804fdd1c334f9eae74e7f16e7cd5690821024ca31836a0",
+      "functions": [
+        {
+          "name": "ConnectionsModal",
+          "params": [],
+          "exported": true,
+          "lineCount": 240
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "UserCheck",
+            "UserPlus",
+            "X",
+            "Check",
+            "XCircle",
+            "MessageSquare"
+          ]
+        },
+        {
+          "source": "../../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../../services/api",
+          "specifiers": [
+            "connectionsApi"
+          ]
+        },
+        {
+          "source": "./ConnectionsModal.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "ConnectionsModal"
+      ],
+      "totalLines": 247,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/DonationMapView.jsx": {
+      "filePath": "frontend/src/components/DonationMapView.jsx",
+      "contentHash": "1c24377765834d711d6ccc2b486e31daa9104d7ba9e1e3963dbe6d12ff4ddfad",
+      "functions": [
+        {
+          "name": "DonationMapView",
+          "params": [],
+          "exported": true,
+          "lineCount": 129
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useEffect",
+            "useRef"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "leaflet",
+          "specifiers": [
+            "L"
+          ]
+        },
+        {
+          "source": "leaflet/dist/leaflet.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "DonationMapView"
+      ],
+      "totalLines": 154,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/FaqSection.jsx": {
+      "filePath": "frontend/src/components/FaqSection.jsx",
+      "contentHash": "3af23f1e8ab7409f1ad23523c4298a23481a38753506d4bd6fa722784b3275fa",
+      "functions": [
+        {
+          "name": "FaqSection",
+          "params": [],
+          "exported": true,
+          "lineCount": 159
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ChevronDown",
+            "Search",
+            "HelpCircle",
+            "ShieldCheck",
+            "HeartHandshake",
+            "Utensils",
+            "MessageSquare"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        }
+      ],
+      "exports": [
+        "FaqSection"
+      ],
+      "totalLines": 233,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/Footer.css": {
+      "filePath": "frontend/src/components/Footer.css",
+      "contentHash": "db9e8de99ed8e1e21f44a8104aa31dcc793386966965d0e8414902001852b60a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 75,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/src/components/Footer.jsx": {
+      "filePath": "frontend/src/components/Footer.jsx",
+      "contentHash": "bb7d1eb3f9ca6c83635a0042f88f9c4a8dc290ec1b7240de6cf173132a96fd9e",
+      "functions": [
+        {
+          "name": "Footer",
+          "params": [],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ExternalLink"
+          ]
+        },
+        {
+          "source": "./Footer.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "Footer"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/LocationPickerModal.jsx": {
+      "filePath": "frontend/src/components/LocationPickerModal.jsx",
+      "contentHash": "cf81cfd69ebbff9b458d67f317a4caed8e0191501b3e4088b0b0994d29455dd2",
+      "functions": [
+        {
+          "name": "LocationPickerModal",
+          "params": [],
+          "exported": true,
+          "lineCount": 345
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect",
+            "useRef"
+          ]
+        },
+        {
+          "source": "leaflet",
+          "specifiers": [
+            "L"
+          ]
+        },
+        {
+          "source": "leaflet/dist/leaflet.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "LocationPickerModal"
+      ],
+      "totalLines": 358,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/Navbar.css": {
+      "filePath": "frontend/src/components/Navbar.css",
+      "contentHash": "f20a6d9d7a984fe20ac553ca6a98a52490bad88480dc6ce6704890587c80254f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/src/components/Navbar.jsx": {
+      "filePath": "frontend/src/components/Navbar.jsx",
+      "contentHash": "572f428c6344217848306a2b649f0a37a2ed48eae2a080c624868fdc4750ba6b",
+      "functions": [
+        {
+          "name": "Navbar",
+          "params": [],
+          "exported": true,
+          "lineCount": 249
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Sprout",
+            "MessageSquare",
+            "Menu",
+            "X",
+            "Users"
+          ]
+        },
+        {
+          "source": "../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "./Connections/ConnectionsModal",
+          "specifiers": [
+            "ConnectionsModal"
+          ]
+        },
+        {
+          "source": "../services/api",
+          "specifiers": [
+            "connectionsApi"
+          ]
+        },
+        {
+          "source": "./Navbar.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "Navbar"
+      ],
+      "totalLines": 258,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components/ProtectedRoute.jsx": {
+      "filePath": "frontend/src/components/ProtectedRoute.jsx",
+      "contentHash": "ab11df05bdacb61a1f06b6a99a3d29ef7508e6db6a1acb7d0b89a2b6ef4f6237",
+      "functions": [
+        {
+          "name": "ProtectedRoute",
+          "params": [],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Navigate",
+            "useLocation"
+          ]
+        },
+        {
+          "source": "../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        }
+      ],
+      "exports": [
+        "ProtectedRoute"
+      ],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/context/AuthContext.jsx": {
+      "filePath": "frontend/src/context/AuthContext.jsx",
+      "contentHash": "d670b892f25b078f1bb4931b6e8dfc9ce544a7177dad69de7c1bc2617141a3f9",
+      "functions": [
+        {
+          "name": "AuthProvider",
+          "params": [],
+          "exported": true,
+          "lineCount": 60
+        },
+        {
+          "name": "useAuth",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "createContext",
+            "useContext",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "../services/api",
+          "specifiers": [
+            "authApi"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthProvider",
+        "useAuth"
+      ],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/index.css": {
+      "filePath": "frontend/src/index.css",
+      "contentHash": "283919b2da1340e39d747d98b959f0176846728f6af413f42da1d0b58fa382a1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 246,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/src/main.jsx": {
+      "filePath": "frontend/src/main.jsx",
+      "contentHash": "acb24feb3540b5ee687f5a65bdbb81fe3644aa19da89256bc24b18d8ee010410",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "ReactDOM"
+          ]
+        },
+        {
+          "source": "./App.jsx",
+          "specifiers": [
+            "App"
+          ]
+        },
+        {
+          "source": "./index.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/AdminDashboardPage.jsx": {
+      "filePath": "frontend/src/pages/AdminDashboardPage.jsx",
+      "contentHash": "d50d74e91c147f0691c901c39820587362250765904172c7db572effe08e589f",
+      "functions": [
+        {
+          "name": "AdminDashboardPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 160
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "../services/api",
+          "specifiers": [
+            "adminApi"
+          ]
+        },
+        {
+          "source": "chart.js",
+          "specifiers": [
+            "ChartJS",
+            "CategoryScale",
+            "LinearScale",
+            "PointElement",
+            "LineElement",
+            "BarElement",
+            "ArcElement",
+            "Title",
+            "Tooltip",
+            "Legend"
+          ]
+        },
+        {
+          "source": "react-chartjs-2",
+          "specifiers": [
+            "Doughnut",
+            "Line"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminDashboardPage"
+      ],
+      "totalLines": 190,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/BrowsePage.jsx": {
+      "filePath": "frontend/src/pages/BrowsePage.jsx",
+      "contentHash": "05e04569fadebedf559bbe4fe18692c04b4608fe93fbd5432e9730210aee5e21",
+      "functions": [
+        {
+          "name": "BrowsePage",
+          "params": [],
+          "exported": true,
+          "lineCount": 366
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "../services/api",
+          "specifiers": [
+            "listingsApi"
+          ]
+        },
+        {
+          "source": "../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../components/LocationPickerModal",
+          "specifiers": [
+            "LocationPickerModal"
+          ]
+        },
+        {
+          "source": "../components/DonationMapView",
+          "specifiers": [
+            "DonationMapView"
+          ]
+        }
+      ],
+      "exports": [
+        "BrowsePage"
+      ],
+      "totalLines": 374,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/CreateListingPage.jsx": {
+      "filePath": "frontend/src/pages/CreateListingPage.jsx",
+      "contentHash": "9727c574878380d17cf7fe5eb03ebfd56b3ad6d9a503d26ca72a346d3e4c9d21",
+      "functions": [
+        {
+          "name": "CreateListingPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 258
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useNavigate",
+            "Link"
+          ]
+        },
+        {
+          "source": "../services/api",
+          "specifiers": [
+            "listingsApi"
+          ]
+        },
+        {
+          "source": "../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../components/LocationPickerModal",
+          "specifiers": [
+            "LocationPickerModal"
+          ]
+        }
+      ],
+      "exports": [
+        "CreateListingPage"
+      ],
+      "totalLines": 266,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/DonorDashboardPage.jsx": {
+      "filePath": "frontend/src/pages/DonorDashboardPage.jsx",
+      "contentHash": "0e65b60739f951817b067b00768cb5bbd5957f10c85cc6ea74aa1126651e45b1",
+      "functions": [
+        {
+          "name": "DonorDashboardPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 179
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../services/api",
+          "specifiers": [
+            "listingsApi"
+          ]
+        },
+        {
+          "source": "../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../components/LocationPickerModal",
+          "specifiers": [
+            "LocationPickerModal"
+          ]
+        }
+      ],
+      "exports": [
+        "DonorDashboardPage"
+      ],
+      "totalLines": 186,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/HomePage.jsx": {
+      "filePath": "frontend/src/pages/HomePage.jsx",
+      "contentHash": "bc7b052cceb623e912458b9acc0d97167fa7bbaeac3562687a576f9ea66cc0f6",
+      "functions": [
+        {
+          "name": "HomePage",
+          "params": [],
+          "exported": true,
+          "lineCount": 113
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Utensils",
+            "HeartHandshake",
+            "TrendingUp",
+            "ArrowRight"
+          ]
+        },
+        {
+          "source": "../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../components/FaqSection",
+          "specifiers": [
+            "FaqSection"
+          ]
+        }
+      ],
+      "exports": [
+        "HomePage"
+      ],
+      "totalLines": 121,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/ListingDetailPage.jsx": {
+      "filePath": "frontend/src/pages/ListingDetailPage.jsx",
+      "contentHash": "ac4c3a817b3f62b2e286138443c8380f9aa490e088ce551dbc6df4a797a8521f",
+      "functions": [
+        {
+          "name": "ListingDetailPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 318
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useParams",
+            "useNavigate",
+            "Link"
+          ]
+        },
+        {
+          "source": "../services/api",
+          "specifiers": [
+            "listingsApi",
+            "connectionsApi"
+          ]
+        },
+        {
+          "source": "../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "UserCheck",
+            "UserPlus",
+            "MessageSquare",
+            "AlertCircle"
+          ]
+        }
+      ],
+      "exports": [
+        "ListingDetailPage"
+      ],
+      "totalLines": 325,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/LoginPage.jsx": {
+      "filePath": "frontend/src/pages/LoginPage.jsx",
+      "contentHash": "2dcdc408391a4be1ead91ff4d9e408b0be93c401768bf2ca369282d9a456c51e",
+      "functions": [
+        {
+          "name": "LoginPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 89
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useNavigate",
+            "Link",
+            "useLocation"
+          ]
+        },
+        {
+          "source": "../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        }
+      ],
+      "exports": [
+        "LoginPage"
+      ],
+      "totalLines": 94,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/SignupPage.jsx": {
+      "filePath": "frontend/src/pages/SignupPage.jsx",
+      "contentHash": "f7c74dbf075b19f971e1e6352a5fc7e95150cea554456b9237fac4819b5fea95",
+      "functions": [
+        {
+          "name": "SignupPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 141
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useNavigate",
+            "Link"
+          ]
+        },
+        {
+          "source": "../context/AuthContext",
+          "specifiers": [
+            "useAuth"
+          ]
+        }
+      ],
+      "exports": [
+        "SignupPage"
+      ],
+      "totalLines": 146,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/services/api.js": {
+      "filePath": "frontend/src/services/api.js",
+      "contentHash": "9bcc8d527e677baa967706c2023e82d1eb6d43ceb51c0e478834cb12618149a7",
+      "functions": [
+        {
+          "name": "apiFetch",
+          "params": [
+            "endpoint"
+          ],
+          "exported": true,
+          "lineCount": 54
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "apiFetch",
+        "authApi",
+        "listingsApi",
+        "adminApi",
+        "chatApi",
+        "connectionsApi"
+      ],
+      "totalLines": 187,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/vite.config.js": {
+      "filePath": "frontend/vite.config.js",
+      "contentHash": "6e167b6a8b014ecd8fbc70fac3432f71e6b658eed40610d97dccca3e91dded64",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "main.py": {
+      "filePath": "main.py",
+      "contentHash": "5576b9b0bb57290302c3bd1342e72290dcc4f75687a5192bf70a54b2948e237a",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "migrations/README": {
+      "filePath": "migrations/README",
+      "contentHash": "31595cf53626af9ed16e15c44fa43183209cc163fbc3ebcb904b22ac436a8884",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "migrations/env.py": {
+      "filePath": "migrations/env.py",
+      "contentHash": "b4aea2438ad700fc1d06e2a6a961059c5c61470c277d20ac4c5c1023362cffa9",
+      "functions": [
+        {
+          "name": "run_migrations_offline",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "do_run_migrations",
+          "params": [
+            "connection"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "run_async_migrations",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "run_migrations_online",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "logging.config",
+          "specifiers": [
+            "fileConfig"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "pool"
+          ]
+        },
+        {
+          "source": "sqlalchemy.engine",
+          "specifiers": [
+            "Connection"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "async_engine_from_config"
+          ]
+        },
+        {
+          "source": "alembic",
+          "specifiers": [
+            "context"
+          ]
+        },
+        {
+          "source": "app.core.config",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "app.db.base",
+          "specifiers": [
+            "Base"
+          ]
+        },
+        {
+          "source": "app.models",
+          "specifiers": [
+            "app.models"
+          ]
+        }
+      ],
+      "exports": [
+        "run_migrations_offline",
+        "do_run_migrations",
+        "run_async_migrations",
+        "run_migrations_online"
+      ],
+      "totalLines": 122,
+      "hasStructuralAnalysis": true
+    },
+    "migrations/script.py.mako": {
+      "filePath": "migrations/script.py.mako",
+      "contentHash": "d38920781b4d31ae1c0a71bc09f41c2ade8feab9e5a087e3f30cb4bbf0c1c9d3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py": {
+      "filePath": "migrations/versions/bdacd13bdd41_create_users_food_listings_claims_.py",
+      "contentHash": "084000bf28575805fc80845faf4777cf4f663c53d708607328d3f6ee9e040ba0",
+      "functions": [
+        {
+          "name": "upgrade",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 221
+        },
+        {
+          "name": "downgrade",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "sa"
+          ]
+        },
+        {
+          "source": "alembic",
+          "specifiers": [
+            "op"
+          ]
+        },
+        {
+          "source": "sqlalchemy.dialects",
+          "specifiers": [
+            "postgresql"
+          ]
+        }
+      ],
+      "exports": [
+        "upgrade",
+        "downgrade"
+      ],
+      "totalLines": 283,
+      "hasStructuralAnalysis": true
+    },
+    "migrations/versions/c7e3f89012ab_add_chat_messages_table.py": {
+      "filePath": "migrations/versions/c7e3f89012ab_add_chat_messages_table.py",
+      "contentHash": "2b83166b2b5b87a8687c9da0887e86a99ef31645d58578d864faace1b06e91f6",
+      "functions": [
+        {
+          "name": "upgrade",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 48
+        },
+        {
+          "name": "downgrade",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "sa"
+          ]
+        },
+        {
+          "source": "alembic",
+          "specifiers": [
+            "op"
+          ]
+        }
+      ],
+      "exports": [
+        "upgrade",
+        "downgrade"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "migrations/versions/d8e9012345ab_add_connections_table.py": {
+      "filePath": "migrations/versions/d8e9012345ab_add_connections_table.py",
+      "contentHash": "48e41bf2eae660d1955f33dba203f0f3b2a2d2f10c4ac01900711769cbd3479e",
+      "functions": [
+        {
+          "name": "upgrade",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 62
+        },
+        {
+          "name": "downgrade",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "sa"
+          ]
+        },
+        {
+          "source": "alembic",
+          "specifiers": [
+            "op"
+          ]
+        },
+        {
+          "source": "sqlalchemy.dialects",
+          "specifiers": [
+            "postgresql"
+          ]
+        }
+      ],
+      "exports": [
+        "upgrade",
+        "downgrade"
+      ],
+      "totalLines": 102,
+      "hasStructuralAnalysis": true
+    },
+    "migrations/versions/e8a9012345ef_add_location_to_users_table.py": {
+      "filePath": "migrations/versions/e8a9012345ef_add_location_to_users_table.py",
+      "contentHash": "8c6171da0a951c2abdb7d406a7db2216c68a48dc735a0b1b4484fc632595343d",
+      "functions": [
+        {
+          "name": "upgrade",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "downgrade",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "sa"
+          ]
+        },
+        {
+          "source": "alembic",
+          "specifiers": [
+            "op"
+          ]
+        }
+      ],
+      "exports": [
+        "upgrade",
+        "downgrade"
+      ],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "pyproject.toml": {
+      "filePath": "pyproject.toml",
+      "contentHash": "fe4e3966de995b85d8419bd369ded4957b7df092b9a9af828e84f980837441b5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "pytest.ini": {
+      "filePath": "pytest.ini",
+      "contentHash": "4782b189bbbf9e68958ac61205fefd703d98be9c8a87fdd68c8e0456c79e5506",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "render.yaml": {
+      "filePath": "render.yaml",
+      "contentHash": "43fe64551b4d6a281ce343b3ed501bf67e73f35e08e082b8135469acf55f9e10",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "requirements.txt": {
+      "filePath": "requirements.txt",
+      "contentHash": "a837445bbf04d63411ebbe586d80599f20e4609dbe861fe188f9cf183259783f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 64,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/__init__.py": {
+      "filePath": "scripts/__init__.py",
+      "contentHash": "393eed89c18357a7d5b9e47e71676981159e78791e30b6a8430a8dc0a6c61b38",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/seed_admin.py": {
+      "filePath": "scripts/seed_admin.py",
+      "contentHash": "5692bb7010c69dc087b71fb38a8bfeb1cc58dd090503fc0388bf1c3a54f74a22",
+      "functions": [
+        {
+          "name": "seed_admin",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 82
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "app.core.security",
+          "specifiers": [
+            "hash_password"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "AsyncSessionLocal"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User",
+            "UserRole"
+          ]
+        }
+      ],
+      "exports": [
+        "seed_admin"
+      ],
+      "totalLines": 137,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/start.sh": {
+      "filePath": "scripts/start.sh",
+      "contentHash": "817b0f085428fc277bbbc102258a224204ed4161909e39f8cc0b8b8debe2fa10",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 56,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/stqa_labs/ieee829_test_plan.md": {
+      "filePath": "scripts/stqa_labs/ieee829_test_plan.md",
+      "contentHash": "6815718a4bf994e479eca3f5d8e5eb9b76e5ef178e2d9ef3036a9e63a9975e82",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 162,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/stqa_labs/lab1_fault_error_failure.py": {
+      "filePath": "scripts/stqa_labs/lab1_fault_error_failure.py",
+      "contentHash": "9d07a534fbbe94843eeddd5006becfb53c7612f8f0d2975a3b04dd9359a783a3",
+      "functions": [
+        {
+          "name": "faulty_divide",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "correct_divide",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "run_divide_demonstration",
+          "params": [],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "run_estimation_model",
+          "params": [
+            "kloc"
+          ],
+          "exported": true,
+          "lineCount": 57
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "faulty_divide",
+        "correct_divide",
+        "run_divide_demonstration",
+        "run_estimation_model"
+      ],
+      "totalLines": 128,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/stqa_labs/lab5_6_metrics_calculator.py": {
+      "filePath": "scripts/stqa_labs/lab5_6_metrics_calculator.py",
+      "contentHash": "255dc3695a4e78caa1b0e5d72bc2511a60a209cf6cf2232ee23447427b13d1bb",
+      "functions": [
+        {
+          "name": "compute_metrics",
+          "params": [
+            "name",
+            "kloc",
+            "defects",
+            "hours",
+            "total_tests",
+            "passed_tests"
+          ],
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "compute_metrics"
+      ],
+      "totalLines": 78,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/stqa_labs/lab8_whitebox_cyclomatic.py": {
+      "filePath": "scripts/stqa_labs/lab8_whitebox_cyclomatic.py",
+      "contentHash": "ce411e09ec5a9d80bc40a2e670c4050551101e88fef8e21674944cdf184ad2b0",
+      "functions": [
+        {
+          "name": "calculate_grade",
+          "params": [
+            "marks"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "project_haversine_distance",
+          "params": [
+            "lat1",
+            "lon1",
+            "lat2",
+            "lon2",
+            "max_radius_km"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "test_white_box_haversine",
+          "params": [],
+          "exported": true,
+          "lineCount": 61
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        }
+      ],
+      "exports": [
+        "calculate_grade",
+        "project_haversine_distance",
+        "test_white_box_haversine"
+      ],
+      "totalLines": 151,
+      "hasStructuralAnalysis": true
+    },
+    "tests/conftest.py": {
+      "filePath": "tests/conftest.py",
+      "contentHash": "8e4a809f600d6c5e3a8a79a595e9208958fd81271ec54e0031b571a285459e00",
+      "functions": [
+        {
+          "name": "setup_test_db",
+          "params": [],
+          "returnType": "AsyncGenerator[None, None]",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "db_session",
+          "params": [],
+          "returnType": "AsyncGenerator[AsyncSession, None]",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "mock_external_services",
+          "params": [],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "client",
+          "params": [],
+          "returnType": "AsyncGenerator[httpx.AsyncClient, None]",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "_create_test_user",
+          "params": [
+            "session",
+            "name",
+            "email",
+            "role",
+            "password"
+          ],
+          "returnType": "tuple[User, str, dict[str, str]]",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "donor_user",
+          "params": [
+            "db_session"
+          ],
+          "returnType": "tuple[User, str, dict[str, str]]",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "receiver_user",
+          "params": [
+            "db_session"
+          ],
+          "returnType": "tuple[User, str, dict[str, str]]",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "other_donor_user",
+          "params": [
+            "db_session"
+          ],
+          "returnType": "tuple[User, str, dict[str, str]]",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "other_receiver_user",
+          "params": [
+            "db_session"
+          ],
+          "returnType": "tuple[User, str, dict[str, str]]",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "admin_user",
+          "params": [
+            "db_session"
+          ],
+          "returnType": "tuple[User, str, dict[str, str]]",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "collections.abc",
+          "specifiers": [
+            "AsyncGenerator"
+          ]
+        },
+        {
+          "source": "unittest.mock",
+          "specifiers": [
+            "AsyncMock",
+            "patch"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "pytest_asyncio",
+          "specifiers": [
+            "pytest_asyncio"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession",
+            "async_sessionmaker",
+            "create_async_engine"
+          ]
+        },
+        {
+          "source": "sqlalchemy.pool",
+          "specifiers": [
+            "StaticPool"
+          ]
+        },
+        {
+          "source": "app.core.security",
+          "specifiers": [
+            "create_access_token",
+            "hash_password"
+          ]
+        },
+        {
+          "source": "app.db.base",
+          "specifiers": [
+            "Base"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "get_db"
+          ]
+        },
+        {
+          "source": "app.db.database",
+          "specifiers": [
+            "db_module"
+          ]
+        },
+        {
+          "source": "app.routers.listings",
+          "specifiers": [
+            "listings_module"
+          ]
+        },
+        {
+          "source": "app.core.scheduler",
+          "specifiers": [
+            "scheduler_module"
+          ]
+        },
+        {
+          "source": "app.main",
+          "specifiers": [
+            "app"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User",
+            "UserRole"
+          ]
+        }
+      ],
+      "exports": [
+        "setup_test_db",
+        "db_session",
+        "mock_external_services",
+        "client",
+        "_create_test_user",
+        "donor_user",
+        "receiver_user",
+        "other_donor_user",
+        "other_receiver_user",
+        "admin_user"
+      ],
+      "totalLines": 226,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_admin.py": {
+      "filePath": "tests/test_admin.py",
+      "contentHash": "890b90f97144065c1b55fc116d3921c0cc65253b2e7b9e3cfff2c9fc9f889802",
+      "functions": [
+        {
+          "name": "test_admin_stats_as_admin",
+          "params": [
+            "client",
+            "admin_user"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "test_admin_stats_as_donor_forbidden",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_admin_stats_unauthenticated",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_admin_dashboard_html_as_admin",
+          "params": [
+            "client",
+            "admin_user"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_admin_dashboard_html_as_receiver_forbidden",
+          "params": [
+            "client",
+            "receiver_user"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User"
+          ]
+        }
+      ],
+      "exports": [
+        "test_admin_stats_as_admin",
+        "test_admin_stats_as_donor_forbidden",
+        "test_admin_stats_unauthenticated",
+        "test_admin_dashboard_html_as_admin",
+        "test_admin_dashboard_html_as_receiver_forbidden"
+      ],
+      "totalLines": 79,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_auth.py": {
+      "filePath": "tests/test_auth.py",
+      "contentHash": "046b8a6144c1bb919274cbd064556ff21a736843b434db726e4779e274b4850e",
+      "functions": [
+        {
+          "name": "test_signup_donor_success",
+          "params": [
+            "client",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "test_signup_receiver_success",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_signup_duplicate_email",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_signup_admin_blocked",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_signup_validation_error",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_login_success",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "test_login_wrong_password",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "test_login_nonexistent_user",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_get_me_unauthenticated",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_get_me_invalid_token",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_get_me_success",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User",
+            "UserRole"
+          ]
+        }
+      ],
+      "exports": [
+        "test_signup_donor_success",
+        "test_signup_receiver_success",
+        "test_signup_duplicate_email",
+        "test_signup_admin_blocked",
+        "test_signup_validation_error",
+        "test_login_success",
+        "test_login_wrong_password",
+        "test_login_nonexistent_user",
+        "test_get_me_unauthenticated",
+        "test_get_me_invalid_token",
+        "test_get_me_success"
+      ],
+      "totalLines": 202,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_chat.py": {
+      "filePath": "tests/test_chat.py",
+      "contentHash": "6afb70c71e8a4fd7f8fef18cfcee6b4cbdfe107c3a255894a2c517ea10a109e6",
+      "functions": [
+        {
+          "name": "test_get_chat_history_empty",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_get_chat_history_with_messages",
+          "params": [
+            "client",
+            "donor_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "AsyncClient"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.models.chat_message",
+          "specifiers": [
+            "ChatMessage"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User"
+          ]
+        }
+      ],
+      "exports": [
+        "test_get_chat_history_empty",
+        "test_get_chat_history_with_messages"
+      ],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_connections.py": {
+      "filePath": "tests/test_connections.py",
+      "contentHash": "af7ede0f6ebcc3a54bd2d3fc825ebef7ec017cc83976f6e8db030fb584542c4a",
+      "functions": [
+        {
+          "name": "test_connection_workflow_success",
+          "params": [
+            "client",
+            "donor_user",
+            "receiver_user"
+          ],
+          "exported": true,
+          "lineCount": 57
+        },
+        {
+          "name": "test_claim_food_without_connection_returns_403",
+          "params": [
+            "client",
+            "donor_user",
+            "receiver_user"
+          ],
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "tests.test_listings",
+          "specifiers": [
+            "_create_sample_listing"
+          ]
+        }
+      ],
+      "exports": [
+        "test_connection_workflow_success",
+        "test_claim_food_without_connection_returns_403"
+      ],
+      "totalLines": 102,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_edge_cases.py": {
+      "filePath": "tests/test_edge_cases.py",
+      "contentHash": "a3e9d716b2e81df3885f3955c41e70437391d642e366a3e91d9ec2ff6646e0f1",
+      "functions": [
+        {
+          "name": "test_create_listing_invalid_quantity",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_create_listing_invalid_pickup_window",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "test_create_listing_invalid_coordinates",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "test_expired_token_returns_401",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_malformed_token_returns_401",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_haversine_distance_computation",
+          "params": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_expire_stale_listings_background_job",
+          "params": [
+            "db_session",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timedelta",
+            "timezone"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.core.security",
+          "specifiers": [
+            "create_access_token"
+          ]
+        },
+        {
+          "source": "app.core.utils",
+          "specifiers": [
+            "haversine",
+            "is_within_distance"
+          ]
+        },
+        {
+          "source": "app.models.food_listing",
+          "specifiers": [
+            "FoodListing",
+            "ListingStatus"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "app.routers.listings",
+          "specifiers": [
+            "expire_stale_listings"
+          ]
+        }
+      ],
+      "exports": [
+        "test_create_listing_invalid_quantity",
+        "test_create_listing_invalid_pickup_window",
+        "test_create_listing_invalid_coordinates",
+        "test_expired_token_returns_401",
+        "test_malformed_token_returns_401",
+        "test_haversine_distance_computation",
+        "test_expire_stale_listings_background_job"
+      ],
+      "totalLines": 151,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_health.py": {
+      "filePath": "tests/test_health.py",
+      "contentHash": "066466c6c547c05c02748eb8b0de672f7f1004ba1d38a726431d02bb4cc857bb",
+      "functions": [
+        {
+          "name": "test_health_check_returns_200_ok",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "AsyncClient"
+          ]
+        }
+      ],
+      "exports": [
+        "test_health_check_returns_200_ok"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_listings.py": {
+      "filePath": "tests/test_listings.py",
+      "contentHash": "c3c9255d734f8c86bc17ae8e559b322108c2b69b029aaf600a31c19adde82aaf",
+      "functions": [
+        {
+          "name": "_create_accepted_connection",
+          "params": [
+            "db",
+            "donor_id",
+            "receiver_id"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "_create_sample_listing",
+          "params": [
+            "client",
+            "donor_headers",
+            "title",
+            "food_type",
+            "quantity",
+            "quantity_unit",
+            "latitude",
+            "longitude",
+            "address"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "test_create_listing_donor_success",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_create_listing_rejected_for_receiver",
+          "params": [
+            "client",
+            "receiver_user"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_create_listing_unauthenticated",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_list_listings_public",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "test_list_listings_filter_food_type_and_status",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_list_listings_proximity_filter",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "test_get_listing_by_id_success",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_get_listing_not_found",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_claim_listing_receiver_success",
+          "params": [
+            "client",
+            "donor_user",
+            "receiver_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "test_claim_listing_prevent_double_claim",
+          "params": [
+            "client",
+            "donor_user",
+            "receiver_user",
+            "other_receiver_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "test_claim_listing_rejected_for_donor",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_update_listing_owner_donor_success",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "test_update_listing_forbidden_for_other_donor",
+          "params": [
+            "client",
+            "donor_user",
+            "other_donor_user"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "test_update_listing_forbidden_when_claimed",
+          "params": [
+            "client",
+            "donor_user",
+            "receiver_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "test_cancel_listing_soft_delete",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_cancel_listing_forbidden_for_other_donor",
+          "params": [
+            "client",
+            "donor_user",
+            "other_donor_user"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_complete_listing_by_donor",
+          "params": [
+            "client",
+            "donor_user",
+            "receiver_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "test_complete_listing_by_receiver",
+          "params": [
+            "client",
+            "donor_user",
+            "receiver_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "test_complete_listing_unauthorized_user",
+          "params": [
+            "client",
+            "donor_user",
+            "receiver_user",
+            "other_donor_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timedelta",
+            "timezone"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "select"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.models.claim",
+          "specifiers": [
+            "Claim",
+            "ClaimStatus"
+          ]
+        },
+        {
+          "source": "app.models.connection",
+          "specifiers": [
+            "Connection",
+            "ConnectionStatus"
+          ]
+        },
+        {
+          "source": "app.models.food_listing",
+          "specifiers": [
+            "FoodListing",
+            "FoodType",
+            "ListingStatus"
+          ]
+        },
+        {
+          "source": "app.models.notification",
+          "specifiers": [
+            "Notification"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User"
+          ]
+        }
+      ],
+      "exports": [
+        "_create_accepted_connection",
+        "_create_sample_listing",
+        "test_create_listing_donor_success",
+        "test_create_listing_rejected_for_receiver",
+        "test_create_listing_unauthenticated",
+        "test_list_listings_public",
+        "test_list_listings_filter_food_type_and_status",
+        "test_list_listings_proximity_filter",
+        "test_get_listing_by_id_success",
+        "test_get_listing_not_found",
+        "test_claim_listing_receiver_success",
+        "test_claim_listing_prevent_double_claim",
+        "test_claim_listing_rejected_for_donor",
+        "test_update_listing_owner_donor_success",
+        "test_update_listing_forbidden_for_other_donor",
+        "test_update_listing_forbidden_when_claimed",
+        "test_cancel_listing_soft_delete",
+        "test_cancel_listing_forbidden_for_other_donor",
+        "test_complete_listing_by_donor",
+        "test_complete_listing_by_receiver",
+        "test_complete_listing_unauthorized_user"
+      ],
+      "totalLines": 508,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_notifications.py": {
+      "filePath": "tests/test_notifications.py",
+      "contentHash": "65f4ab76f9ac737a21b874404d915d6d90ed4486aaafe96e8a03967d10c33f9f",
+      "functions": [
+        {
+          "name": "test_list_notifications_empty",
+          "params": [
+            "client",
+            "donor_user"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_list_notifications_returns_rows",
+          "params": [
+            "client",
+            "donor_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_list_notifications_unread_only",
+          "params": [
+            "client",
+            "donor_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_mark_notification_read_success",
+          "params": [
+            "client",
+            "donor_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_mark_notification_read_other_user_404",
+          "params": [
+            "client",
+            "donor_user",
+            "receiver_user",
+            "db_session"
+          ],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "sqlalchemy.ext.asyncio",
+          "specifiers": [
+            "AsyncSession"
+          ]
+        },
+        {
+          "source": "app.core.notification_service",
+          "specifiers": [
+            "create_notification"
+          ]
+        },
+        {
+          "source": "app.models.user",
+          "specifiers": [
+            "User"
+          ]
+        }
+      ],
+      "exports": [
+        "test_list_notifications_empty",
+        "test_list_notifications_returns_rows",
+        "test_list_notifications_unread_only",
+        "test_mark_notification_read_success",
+        "test_mark_notification_read_other_user_404"
+      ],
+      "totalLines": 102,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

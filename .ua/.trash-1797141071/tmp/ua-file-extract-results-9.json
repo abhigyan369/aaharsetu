@@ -1,0 +1,655 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 6
+    }
+  },
+  "results": [
+    {
+      "path": "docs/stqa/BLACK_BOX_TEST_DESIGN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 182,
+      "nonEmptyLines": 146,
+      "sections": [
+        {
+          "heading": "Black-Box Test Design Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Equivalence Partitioning, Boundary Value Analysis, Decision Tables & Verification Checklist",
+          "level": 2,
+          "line": 2
+        },
+        {
+          "heading": "1. Verification Checklist vs. Validation Test Cases (Lab 2)",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "A. Static Verification Checklist (Reviews & Walkthroughs)",
+          "level": 3,
+          "line": 12
+        },
+        {
+          "heading": "B. Validation Test Cases for Login Flow (Lab 2 & Lab 9)",
+          "level": 3,
+          "line": 26
+        },
+        {
+          "heading": "2. Equivalence Partitioning (EP) & Boundary Value Analysis (BVA) (Lab 3 & Lab 8)",
+          "level": 2,
+          "line": 41
+        },
+        {
+          "heading": "A. Syllabus Exercise: Age Field (18 – 60 Years) for Web Application",
+          "level": 3,
+          "line": 43
+        },
+        {
+          "heading": "Equivalence Partitioning (EP):",
+          "level": 4,
+          "line": 46
+        },
+        {
+          "heading": "Boundary Value Analysis (BVA):",
+          "level": 4,
+          "line": 52
+        },
+        {
+          "heading": "B. Project EP & BVA Specification: Food Quantity Field",
+          "level": 3,
+          "line": 71
+        },
+        {
+          "heading": "C. Project EP & BVA Specification: Geographic Latitude Coordinates",
+          "level": 3,
+          "line": 85
+        },
+        {
+          "heading": "D. Project EP & BVA Specification: User Password Length",
+          "level": 3,
+          "line": 98
+        },
+        {
+          "heading": "3. Black-Box Transaction Testing & Decision Tables (Lab 4)",
+          "level": 2,
+          "line": 111
+        },
+        {
+          "heading": "A. Syllabus Exercise: ATM Cash Withdrawal (Decision Table & Black-Box Test)",
+          "level": 3,
+          "line": 113
+        },
+        {
+          "heading": "B. Project Mapping: Food Listing Claim Transaction (Decision Table)",
+          "level": 3,
+          "line": 128
+        },
+        {
+          "heading": "4. State Transition Testing (Food Listing Lifecycle)",
+          "level": 2,
+          "line": 150
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 16
+      }
+    },
+    {
+      "path": "docs/stqa/DEFECT_REPORTING_AND_METRICS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 203,
+      "nonEmptyLines": 165,
+      "sections": [
+        {
+          "heading": "Defect Reporting, Tracking, Integration & ST&QA Metrics",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Defect Life Cycle, Bug Reports, Top-Down Integration, and Quality Formulas",
+          "level": 2,
+          "line": 2
+        },
+        {
+          "heading": "1. Defect Life Cycle (Bug Life Cycle) Architecture (Lab 3)",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Defect Life Cycle State Transition Table",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "2. Formal Defect Report Log (Lab 3 & 5)",
+          "level": 2,
+          "line": 48
+        },
+        {
+          "heading": "Defect Report 1: Race Condition in Concurrent Food Claiming",
+          "level": 3,
+          "line": 51
+        },
+        {
+          "heading": "Defect Report 2: Negative and Zero Food Quantity Accepted",
+          "level": 3,
+          "line": 71
+        },
+        {
+          "heading": "Defect Report 3: Pickup Window End Before Start Allowed",
+          "level": 3,
+          "line": 88
+        },
+        {
+          "heading": "3. Top-Down Integration Testing Architecture (Lab 5)",
+          "level": 2,
+          "line": 100
+        },
+        {
+          "heading": "A. Drivers and Stubs in Our Framework",
+          "level": 3,
+          "line": 120
+        },
+        {
+          "heading": "B. Verification of Top-Down Order",
+          "level": 3,
+          "line": 127
+        },
+        {
+          "heading": "4. ST&QA Metrics & Quality Formulas (Lab 5 & 6)",
+          "level": 2,
+          "line": 136
+        },
+        {
+          "heading": "A. Formal Mathematical Formulas",
+          "level": 3,
+          "line": 138
+        },
+        {
+          "heading": "B. Solution to Syllabus Problem (Lab 6)",
+          "level": 3,
+          "line": 159
+        },
+        {
+          "heading": "C. Metrics Applied to Food Waste Redistribution Platform (Our Mini Project)",
+          "level": 3,
+          "line": 178
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 15
+      }
+    },
+    {
+      "path": "docs/stqa/FINAL_TEST_SUMMARY_REPORT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 89,
+      "nonEmptyLines": 68,
+      "sections": [
+        {
+          "heading": "IEEE 829 Final Test Summary Report",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Project: Food Waste Redistribution Platform",
+          "level": 2,
+          "line": 2
+        },
+        {
+          "heading": "1. Summary of Evaluation",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "2. Variances from Plan",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "3. Comprehensive Test Results by Module",
+          "level": 2,
+          "line": 35
+        },
+        {
+          "heading": "4. Defect Tracking Summary",
+          "level": 2,
+          "line": 51
+        },
+        {
+          "heading": "5. Software Quality Metrics Review",
+          "level": 2,
+          "line": 64
+        },
+        {
+          "heading": "A. Size & Effort",
+          "level": 3,
+          "line": 66
+        },
+        {
+          "heading": "B. Defect Metrics",
+          "level": 3,
+          "line": 71
+        },
+        {
+          "heading": "6. Recommendations & Final Sign-Off",
+          "level": 2,
+          "line": 81
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "docs/stqa/IEEE_829_TEST_PLAN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 161,
+      "nonEmptyLines": 125,
+      "sections": [
+        {
+          "heading": "IEEE 829 Master Test Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Project: Food Waste Redistribution Platform",
+          "level": 2,
+          "line": 2
+        },
+        {
+          "heading": "1. Test Plan Identifier",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "2. References",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "3. Introduction",
+          "level": 2,
+          "line": 28
+        },
+        {
+          "heading": "4. Test Items",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "5. Software Risk Issues",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "6. Features to be Tested",
+          "level": 2,
+          "line": 66
+        },
+        {
+          "heading": "7. Features Not to be Tested",
+          "level": 2,
+          "line": 80
+        },
+        {
+          "heading": "8. Approach (Testing Strategy)",
+          "level": 2,
+          "line": 87
+        },
+        {
+          "heading": "9. Item Pass / Fail Criteria",
+          "level": 2,
+          "line": 102
+        },
+        {
+          "heading": "10. Suspension and Resumption Criteria",
+          "level": 2,
+          "line": 110
+        },
+        {
+          "heading": "11. Test Deliverables",
+          "level": 2,
+          "line": 116
+        },
+        {
+          "heading": "12. Testing Tasks & Schedule",
+          "level": 2,
+          "line": 126
+        },
+        {
+          "heading": "13. Environmental Needs",
+          "level": 2,
+          "line": 139
+        },
+        {
+          "heading": "14. Responsibilities",
+          "level": 2,
+          "line": 146
+        },
+        {
+          "heading": "15. Approvals",
+          "level": 2,
+          "line": 157
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 17
+      }
+    },
+    {
+      "path": "docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 310,
+      "nonEmptyLines": 249,
+      "sections": [
+        {
+          "heading": "ST&QA Project Presentation & Viva Defense Guide",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Food Waste Redistribution Platform — Complete Study & Presentation Master Document",
+          "level": 2,
+          "line": 2
+        },
+        {
+          "heading": "📑 TABLE OF CONTENTS",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "1. Executive Summary for Presenters",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "Key Numbers to Remember for Viva:",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "2. Slide-by-Slide Presentation Script (12 Slides)",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Slide 1: Title & Team Introduction",
+          "level": 3,
+          "line": 36
+        },
+        {
+          "heading": "Slide 2: Problem Statement & Application Architecture",
+          "level": 3,
+          "line": 44
+        },
+        {
+          "heading": "Slide 3: ST&QA Testing Strategy & IEEE-829 Test Plan",
+          "level": 3,
+          "line": 54
+        },
+        {
+          "heading": "Slide 4: Verification vs. Validation (Lab 2)",
+          "level": 3,
+          "line": 64
+        },
+        {
+          "heading": "Slide 5: Black-Box Test Design — EP & BVA (Labs 3 & 4)",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "Slide 6: Transactional Testing & Decision Tables (Lab 4)",
+          "level": 3,
+          "line": 87
+        },
+        {
+          "heading": "Slide 7: Concurrency & Race Condition Elimination",
+          "level": 3,
+          "line": 98
+        },
+        {
+          "heading": "Slide 8: White-Box Testing & Cyclomatic Complexity (Labs 4 & 8)",
+          "level": 3,
+          "line": 109
+        },
+        {
+          "heading": "Slide 9: Top-Down Integration Architecture (Lab 5)",
+          "level": 3,
+          "line": 122
+        },
+        {
+          "heading": "Slide 10: Defect Life Cycle & Bug Tracking Log (Labs 3 & 5)",
+          "level": 3,
+          "line": 135
+        },
+        {
+          "heading": "Slide 11: ST&QA Quality Metrics & Formulas (Labs 5 & 6)",
+          "level": 3,
+          "line": 145
+        },
+        {
+          "heading": "Slide 12: Conclusion & Demonstration Invitation",
+          "level": 3,
+          "line": 159
+        },
+        {
+          "heading": "3. Step-by-Step Live Test Demonstration Guide",
+          "level": 2,
+          "line": 169
+        },
+        {
+          "heading": "Step 1: Run the Lab 1 Fault-Error-Failure Demonstration",
+          "level": 3,
+          "line": 173
+        },
+        {
+          "heading": "Step 2: Run the Lab 8 White-Box & Cyclomatic Complexity Test",
+          "level": 3,
+          "line": 184
+        },
+        {
+          "heading": "Step 3: Run the Lab 5 & 6 Metrics Calculator",
+          "level": 3,
+          "line": 193
+        },
+        {
+          "heading": "Step 4: Run the Core Automated Test Suite (Pytest)",
+          "level": 3,
+          "line": 202
+        },
+        {
+          "heading": "4. Syllabus Cross-Reference Cheat Sheet (Labs 1–10)",
+          "level": 2,
+          "line": 223
+        },
+        {
+          "heading": "5. Frequently Asked Viva Questions & High-Scoring Answers",
+          "level": 2,
+          "line": 243
+        },
+        {
+          "heading": "Q1: What is the difference between an Error, a Fault, and a Failure?",
+          "level": 3,
+          "line": 245
+        },
+        {
+          "heading": "Q2: What is the difference between Verification and Validation?",
+          "level": 3,
+          "line": 254
+        },
+        {
+          "heading": "Q3: How did you compute Cyclomatic Complexity, and why is it important?",
+          "level": 3,
+          "line": 261
+        },
+        {
+          "heading": "Q4: How does your test harness implement Top-Down Integration Testing?",
+          "level": 3,
+          "line": 270
+        },
+        {
+          "heading": "Q5: How did you test for race conditions in food claiming?",
+          "level": 3,
+          "line": 283
+        },
+        {
+          "heading": "Q6: What is Defect Density, and what is your project's Defect Density?",
+          "level": 3,
+          "line": 292
+        },
+        {
+          "heading": "Q7: Explain your Boundary Value Analysis on the Food Quantity and Coordinates fields.",
+          "level": 3,
+          "line": 302
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 32
+      }
+    },
+    {
+      "path": "docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 209,
+      "nonEmptyLines": 172,
+      "sections": [
+        {
+          "heading": "White-Box Testing & Coverage Analysis Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Control Flow Graphs, Cyclomatic Complexity & Basis Path Coverage",
+          "level": 2,
+          "line": 2
+        },
+        {
+          "heading": "1. White-Box Fundamentals & Formulas",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "A. Mathematical Formulas for Cyclomatic Complexity $V(G)$",
+          "level": 3,
+          "line": 14
+        },
+        {
+          "heading": "2. Syllabus Exercise: White-Box Analysis on Grade Calculation (Lab 8)",
+          "level": 2,
+          "line": 35
+        },
+        {
+          "heading": "A. Source Code Under Test",
+          "level": 3,
+          "line": 37
+        },
+        {
+          "heading": "B. Control Flow Graph (CFG) Construction",
+          "level": 3,
+          "line": 56
+        },
+        {
+          "heading": "C. Complexity Calculation",
+          "level": 3,
+          "line": 81
+        },
+        {
+          "heading": "D. Basis Path Test Suite",
+          "level": 3,
+          "line": 87
+        },
+        {
+          "heading": "3. Project White-Box Analysis: Spatial Haversine Distance (`app/core/utils.py`)",
+          "level": 2,
+          "line": 100
+        },
+        {
+          "heading": "A. Core Mathematical Algorithm",
+          "level": 3,
+          "line": 102
+        },
+        {
+          "heading": "B. Control Flow Graph (CFG) for Haversine Distance",
+          "level": 3,
+          "line": 144
+        },
+        {
+          "heading": "C. Complexity Metric Calculations",
+          "level": 3,
+          "line": 172
+        },
+        {
+          "heading": "D. Basis Path Test Suite for Haversine Calculation",
+          "level": 3,
+          "line": 182
+        },
+        {
+          "heading": "4. Statement & Branch Coverage Verification",
+          "level": 2,
+          "line": 193
+        },
+        {
+          "heading": "A. Statement Coverage",
+          "level": 3,
+          "line": 195
+        },
+        {
+          "heading": "B. Branch (Decision) Coverage",
+          "level": 3,
+          "line": 200
+        },
+        {
+          "heading": "C. Overall Project Code Coverage Summary",
+          "level": 3,
+          "line": 204
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 18
+      }
+    }
+  ]
+}

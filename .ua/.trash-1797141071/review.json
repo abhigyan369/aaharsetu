@@ -1,0 +1,46 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'service:.dockerignore' has no edges (orphan)",
+    "Node 'document:requirements.txt' has no edges (orphan)",
+    "Node 'file:.python-version' has no edges (orphan)",
+    "Node 'file:app/__init__.py' has no edges (orphan)",
+    "Node 'file:app/core/__init__.py' has no edges (orphan)",
+    "Node 'file:app/db/__init__.py' has no edges (orphan)",
+    "Node 'file:app/static/css/main.css' has no edges (orphan)",
+    "Node 'file:app/templates/errors/404.html' has no edges (orphan)",
+    "Node 'file:migrations/README' has no edges (orphan)",
+    "Node 'file:migrations/script.py.mako' has no edges (orphan)",
+    "Node 'file:scripts/__init__.py' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 331,
+    "totalEdges": 808,
+    "totalLayers": 9,
+    "tourSteps": 11,
+    "nodeTypes": {
+      "file": 99,
+      "function": 167,
+      "class": 41,
+      "service": 6,
+      "pipeline": 1,
+      "config": 6,
+      "document": 11
+    },
+    "edgeTypes": {
+      "imports": 172,
+      "contains": 231,
+      "exports": 208,
+      "calls": 104,
+      "inherits": 11,
+      "tested_by": 15,
+      "depends_on": 37,
+      "deploys": 3,
+      "configures": 7,
+      "triggers": 2,
+      "documents": 10,
+      "routes": 1,
+      "migrates": 7
+    }
+  }
+}

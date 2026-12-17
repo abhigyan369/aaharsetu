@@ -1,0 +1,120 @@
+{
+  "nodes": [
+    {
+      "id": "file:app/templates/base.html",
+      "type": "file",
+      "name": "base.html",
+      "filePath": "app/templates/base.html",
+      "summary": "Provides the legacy Jinja layout, navigation, shared styles, template blocks, and a helper exposing the server-provided access token to JavaScript API requests.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/templates/browse.html",
+      "type": "file",
+      "name": "browse.html",
+      "filePath": "app/templates/browse.html",
+      "summary": "Renders legacy food browsing with filters and listing cards, with JavaScript posting receiver claims to the listings API.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "app/templates/index.html",
+      "summary": "Renders the legacy landing page with donor/receiver signup calls to action and an explanation of food redistribution.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:app/templates/listing_detail.html",
+      "type": "file",
+      "name": "listing_detail.html",
+      "filePath": "app/templates/listing_detail.html",
+      "summary": "Renders a legacy listing detail page with role/status-dependent actions for claiming, editing, cancelling, and completing pickup through API requests.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:app/templates/notifications.html",
+      "type": "file",
+      "name": "notifications.html",
+      "filePath": "app/templates/notifications.html",
+      "summary": "Displays a user notification inbox and read-state actions using the shared legacy layout.",
+      "tags": [
+        "template",
+        "jinja2",
+        "interface"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:app/templates/browse.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/index.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/listing_detail.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/notifications.html",
+      "target": "file:app/templates/base.html",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/browse.html",
+      "target": "file:app/routers/listings.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/listing_detail.html",
+      "target": "file:app/routers/listings.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:app/templates/notifications.html",
+      "target": "file:app/routers/notifications.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

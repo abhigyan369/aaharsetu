@@ -224,6 +224,22 @@ docker compose down -v
 
 ---
 
+## 🧪 ST&QA (Software Testing & Quality Assurance) Academic Deliverables
+
+This repository strictly implements all practical components of the **ST&QA Academic Syllabus (Labs 1–10)**:
+
+| Document / Script | Description | Syllabus Topic |
+| :--- | :--- | :---: |
+| [PRESENTATION_AND_VIVA_GUIDE.md](file:///Users/abhigyankumar/food_waste_redistribution/docs/stqa/PRESENTATION_AND_VIVA_GUIDE.md) | **Master study guide, 12-slide script, demo instructions & viva Q&A** | **Evaluation & Presentation** |
+| [IEEE_829_TEST_PLAN.md](file:///Users/abhigyankumar/food_waste_redistribution/docs/stqa/IEEE_829_TEST_PLAN.md) | Formal 15-section IEEE 829 Master Test Plan | **Lab 2 & 7** |
+| [BLACK_BOX_TEST_DESIGN.md](file:///Users/abhigyankumar/food_waste_redistribution/docs/stqa/BLACK_BOX_TEST_DESIGN.md) | Verification Checklist, Validation Test Matrix, EP & BVA, ATM/Claim Decision Tables | **Lab 2, 3, 4, 8** |
+| [WHITE_BOX_AND_COVERAGE_ANALYSIS.md](file:///Users/abhigyankumar/food_waste_redistribution/docs/stqa/WHITE_BOX_AND_COVERAGE_ANALYSIS.md) | Control Flow Graphs (CFG), Cyclomatic Complexity $V(G)$, Basis Path Coverage | **Lab 4 & 8** |
+| [DEFECT_REPORTING_AND_METRICS.md](file:///Users/abhigyankumar/food_waste_redistribution/docs/stqa/DEFECT_REPORTING_AND_METRICS.md) | Defect Life Cycle table, IEEE 1044 Bug Reports, Top-Down Integration, Defect Density & Productivity | **Lab 3, 5, 6** |
+| [FINAL_TEST_SUMMARY_REPORT.md](file:///Users/abhigyankumar/food_waste_redistribution/docs/stqa/FINAL_TEST_SUMMARY_REPORT.md) | IEEE 829 Final Test Summary Report & Sign-off | **Lab 9 & 10** |
+| `scripts/stqa_labs/` | Executable lab verification scripts (Fault/Error/Failure, COCOMO Estimation, Metrics, White-box CFG) | **Labs 1, 5, 6, 8** |
+
+---
+
 ## 🤝 Contributing
 
 This is a portfolio/learning project. Feel free to fork it and build your own version!

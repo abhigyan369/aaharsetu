@@ -1,0 +1,165 @@
+{
+  "tour": [
+    {
+      "order": 1,
+      "title": "Start With One Donation",
+      "description": "AaharSetu connects surplus-food donors with receivers who can collect the food. Read the README for the project purpose and setup, then keep one donation in mind: publish, discover, connect, claim, and confirm pickup. Some README frontend and authentication descriptions reflect an earlier version, so the following source-based stops explain the current implementation.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "See Both Application Halves",
+      "description": "Now find the assembly points: app.main:app creates FastAPI, while App.jsx maps browser URLs to React pages and shared components. The API client connects the two halves by attaching the saved access token and calling feature endpoints. FastAPI registers both /api and direct feature routes, retains Jinja pages under /pages, and can serve a built React interface.",
+      "nodeIds": [
+        "file:app/main.py",
+        "file:frontend/src/App.jsx",
+        "file:frontend/src/services/api.js"
+      ],
+      "languageLesson": "React components compose the visible interface; the router selects a page from the browser path. FastAPI include_router composes backend endpoints independently, so browser routes and JSON API routes are related but separate concerns."
+    },
+    {
+      "order": 3,
+      "title": "Learn The Stored Vocabulary",
+      "description": "The most widely referenced model is User, which gives each account a donor, receiver, or admin role. FoodListing represents the donation offer, Claim records a receiver reservation, and Connection records the donor\u2013receiver relationship required before a claim. The async session factory gives requests and jobs access to these persisted records; an offer and its reservation remain separate rows with separate status enums.",
+      "nodeIds": [
+        "file:app/models/user.py",
+        "file:app/models/food_listing.py",
+        "file:app/models/claim.py",
+        "file:app/models/connection.py",
+        "file:app/db/database.py"
+      ],
+      "languageLesson": "SQLAlchemy Mapped fields and foreign keys describe stored records and their relationships. An async session is a unit of database work; await lets other tasks run while database I/O is pending, and a commit makes the transaction durable."
+    },
+    {
+      "order": 4,
+      "title": "Trace Identity And Permissions",
+      "description": "With users and roles established, follow how React restores a saved access token and fetches the current profile. On the backend, get_current_user verifies a Bearer token or cookie and loads the live user, while require_role builds reusable donor, receiver, and admin checks. Client route guards guide navigation; backend dependencies and ownership checks decide whether each operation is allowed.",
+      "nodeIds": [
+        "file:frontend/src/context/AuthContext.jsx",
+        "file:app/core/dependencies.py"
+      ],
+      "languageLesson": "React context shares authentication state without passing it through every component. FastAPI Depends resolves prerequisites before calling an endpoint, and require_role uses a closure to capture the permitted roles."
+    },
+    {
+      "order": 5,
+      "title": "Publish Food And Images",
+      "description": "An authenticated donor fills in food details, expiry, and pickup location in CreateListingPage. The form sends multipart FormData so an optional image can travel with the text fields; the backend creates the listing as available and uses the authenticated donor identity. The Cloudinary helper validates image type and size, uploads through a thread executor, and provides a placeholder when no image is supplied.",
+      "nodeIds": [
+        "file:frontend/src/pages/CreateListingPage.jsx",
+        "file:app/core/cloudinary_service.py"
+      ],
+      "languageLesson": "FormData supports a multipart request containing text fields and binary file data. The API client leaves its Content-Type boundary to the browser; synchronous image-upload work is moved off the async event loop."
+    },
+    {
+      "order": 6,
+      "title": "Discover Nearby Donations",
+      "description": "Once listings exist, BrowsePage combines category and status filters with a receiver location and grid/map views. It supplies a 10 km radius initially, while the backend calculates Haversine geographic distance and applies a radius only when the request includes one. Changing location or filters fetches another listing page, and signed-in users can save their chosen location to their profile.",
+      "nodeIds": [
+        "file:frontend/src/pages/BrowsePage.jsx"
+      ],
+      "languageLesson": "useEffect reruns the listing request when filter or coordinate state changes. Geographic distance is computed from coordinates; it does not represent road travel time or an AI matching score."
+    },
+    {
+      "order": 7,
+      "title": "Connect Claim And Complete",
+      "description": "Before reserving food, a donor and receiver establish an accepted connection; reciprocal requests can also accept an existing invitation. Then claim_listing locks the donation row, checks the relationship, expiry, and availability, creates a pending Claim, and changes the listing from available to claimed in one transaction. The listing donor or claiming receiver can confirm collection, moving the claim to completed and the listing to picked_up.",
+      "nodeIds": [
+        "file:app/routers/connections.py",
+        "file:app/routers/listings.py"
+      ],
+      "languageLesson": "SELECT FOR UPDATE holds a PostgreSQL row lock until transaction completion, serializing competing claims on that row. Application status checks run inside that protected transaction; SQLite tests do not prove PostgreSQL concurrency behavior."
+    },
+    {
+      "order": 8,
+      "title": "Follow Notifications And Expiry",
+      "description": "The donation workflow also creates stored notifications, and the caller decides when to commit the notification helper\u2019s flushed row. A claim commits before its separate notification transaction, while email delivery is queued as a FastAPI background task after a successful response. Scheduled jobs expire available past-due food every minute and check for one-hour expiry warnings every 15 minutes, using listing-specific markers to avoid repeat warnings.",
+      "nodeIds": [
+        "file:app/core/notification_service.py",
+        "file:app/core/scheduler.py"
+      ],
+      "languageLesson": "flush sends pending ORM changes within the current transaction; commit completes that transaction. Timed jobs open their own async sessions because they run without a request-scoped database dependency, and in-process background work is not a durable task queue."
+    },
+    {
+      "order": 9,
+      "title": "Understand Live Pickup Chat",
+      "description": "Building on identity and donor\u2013receiver connections, the chat widget loads channel history with REST and exchanges new messages over a JWT-authenticated WebSocket. The server persists messages but tracks active sockets inside one process, and private channel names select live recipients. Current history reads and channel writes do not enforce participant membership, so the direct-message interface should not be treated as complete privacy protection.",
+      "nodeIds": [
+        "file:frontend/src/components/Chat/UnifiedChatWidget.jsx",
+        "file:app/routers/chat.py"
+      ],
+      "languageLesson": "An effect owns the browser WebSocket lifecycle and cleans it up when authentication changes or the component unmounts. Persistent history and process-local socket delivery are separate mechanisms; additional workers need shared delivery coordination."
+    },
+    {
+      "order": 10,
+      "title": "Read Behavior Through Tests",
+      "description": "Now compare the workflow with executable examples in the listing tests: creation, discovery, claims, ownership restrictions, cancellation, and pickup completion. conftest.py creates fresh in-memory SQLite tables, replaces request/job database sessions, mocks external services, and supplies role-specific users. These tests explain expected API behavior, while the successive duplicate-claim test and mocked integrations leave real PostgreSQL concurrency and external-service behavior outside their proof.",
+      "nodeIds": [
+        "file:tests/conftest.py",
+        "file:tests/test_listings.py"
+      ],
+      "languageLesson": "Pytest fixtures supply repeatable dependencies to tests, and FastAPI dependency_overrides swaps the production database provider for a test provider. Async HTTP tests can exercise endpoint behavior without starting a network server."
+    },
+    {
+      "order": 11,
+      "title": "Package Test And Deploy",
+      "description": "Finally, the Dockerfile builds React assets and a Python virtual environment in separate stages, then copies them into a non-root runtime that uses the startup script. That startup path waits for the database, applies Alembic migrations, optionally seeds an admin, and starts Uvicorn. GitHub Actions runs the SQLite test suite for pushes and pull requests, then calls the configured Render deployment hook after successful main/master pushes.",
+      "nodeIds": [
+        "service:Dockerfile",
+        "pipeline:.github/workflows/tests.yml"
+      ],
+      "languageLesson": "Multi-stage Docker builds separate build tools from the final runtime files. A CI job can depend on a prior test job; this workflow keeps deployment conditional on both test success and the branch/event trigger."
+    }
+  ],
+  "detailedFiles": [
+    {
+      "filePath": "app/core/cloudinary_service.py",
+      "tourOrder": 5
+    },
+    {
+      "filePath": "frontend/src/pages/BrowsePage.jsx",
+      "tourOrder": 6
+    },
+    {
+      "filePath": "app/routers/connections.py",
+      "tourOrder": 7
+    },
+    {
+      "filePath": "app/routers/listings.py",
+      "tourOrder": 7
+    },
+    {
+      "filePath": "app/core/notification_service.py",
+      "tourOrder": 8
+    },
+    {
+      "filePath": "app/core/scheduler.py",
+      "tourOrder": 8
+    },
+    {
+      "filePath": "frontend/src/components/Chat/UnifiedChatWidget.jsx",
+      "tourOrder": 9
+    },
+    {
+      "filePath": "app/routers/chat.py",
+      "tourOrder": 9
+    },
+    {
+      "filePath": "tests/conftest.py",
+      "tourOrder": 10
+    },
+    {
+      "filePath": "tests/test_listings.py",
+      "tourOrder": 10
+    },
+    {
+      "filePath": "Dockerfile",
+      "tourOrder": 11
+    },
+    {
+      "filePath": ".github/workflows/tests.yml",
+      "tourOrder": 11
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "historyId": "53c0bc59-e92a-48c8-b8d5-c5ff6151b747",
+  "currentRevision": "bfa17008-9ea2-40c9-b5ac-1da2bfe1a944",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "CLAUDE.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "assets/fonts/Inter-400.woff2": {
+      "hash": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/89/8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    "assets/fonts/Inter-700.woff2": {
+      "hash": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/6f/6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+    },
+    "assets/music/audio-data.json": {
+      "hash": "160f59b4683caf8c94796a73015aa0f0e683986dd6b9951de41709b60e13da1a",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/16/160f59b4683caf8c94796a73015aa0f0e683986dd6b9951de41709b60e13da1a"
+    },
+    "assets/sfx/click.ogg": {
+      "hash": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/2f/2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292"
+    },
+    "assets/sfx/reveal.ogg": {
+      "hash": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/76/7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf"
+    },
+    "assets/sfx/success.ogg": {
+      "hash": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/55/5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+    },
+    "assets/ui/browse.png": {
+      "hash": "5d374b0336a5d426084e793258b282cb55af37d9f7ff8a8618387b0f6782d53b",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/5d/5d374b0336a5d426084e793258b282cb55af37d9f7ff8a8618387b0f6782d53b"
+    },
+    "assets/ui/capture-manifest.json": {
+      "hash": "f431ea40f9be889b882fa54ba40fd4b0c0ccf6e7c36fe5ee814c884e0600028d",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/f4/f431ea40f9be889b882fa54ba40fd4b0c0ccf6e7c36fe5ee814c884e0600028d"
+    },
+    "assets/ui/claimed.png": {
+      "hash": "d195b1bc02f94a67ce62d44ce13a32d8981923cd64d2601c7cbdac2dd7529a69",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/d1/d195b1bc02f94a67ce62d44ce13a32d8981923cd64d2601c7cbdac2dd7529a69"
+    },
+    "assets/ui/detail.png": {
+      "hash": "2a7654e4b0ca21ade56b5e5240df5724a21bdbb18379a0a5244de7c9b43cea62",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/2a/2a7654e4b0ca21ade56b5e5240df5724a21bdbb18379a0a5244de7c9b43cea62"
+    },
+    "assets/ui/donate-empty.png": {
+      "hash": "cf0466cc6a65cf450f08f15908748c8438a7cb913b72c3f2629a2282fd2e225c",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/cf/cf0466cc6a65cf450f08f15908748c8438a7cb913b72c3f2629a2282fd2e225c"
+    },
+    "assets/ui/donate-filled.png": {
+      "hash": "a1e322c6213736d533f354a028b2c998917f03d39962e649a8d670c57017eb07",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/a1/a1e322c6213736d533f354a028b2c998917f03d39962e649a8d670c57017eb07"
+    },
+    "assets/ui/home.png": {
+      "hash": "9abdcacefa1a5c201b34f32f57e628d0b1e0ff23eed11c236bccc58221069c2b",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/9a/9abdcacefa1a5c201b34f32f57e628d0b1e0ff23eed11c236bccc58221069c2b"
+    },
+    "assets/ui/sprout.svg": {
+      "hash": "c00cf44756a72387b2333b128b01beb4b851e436dc417863cfddbf2b9b2363c8",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/c0/c00cf44756a72387b2333b128b01beb4b851e436dc417863cfddbf2b9b2363c8"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "compositions/discover.html": {
+      "hash": "b929dac7412329a784f8f4c1f6011e784a3a01fc2cc68a2b98c27f09d8a1a134",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/b9/b929dac7412329a784f8f4c1f6011e784a3a01fc2cc68a2b98c27f09d8a1a134"
+    },
+    "compositions/donate.html": {
+      "hash": "502348a262ccd32d890e509f18d1a1de952626266eff748b65d59b54082c443f",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/50/502348a262ccd32d890e509f18d1a1de952626266eff748b65d59b54082c443f"
+    },
+    "compositions/hook.html": {
+      "hash": "53c505adc651063ce3d1fe816d768bb36f0c7006cfbf5faccfd0a555a576a9da",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/53/53c505adc651063ce3d1fe816d768bb36f0c7006cfbf5faccfd0a555a576a9da"
+    },
+    "compositions/outro.html": {
+      "hash": "2978ad028a6feb424d93be0b4c88374d8cf2f5c4b85924d34127df04beeb7473",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/29/2978ad028a6feb424d93be0b4c88374d8cf2f5c4b85924d34127df04beeb7473"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "855f13b5072dcd87981fd023ec76d236f3294e540c604f1f13d530170adf744a",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/85/855f13b5072dcd87981fd023ec76d236f3294e540c604f1f13d530170adf744a"
+    },
+    "meta.json": {
+      "hash": "17a3a19bfe396aaf10997aab67a7161517e8be5d86800afea48335d09b3d1a67",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/17/17a3a19bfe396aaf10997aab67a7161517e8be5d86800afea48335d09b3d1a67"
+    },
+    "package.json": {
+      "hash": "a2f2d248fc4b78a73d17ed8e38ac3bffa0723496b51b65cb8510241f13ac3ae9",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/a2/a2f2d248fc4b78a73d17ed8e38ac3bffa0723496b51b65cb8510241f13ac3ae9"
+    },
+    "assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3": {
+      "hash": "5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1",
+      "content": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/58/5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1"
+    }
+  },
+  "revisions": {
+    "54d8e673-705e-49e8-a53d-26b17d4c5dfe": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796294310454,
+      "endedAt": 1796294310457,
+      "files": {
+        "compositions/discover.html": {
+          "before": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/0a/0a95d3497cd2c40f85d2a6a47cc4057f34d5d24b7cbdf64d9b4a1793b5165da2",
+          "after": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/c0/c0e83bb54972734b1224c49a6cd8de48747dca460bc612691ed123e815249410"
+        },
+        "compositions/donate.html": {
+          "before": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/f9/f9407f7454298756ff18624a400716cab5f270b3f3e1d89847dd4308ad3bbc5e",
+          "after": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/50/502348a262ccd32d890e509f18d1a1de952626266eff748b65d59b54082c443f"
+        },
+        "compositions/hook.html": {
+          "before": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/8a/8ac3a62b335bb7e9035360e778d8ab5bf9d02d69938a5b8b3b6753f02f5a8470",
+          "after": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/53/53c505adc651063ce3d1fe816d768bb36f0c7006cfbf5faccfd0a555a576a9da"
+        },
+        "compositions/outro.html": {
+          "before": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/6e/6e8dc30de546facb51abde9677ecd8e00e632de05f0dfa5cb805f13af15a9dfc",
+          "after": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/29/2978ad028a6feb424d93be0b4c88374d8cf2f5c4b85924d34127df04beeb7473"
+        },
+        "index.html": {
+          "before": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/d5/d5c6da661b035a3f17b4fc7b300be4cea43169bda1f5a4d4a0ec354a0f7d4d84",
+          "after": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/85/855f13b5072dcd87981fd023ec76d236f3294e540c604f1f13d530170adf744a"
+        }
+      }
+    },
+    "0eb952d0-936a-4e28-891e-c8b04b243d6d": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796294355197,
+      "endedAt": 1796294355199,
+      "files": {
+        "compositions/discover.html": {
+          "before": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/c0/c0e83bb54972734b1224c49a6cd8de48747dca460bc612691ed123e815249410",
+          "after": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/dd/dd1fc19417d0255a44e38d3a39a46dee129f939513827b15ce8ddf2f70088454"
+        }
+      }
+    },
+    "bfa17008-9ea2-40c9-b5ac-1da2bfe1a944": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796294418635,
+      "endedAt": 1796294418636,
+      "files": {
+        "compositions/discover.html": {
+          "before": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/dd/dd1fc19417d0255a44e38d3a39a46dee129f939513827b15ce8ddf2f70088454",
+          "after": "/Users/abhigyankumar/.cache/hyperframes/history/53c0bc59-e92a-48c8-b8d5-c5ff6151b747/blobs/b9/b929dac7412329a784f8f4c1f6011e784a3a01fc2cc68a2b98c27f09d8a1a134"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "bfa17008-9ea2-40c9-b5ac-1da2bfe1a944",
+      "id": "e75f7a07-e3ed-4aaa-abc1-2196c5cf5f18"
+    },
+    "revisions": {
+      "0eb952d0-936a-4e28-891e-c8b04b243d6d": [
+        {
+          "id": "07beb308-d7a9-4961-a3a3-8d9b2b02fc5a",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796294359282,
+          "contentHash": "d5af79af83ee1b8f08a7c83adfa7a726bbfce4f4011200c31b343d6cc1efa020",
+          "revision": "0eb952d0-936a-4e28-891e-c8b04b243d6d",
+          "inputFingerprint": "8f80d0404aae26b3cdb2cab0e3c9521855a69cb040c9df5b27f25a999aa8e1f5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8b3bb863-f4f9-4614-9a34-abefb649e7e5"
+        }
+      ],
+      "bfa17008-9ea2-40c9-b5ac-1da2bfe1a944": [
+        {
+          "id": "e75f7a07-e3ed-4aaa-abc1-2196c5cf5f18",
+          "scope": "project",
+          "report": "/Users/abhigyankumar/food_waste_redistribution/brag-output/composition/.hyperframes/artifacts/checks/e75f7a07-e3ed-4aaa-abc1-2196c5cf5f18.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796294422212,
+          "contentHash": "d5af79af83ee1b8f08a7c83adfa7a726bbfce4f4011200c31b343d6cc1efa020",
+          "revision": "bfa17008-9ea2-40c9-b5ac-1da2bfe1a944",
+          "inputFingerprint": "ea694c8e9ef32ba115a1be5e8bb1b08aae08830e488aa23fde3a394560448e58",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc",
+        "scope": "project",
+        "report": "/Users/abhigyankumar/food_waste_redistribution/brag-output/composition/.hyperframes/artifacts/checks/f7fbe8a4-f4f4-4664-b14f-be829dc02bbc.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": true,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796294227589,
+        "contentHash": "39108d6bf5b39bf677b7900a7e9d2788f893061c955cebe3f5b71d79a95aade8",
+        "revision": null,
+        "inputFingerprint": "057cf4335945a089e11658904899d99408a16813227656e5bfd388f1451269ac",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc-0"
+    },
+    "revisions": {
+      "54d8e673-705e-49e8-a53d-26b17d4c5dfe": [
+        {
+          "scope": "full",
+          "id": "0127ef89-2a6d-4ded-9ae6-11e77f85484f-0",
+          "time": 1.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796294315812,
+          "contentHash": "d85497eb2bd74f4f3e8ce1dbc9d0a2bbe696a747f455a7a7af4609f8890a6923",
+          "revision": "54d8e673-705e-49e8-a53d-26b17d4c5dfe",
+          "inputFingerprint": "2f68bb9d96a3c189b937c153ad47f86e7ce4ee63d4f7ba48f1701d8175d326b5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8b3bb863-f4f9-4614-9a34-abefb649e7e5"
+        },
+        {
+          "scope": "full",
+          "id": "0127ef89-2a6d-4ded-9ae6-11e77f85484f-1",
+          "time": 4.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796294315812,
+          "contentHash": "e32f1720377c0faa3179e5e7ffb0d3731bcb83ae43522ab23d39eb5c88aa6e4c",
+          "revision": "54d8e673-705e-49e8-a53d-26b17d4c5dfe",
+          "inputFingerprint": "2f68bb9d96a3c189b937c153ad47f86e7ce4ee63d4f7ba48f1701d8175d326b5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8b3bb863-f4f9-4614-9a34-abefb649e7e5"
+        },
+        {
+          "scope": "full",
+          "id": "0127ef89-2a6d-4ded-9ae6-11e77f85484f-2",
+          "time": 7.3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796294315812,
+          "contentHash": "fe41691f25f5aabb20988a4a61f17feaeb17979a73ebbc0224f72def2e3f8e88",
+          "revision": "54d8e673-705e-49e8-a53d-26b17d4c5dfe",
+          "inputFingerprint": "2f68bb9d96a3c189b937c153ad47f86e7ce4ee63d4f7ba48f1701d8175d326b5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8b3bb863-f4f9-4614-9a34-abefb649e7e5"
+        },
+        {
+          "scope": "full",
+          "id": "0127ef89-2a6d-4ded-9ae6-11e77f85484f-3",
+          "time": 10.6,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796294315812,
+          "contentHash": "73819acc9e5f31692b7424f79f9fb78201c779bd0ad73e946cce39b651f0c334",
+          "revision": "54d8e673-705e-49e8-a53d-26b17d4c5dfe",
+          "inputFingerprint": "2f68bb9d96a3c189b937c153ad47f86e7ce4ee63d4f7ba48f1701d8175d326b5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8b3bb863-f4f9-4614-9a34-abefb649e7e5"
+        },
+        {
+          "scope": "full",
+          "id": "0127ef89-2a6d-4ded-9ae6-11e77f85484f-4",
+          "time": 13.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796294315812,
+          "contentHash": "baac666f511e31b85bae55e024937a8065dc09e2a592c5047e638100cc73af95",
+          "revision": "54d8e673-705e-49e8-a53d-26b17d4c5dfe",
+          "inputFingerprint": "2f68bb9d96a3c189b937c153ad47f86e7ce4ee63d4f7ba48f1701d8175d326b5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8b3bb863-f4f9-4614-9a34-abefb649e7e5"
+        },
+        {
+          "scope": "full",
+          "id": "0127ef89-2a6d-4ded-9ae6-11e77f85484f-5",
+          "time": 15.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796294315812,
+          "contentHash": "4cafdaebc51c76106840f63e7125cde1029d902710c82809b0e04847e41f7e38",
+          "revision": "54d8e673-705e-49e8-a53d-26b17d4c5dfe",
+          "inputFingerprint": "2f68bb9d96a3c189b937c153ad47f86e7ce4ee63d4f7ba48f1701d8175d326b5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8b3bb863-f4f9-4614-9a34-abefb649e7e5"
+        },
+        {
+          "scope": "full",
+          "id": "0127ef89-2a6d-4ded-9ae6-11e77f85484f-6",
+          "time": 19.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796294315812,
+          "contentHash": "f76f4ce2864c833df6397701ea4b2d932b336f0fca7b963a3872a9fae71e7a89",
+          "revision": "54d8e673-705e-49e8-a53d-26b17d4c5dfe",
+          "inputFingerprint": "2f68bb9d96a3c189b937c153ad47f86e7ce4ee63d4f7ba48f1701d8175d326b5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8b3bb863-f4f9-4614-9a34-abefb649e7e5"
+        },
+        {
+          "scope": "full",
+          "id": "0127ef89-2a6d-4ded-9ae6-11e77f85484f-7",
+          "time": 21.75,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796294315812,
+          "contentHash": "b5f33f1cd24bb00c3d1c199c3a7a132cff1b5f8d1b1bc2e8ebe1847b22025833",
+          "revision": "54d8e673-705e-49e8-a53d-26b17d4c5dfe",
+          "inputFingerprint": "2f68bb9d96a3c189b937c153ad47f86e7ce4ee63d4f7ba48f1701d8175d326b5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8b3bb863-f4f9-4614-9a34-abefb649e7e5"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc-0",
+        "scope": "full",
+        "image": "/Users/abhigyankumar/food_waste_redistribution/brag-output/composition/.hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-00-at-1.2s.png",
+        "time": 1.222,
+        "metadata": {
+          "checkId": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc",
+          "width": 1920,
+          "height": 1080
+        },
+        "createdAt": 1796294227589,
+        "contentHash": "0c85513e45bb2e996c12afc78fbeadaa1feb5f3ead373a158d16f44107e01504",
+        "revision": null,
+        "inputFingerprint": "057cf4335945a089e11658904899d99408a16813227656e5bfd388f1451269ac",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc-1",
+        "scope": "full",
+        "image": "/Users/abhigyankumar/food_waste_redistribution/brag-output/composition/.hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-01-at-6.1s.png",
+        "time": 6.111,
+        "metadata": {
+          "checkId": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc",
+          "width": 1920,
+          "height": 1080
+        },
+        "createdAt": 1796294227589,
+        "contentHash": "4c68153551389b512f4c050f2e6c5b1bb9a1c9a2c6bfd98f7f32653d94b55278",
+        "revision": null,
+        "inputFingerprint": "057cf4335945a089e11658904899d99408a16813227656e5bfd388f1451269ac",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc-2",
+        "scope": "full",
+        "image": "/Users/abhigyankumar/food_waste_redistribution/brag-output/composition/.hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-02-at-11.0s.png",
+        "time": 11,
+        "metadata": {
+          "checkId": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc",
+          "width": 1920,
+          "height": 1080
+        },
+        "createdAt": 1796294227589,
+        "contentHash": "a10d5c1bfeb5147866e62c59862a69aaad43b40540472d65ceebd2d40df2d667",
+        "revision": null,
+        "inputFingerprint": "057cf4335945a089e11658904899d99408a16813227656e5bfd388f1451269ac",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc-3",
+        "scope": "full",
+        "image": "/Users/abhigyankumar/food_waste_redistribution/brag-output/composition/.hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-03-at-15.9s.png",
+        "time": 15.889,
+        "metadata": {
+          "checkId": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc",
+          "width": 1920,
+          "height": 1080
+        },
+        "createdAt": 1796294227589,
+        "contentHash": "06ecd854e49b9a8e31a2029e08ae886f9f4890f1380da0fafa436db87c59bdae",
+        "revision": null,
+        "inputFingerprint": "057cf4335945a089e11658904899d99408a16813227656e5bfd388f1451269ac",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc-4",
+        "scope": "full",
+        "image": "/Users/abhigyankumar/food_waste_redistribution/brag-output/composition/.hyperframes/artifacts/snapshots/93dbffb0-a2e2-4d8d-a06c-2d37b7ffab82/frame-04-at-20.8s.png",
+        "time": 20.778,
+        "metadata": {
+          "checkId": "f7fbe8a4-f4f4-4664-b14f-be829dc02bbc",
+          "width": 1920,
+          "height": 1080
+        },
+        "createdAt": 1796294227589,
+        "contentHash": "7f3d2ae005eca2f22c11bffa52945c8fd44d3fdd66c68ee72dc5c7902e63c961",
+        "revision": null,
+        "inputFingerprint": "057cf4335945a089e11658904899d99408a16813227656e5bfd388f1451269ac",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "8b3bb863-f4f9-4614-9a34-abefb649e7e5",
+      "completedAt": 1796294501607,
+      "output": "/Users/abhigyankumar/food_waste_redistribution/brag-output/brag.mp4",
+      "status": "completed",
+      "revision": "bfa17008-9ea2-40c9-b5ac-1da2bfe1a944"
+    },
+    "retainedRevisions": [
+      "bfa17008-9ea2-40c9-b5ac-1da2bfe1a944"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

@@ -1,0 +1,165 @@
+{
+  "projectRoot": "/Users/abhigyankumar/food_waste_redistribution",
+  "batchFiles": [
+    {
+      "path": "app/core/config.py",
+      "language": "python",
+      "sizeLines": 119,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/core/dependencies.py",
+      "language": "python",
+      "sizeLines": 212,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/core/security.py",
+      "language": "python",
+      "sizeLines": 138,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/db/database.py",
+      "language": "python",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/main.py",
+      "language": "python",
+      "sizeLines": 224,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/routers/__init__.py",
+      "language": "python",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/routers/auth.py",
+      "language": "python",
+      "sizeLines": 177,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/routers/chat.py",
+      "language": "python",
+      "sizeLines": 206,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/routers/notifications.py",
+      "language": "python",
+      "sizeLines": 146,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/routers/pages.py",
+      "language": "python",
+      "sizeLines": 456,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/schemas/chat.py",
+      "language": "python",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "app/schemas/token.py",
+      "language": "python",
+      "sizeLines": 60,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/seed_admin.py",
+      "language": "python",
+      "sizeLines": 136,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/conftest.py",
+      "language": "python",
+      "sizeLines": 225,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "app/core/config.py": [],
+    "app/core/dependencies.py": [
+      "app/core/security.py",
+      "app/db/database.py",
+      "app/models/user.py",
+      "app/schemas/token.py"
+    ],
+    "app/core/security.py": [
+      "app/core/config.py"
+    ],
+    "app/db/database.py": [
+      "app/core/config.py"
+    ],
+    "app/main.py": [
+      "app/core/config.py",
+      "app/db/database.py",
+      "app/routers/__init__.py",
+      "app/routers/admin.py",
+      "app/routers/auth.py",
+      "app/routers/chat.py",
+      "app/routers/connections.py",
+      "app/routers/listings.py",
+      "app/routers/notifications.py",
+      "app/routers/pages.py"
+    ],
+    "app/routers/__init__.py": [],
+    "app/routers/auth.py": [
+      "app/core/dependencies.py",
+      "app/core/security.py",
+      "app/db/database.py",
+      "app/models/user.py",
+      "app/schemas/token.py",
+      "app/schemas/user.py"
+    ],
+    "app/routers/chat.py": [
+      "app/core/security.py",
+      "app/db/database.py",
+      "app/models/chat_message.py",
+      "app/models/connection.py",
+      "app/models/user.py",
+      "app/schemas/chat.py"
+    ],
+    "app/routers/notifications.py": [
+      "app/core/dependencies.py",
+      "app/db/database.py",
+      "app/models/notification.py",
+      "app/schemas/notification.py"
+    ],
+    "app/routers/pages.py": [
+      "app/core/config.py",
+      "app/core/security.py",
+      "app/db/database.py",
+      "app/models/claim.py",
+      "app/models/food_listing.py",
+      "app/models/notification.py",
+      "app/models/user.py",
+      "app/schemas/token.py"
+    ],
+    "app/schemas/chat.py": [],
+    "app/schemas/token.py": [],
+    "scripts/seed_admin.py": [
+      "app/core/security.py",
+      "app/db/database.py",
+      "app/models/user.py"
+    ],
+    "tests/conftest.py": [
+      "app/core/scheduler.py",
+      "app/core/security.py",
+      "app/db/base.py",
+      "app/db/database.py",
+      "app/main.py",
+      "app/models/user.py",
+      "app/routers/listings.py"
+    ]
+  }
+}
