@@ -1,6 +1,25 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { ArrowLeft, HandHeart, HandPlatter, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { SmartImage } from '../components/SmartImage';
+import { FEATURE_IMAGES } from '../utils/listingDisplay';
+import './AuthPages.css';
+
+const ROLE_OPTIONS = [
+  {
+    value: 'receiver',
+    label: 'Receiver',
+    blurb: 'NGO, shelter, community kitchen or individual collecting food',
+    icon: HandPlatter,
+  },
+  {
+    value: 'donor',
+    label: 'Donor',
+    blurb: 'Restaurant, bakery, grocery store or individual sharing surplus',
+    icon: HandHeart,
+  },
+];
 
 export const SignupPage = () => {
   const [formData, setFormData] = useState({
@@ -44,101 +63,160 @@ export const SignupPage = () => {
   };
 
   return (
-    <div className="container main-content" style={{ maxWidth: '500px' }}>
-      <div className="card p-6 sm:p-10">
-        <h2 style={{ color: 'var(--color-primary)', marginBottom: '0.5rem', textAlign: 'center' }}>
-          Create an Account
-        </h2>
-        <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.5rem', textAlign: 'center' }}>
-          Join AaharSetu to donate or receive food
-        </p>
-
-        {error && <div className="alert alert-error">{error}</div>}
-
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label className="form-label" htmlFor="name">Full Name / Organization</label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              className="form-input"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              placeholder="e.g. Green Bakery or John Doe"
+    <div className="auth-page">
+      <div className="container">
+        <div className="auth-card auth-card--wide card card--elevated">
+          <aside className="auth-visual" aria-hidden="true">
+            <SmartImage
+              src={FEATURE_IMAGES.community}
+              fallbackSrc={FEATURE_IMAGES.receiver}
+              alt=""
+              className="auth-visual__image"
             />
+            <div className="auth-visual__scrim" />
+            <div className="auth-visual__content">
+              <span className="auth-visual__badge">
+                <Sparkles size={14} /> Join AaharSetu
+              </span>
+              <h2>Share what’s extra. Pick up what’s needed.</h2>
+              <p>Create a free account as a donor or receiver in under a minute.</p>
+            </div>
+          </aside>
+
+          <div className="auth-panel">
+            <Link to="/" className="auth-back">
+              <ArrowLeft size={15} /> Back to home
+            </Link>
+
+            <div className="auth-heading">
+              <p className="eyebrow">Get started</p>
+              <h1>Create your account</h1>
+              <p>Join AaharSetu to donate surplus food or collect it for your community.</p>
+            </div>
+
+            {error && (
+              <div className="alert alert-error" role="alert">
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="auth-form">
+              <div className="form-group">
+                <label className="form-label" htmlFor="name">
+                  Full name / organisation
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  className="form-input"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  autoComplete="name"
+                  placeholder="e.g. Green Bakery or John Doe"
+                />
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="email">
+                    Email address
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    className="form-input"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    autoComplete="email"
+                    placeholder="name@example.com"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="password">
+                    Password
+                  </label>
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    className="form-input"
+                    value={formData.password}
+                    onChange={handleChange}
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    placeholder="At least 8 characters"
+                  />
+                </div>
+              </div>
+
+              <fieldset className="form-group role-fieldset">
+                <legend className="form-label">Account type</legend>
+                <div className="role-grid">
+                  {ROLE_OPTIONS.map((option) => {
+                    const Icon = option.icon;
+                    const checked = formData.role === option.value;
+                    return (
+                      <label
+                        key={option.value}
+                        className={`role-option ${checked ? 'is-selected' : ''}`}
+                      >
+                        <input
+                          id={option.value === 'receiver' ? 'role' : undefined}
+                          type="radio"
+                          name="role"
+                          value={option.value}
+                          checked={checked}
+                          onChange={handleChange}
+                        />
+                        <span className="role-option__icon" aria-hidden="true">
+                          <Icon size={19} />
+                        </span>
+                        <span className="role-option__copy">
+                          <strong>{option.label}</strong>
+                          <span>{option.blurb}</span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="phone">
+                  Phone number <span className="optional">(optional)</span>
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  className="form-input"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  autoComplete="tel"
+                  placeholder="+91 98765 43210"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="btn btn-primary btn-lg btn-block"
+                disabled={submitting}
+              >
+                {submitting ? 'Creating account…' : 'Create account'}
+              </button>
+            </form>
+
+            <p className="auth-switch">
+              Already have an account? <Link to="/login">Log in</Link>
+            </p>
           </div>
-
-          <div className="form-group">
-            <label className="form-label" htmlFor="email">Email Address</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              className="form-input"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              placeholder="name@example.com"
-            />
-          </div>
-
-          <div className="form-group">
-            <label className="form-label" htmlFor="password">Password</label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              className="form-input"
-              value={formData.password}
-              onChange={handleChange}
-              required
-              minLength={8}
-              placeholder="At least 8 characters"
-            />
-          </div>
-
-          <div className="form-group">
-            <label className="form-label" htmlFor="role">Account Role</label>
-            <select
-              id="role"
-              name="role"
-              className="form-select"
-              value={formData.role}
-              onChange={handleChange}
-            >
-              <option value="receiver">Receiver (NGO / Shelter / Individual)</option>
-              <option value="donor">Donor (Restaurant / Grocery / Individual)</option>
-            </select>
-          </div>
-
-          <div className="form-group">
-            <label className="form-label" htmlFor="phone">Phone Number (Optional)</label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              className="form-input"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="+1 555-0199"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="btn btn-primary"
-            style={{ width: '100%', marginTop: '1rem', padding: '0.75rem' }}
-            disabled={submitting}
-          >
-            {submitting ? 'Creating Account...' : 'Register Account'}
-          </button>
-        </form>
-
-        <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
-          Already have an account? <Link to="/login" style={{ fontWeight: 600 }}>Sign in</Link>
-        </p>
+        </div>
       </div>
     </div>
   );

@@ -108,6 +108,8 @@ export const listingsApi = {
     if (params.lon !== undefined && params.lon !== null && params.lon !== '') query.append('lon', params.lon);
     else if (params.lng !== undefined && params.lng !== null && params.lng !== '') query.append('lon', params.lng);
     if (params.max_distance_km) query.append('max_distance_km', params.max_distance_km);
+    if (params.limit !== undefined && params.limit !== null && params.limit !== '') query.append('limit', params.limit);
+    if (params.offset !== undefined && params.offset !== null && params.offset !== '') query.append('offset', params.offset);
 
     const queryString = query.toString() ? `?${query.toString()}` : '';
     return apiFetch(`/listings${queryString}`);

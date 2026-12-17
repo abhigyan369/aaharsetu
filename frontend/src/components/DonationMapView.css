@@ -1,0 +1,142 @@
+.map-shell {
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-canvas);
+  box-shadow: var(--shadow-tier);
+}
+
+.map-shell__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-hairline-soft);
+  background: var(--color-canvas);
+}
+
+.map-shell__legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.map-shell__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.map-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.map-dot--primary {
+  background: var(--color-primary);
+}
+
+.map-dot--ink {
+  background: var(--color-ink);
+}
+
+.map-shell__source {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.map-shell__canvas {
+  width: 100%;
+  z-index: 1;
+  background: var(--color-surface-soft);
+}
+
+/* Leaflet divIcon wrapper — remove default box */
+.map-pin-marker {
+  background: transparent;
+  border: none;
+}
+
+/* ── Popup content (rendered inside Leaflet popup pane) ────────────────── */
+.map-popup {
+  font-family: var(--font-sans);
+  min-width: 200px;
+  max-width: 250px;
+}
+
+.map-popup__eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.32px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 3px;
+}
+
+.map-popup__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.map-popup__chip {
+  display: inline-block;
+  padding: 3px 9px;
+  margin: 2px 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-active);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.map-popup__meta {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-body);
+  margin-top: 4px;
+}
+
+.map-popup__meta strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.map-popup__address {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--color-muted);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.map-popup__link {
+  display: block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+
+.map-popup__link:hover {
+  background: var(--color-primary-active);
+  color: #ffffff;
+}

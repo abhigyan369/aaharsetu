@@ -5,7 +5,8 @@
  */
 
 import React from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Lock, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const ProtectedRoute = ({ children, requiredRole }) => {
@@ -14,8 +15,11 @@ export const ProtectedRoute = ({ children, requiredRole }) => {
 
   if (loading) {
     return (
-      <div className="container" style={{ textAlign: 'center', padding: '4rem 0' }}>
-        <p>Loading application...</p>
+      <div className="container">
+        <div className="loading-block" role="status" aria-live="polite">
+          <span className="spinner" aria-hidden="true" />
+          <span>Checking your account…</span>
+        </div>
       </div>
     );
   }
@@ -26,10 +30,25 @@ export const ProtectedRoute = ({ children, requiredRole }) => {
 
   if (requiredRole && user.role !== requiredRole) {
     return (
-      <div className="container" style={{ padding: '3rem 0' }}>
-        <div className="alert alert-error">
-          <h3>Access Denied</h3>
-          <p>You need {requiredRole} privileges to view this page.</p>
+      <div className="container container--narrow page-section">
+        <div className="access-denied card card--elevated">
+          <span className="empty-state__icon" aria-hidden="true">
+            <Lock size={24} />
+          </span>
+          <p className="eyebrow">Access restricted</p>
+          <h1>This area is for {requiredRole} accounts</h1>
+          <p>
+            You’re signed in as <strong>{user.role}</strong>. Switch to an account with{' '}
+            <strong>{requiredRole}</strong> access to continue, or head back to browsing.
+          </p>
+          <div className="access-denied__actions">
+            <Link to="/browse" className="btn btn-primary btn-pill">
+              Browse food
+            </Link>
+            <Link to="/" className="btn btn-secondary btn-pill">
+              <ArrowLeft size={16} /> Back home
+            </Link>
+          </div>
         </div>
       </div>
     );

@@ -1,26 +1,69 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Sprout, MessageSquare, Menu, X, Users } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Sprout,
+  Menu,
+  X,
+  MessageSquare,
+  Users,
+  Search,
+  HandHeart,
+  TrendingUp,
+  Sparkles,
+  LayoutDashboard,
+  LogOut,
+  CircleHelp,
+  ChevronDown,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ConnectionsModal } from './Connections/ConnectionsModal';
 import { connectionsApi } from '../services/api';
+import { fallbackAvatar } from '../utils/listingDisplay';
 import './Navbar.css';
 
 export const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isConnectionsOpen, setIsConnectionsOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [pendingCount, setPendingCount] = useState(0);
+  const accountRef = useRef(null);
+
+  const closeMenu = () => setIsMobileMenuOpen(false);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setIsAccountOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (accountRef.current && !accountRef.current.contains(event.target)) {
+        setIsAccountOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsAccountOpen(false);
+        setIsMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const handleLogout = () => {
     setIsMobileMenuOpen(false);
+    setIsAccountOpen(false);
     logout();
     navigate('/');
-  };
-
-  const closeMenu = () => {
-    setIsMobileMenuOpen(false);
   };
 
   const fetchPendingConnections = async () => {
@@ -32,7 +75,7 @@ export const Navbar = () => {
       );
       setPendingCount(pending.length);
     } catch (e) {
-      console.error('Failed to fetch connections badge:', e);
+      /* badge is best-effort */
     }
   };
 
@@ -42,211 +85,324 @@ export const Navbar = () => {
       const interval = setInterval(fetchPendingConnections, 15000);
       return () => clearInterval(interval);
     }
+    setPendingCount(0);
   }, [user]);
+
+  const openChat = () => {
+    closeMenu();
+    const chatTrigger = document.querySelector('.chat-trigger-btn');
+    if (chatTrigger) chatTrigger.click();
+  };
 
   const handleOpenPrivateChat = (channelId, peerName) => {
     const chatTrigger = document.querySelector('.chat-trigger-btn');
     if (chatTrigger) {
       chatTrigger.click();
-      // Dispatch custom event to select private channel
       window.dispatchEvent(
         new CustomEvent('open_private_chat', { detail: { channelId, peerName } })
       );
     }
   };
 
+  const pathname = location.pathname;
+  const hash = location.hash;
+
+  const isBrowseActive =
+    pathname.startsWith('/browse') ||
+    pathname.startsWith('/listing/') ||
+    (pathname.startsWith('/listings/') && pathname !== '/listings/new');
+  const isDonateActive = pathname === '/listings/new' || pathname === '/donor/dashboard';
+  const isImpactActive =
+    pathname === '/admin/analytics' ||
+    pathname === '/admin/dashboard' ||
+    (pathname === '/' && hash === '#impact');
+  const isHowActive = pathname === '/' && hash === '#how-it-works';
+
+  const tabs = [
+    { key: 'browse', to: '/browse', label: 'Browse food', icon: Search, active: isBrowseActive },
+  ];
+
+  if (!user || user.role === 'donor') {
+    tabs.push({
+      key: 'donate',
+      to: user ? '/listings/new' : '/signup',
+      label: 'Donate food',
+      icon: HandHeart,
+      isNew: true,
+      active: isDonateActive,
+    });
+  }
+
+  if (user?.role === 'admin') {
+    tabs.push({
+      key: 'impact',
+      to: '/admin/analytics',
+      label: 'Community impact',
+      icon: TrendingUp,
+      active: isImpactActive,
+    });
+  } else {
+    tabs.push({
+      key: 'impact',
+      to: user?.role === 'receiver' ? '/#how-it-works' : '/#impact',
+      label: user?.role === 'receiver' ? 'How it works' : 'Community impact',
+      icon: user?.role === 'receiver' ? Sparkles : TrendingUp,
+      active: user?.role === 'receiver' ? isHowActive : isImpactActive,
+    });
+  }
+
+  const dashboardLink =
+    user?.role === 'donor'
+      ? { to: '/donor/dashboard', label: 'Donor dashboard', icon: HandHeart }
+      : user?.role === 'admin'
+      ? { to: '/admin/analytics', label: 'Admin dashboard', icon: LayoutDashboard }
+      : null;
+
   return (
     <>
-      <header className="navbar-header bg-white/95 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link to="/" onClick={closeMenu} className="flex items-center gap-2.5 text-xl font-bold text-[#2D6A4F] hover:text-[#1B4332] transition-colors">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#2D6A4F]">
-              <Sprout className="w-5 h-5 text-[#2D6A4F]" />
-            </div>
-            <span className="tracking-tight font-bold text-gray-900">Aahar<span className="text-[#2D6A4F]">Setu</span></span>
+      <header className="site-header">
+        <div className="site-header__inner container container--wide">
+          {/* Brand */}
+          <Link to="/" className="brand" onClick={closeMenu} aria-label="AaharSetu home">
+            <span className="brand__mark" aria-hidden="true">
+              <Sprout size={20} strokeWidth={2.4} />
+            </span>
+            <span className="brand__word">AaharSetu</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
-            <Link to="/browse" className="text-sm font-medium text-gray-700 hover:text-[#2D6A4F] transition-colors">
-              Browse Food
-            </Link>
-
-            {user ? (
-              <>
-                {user.role === 'donor' && (
-                  <Link to="/donor/dashboard" className="text-sm font-medium text-gray-700 hover:text-[#2D6A4F] transition-colors">
-                    Donor Dashboard
-                  </Link>
-                )}
-                {user.role === 'admin' && (
-                  <Link to="/admin/dashboard" className="text-sm font-medium text-gray-700 hover:text-[#2D6A4F] transition-colors">
-                    Admin Dashboard
-                  </Link>
-                )}
-
-                {/* Connections Trigger */}
-                <button
-                  type="button"
-                  className="text-sm font-medium text-gray-700 hover:text-[#2D6A4F] flex items-center gap-1.5 transition-colors cursor-pointer bg-transparent border-0 p-0 relative"
-                  onClick={() => setIsConnectionsOpen(true)}
+          {/* Center product tabs */}
+          <nav className="product-tabs" aria-label="Primary navigation">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              return (
+                <Link
+                  key={tab.key}
+                  to={tab.to}
+                  className={`product-tab ${tab.active ? 'is-active' : ''}`}
                 >
-                  <Users className="w-4 h-4 text-[#2D6A4F]" />
-                  <span>Connections</span>
-                  {pendingCount > 0 && (
-                    <span className="bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-0.5">
-                      {pendingCount}
-                    </span>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  className="text-sm font-medium text-gray-700 hover:text-[#2D6A4F] flex items-center gap-1.5 transition-colors cursor-pointer bg-transparent border-0 p-0"
-                  onClick={() => {
-                    const chatTrigger = document.querySelector('.chat-trigger-btn');
-                    if (chatTrigger) chatTrigger.click();
-                  }}
-                >
-                  <MessageSquare className="w-4 h-4 text-[#2D6A4F]" />
-                  <span>Live Chat</span>
-                </button>
-
-                <div className="flex items-center gap-3 pl-2 border-l border-gray-200">
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-[#1B4332] border border-emerald-100">
-                    {user.name} ({user.role})
+                  <span className="product-tab__icon-wrap">
+                    <Icon size={26} strokeWidth={1.7} aria-hidden="true" />
+                    {tab.isNew && <span className="new-tag">NEW</span>}
                   </span>
-                  <button onClick={handleLogout} className="px-3 py-1.5 text-xs font-medium text-gray-600 hover:text-red-600 border border-gray-200 rounded-md hover:bg-gray-50 transition-all">
-                    Logout
-                  </button>
-                </div>
-              </>
-            ) : (
-              <div className="flex items-center gap-3">
-                <Link
-                  to="/login"
-                  className="px-4 py-2 text-sm font-medium text-[#2D6A4F] border border-[#2D6A4F] rounded-lg hover:bg-[#2D6A4F] hover:text-white transition-all duration-200 shadow-xs"
-                >
-                  Log In
+                  <span className="product-tab__label">{tab.label}</span>
                 </Link>
-                <Link
-                  to="/signup"
-                  className="px-4 py-2 text-sm font-semibold text-white bg-[#2D6A4F] hover:bg-[#1B4332] rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
-                >
-                  Sign Up
-                </Link>
-              </div>
-            )}
+              );
+            })}
           </nav>
 
-          {/* Mobile Hamburger Toggle Button */}
-          <button
-            type="button"
-            className="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6 text-gray-800" /> : <Menu className="w-6 h-6 text-gray-800" />}
-          </button>
-        </div>
+          {/* Right utilities */}
+          <div className="header-actions">
+            {!user && (
+              <Link to="/signup" className="header-host-link">
+                List your surplus
+              </Link>
+            )}
 
-        {/* Mobile Collapsible Navigation Drawer */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 bg-white px-4 pt-3 pb-6 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
-            <Link
-              to="/browse"
-              onClick={closeMenu}
-              className="block px-3 py-2 text-base font-medium text-gray-700 hover:bg-emerald-50 hover:text-[#2D6A4F] rounded-md transition-colors"
-            >
-              Browse Food
-            </Link>
-
-            {user ? (
+            {user && (
               <>
-                {user.role === 'donor' && (
-                  <Link
-                    to="/donor/dashboard"
-                    onClick={closeMenu}
-                    className="block px-3 py-2 text-base font-medium text-gray-700 hover:bg-emerald-50 hover:text-[#2D6A4F] rounded-md transition-colors"
-                  >
-                    Donor Dashboard
-                  </Link>
-                )}
-                {user.role === 'admin' && (
-                  <Link
-                    to="/admin/dashboard"
-                    onClick={closeMenu}
-                    className="block px-3 py-2 text-base font-medium text-gray-700 hover:bg-emerald-50 hover:text-[#2D6A4F] rounded-md transition-colors"
-                  >
-                    Admin Dashboard
-                  </Link>
-                )}
-
                 <button
                   type="button"
-                  className="w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:bg-emerald-50 hover:text-[#2D6A4F] rounded-md transition-colors flex items-center gap-2"
-                  onClick={() => {
-                    closeMenu();
-                    setIsConnectionsOpen(true);
-                  }}
+                  className="header-icon-btn"
+                  onClick={() => setIsConnectionsOpen(true)}
+                  aria-label={`Connections${pendingCount > 0 ? `, ${pendingCount} pending` : ''}`}
+                  title="Connections"
                 >
-                  <Users className="w-5 h-5 text-[#2D6A4F]" />
-                  <span>Connections</span>
-                  {pendingCount > 0 && (
-                    <span className="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full ml-auto">
-                      {pendingCount}
-                    </span>
-                  )}
+                  <Users size={18} />
+                  <span className="header-icon-btn__label">Connections</span>
+                  {pendingCount > 0 && <span className="pending-dot">{pendingCount}</span>}
                 </button>
-
                 <button
                   type="button"
-                  className="w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:bg-emerald-50 hover:text-[#2D6A4F] rounded-md transition-colors flex items-center gap-2"
-                  onClick={() => {
-                    closeMenu();
-                    const chatTrigger = document.querySelector('.chat-trigger-btn');
-                    if (chatTrigger) chatTrigger.click();
-                  }}
+                  className="header-icon-btn"
+                  onClick={openChat}
+                  aria-label="Open live chat"
+                  title="Live chat"
                 >
-                  <MessageSquare className="w-5 h-5 text-[#2D6A4F]" />
-                  <span>Live Chat</span>
+                  <MessageSquare size={18} />
+                  <span className="header-icon-btn__label">Messages</span>
                 </button>
-
-                <div className="pt-3 border-t border-gray-200 space-y-3">
-                  <div className="px-3 text-sm font-semibold text-[#1B4332]">
-                    Signed in as: <span className="bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 text-xs">{user.name} ({user.role})</span>
-                  </div>
-                  <button
-                    onClick={handleLogout}
-                    className="w-full px-3 py-2 text-left text-base font-medium text-red-600 hover:bg-red-50 rounded-md transition-colors"
-                  >
-                    Logout
-                  </button>
-                </div>
               </>
-            ) : (
-              <div className="pt-3 border-t border-gray-200 flex flex-col gap-2">
-                <Link
-                  to="/login"
-                  onClick={closeMenu}
-                  className="w-full text-center px-4 py-2.5 text-base font-medium text-[#2D6A4F] border border-[#2D6A4F] rounded-lg hover:bg-emerald-50 transition-colors"
+            )}
+
+            {!user && (
+              <Link to="/login" className="header-login-link">
+                Log in
+              </Link>
+            )}
+
+            {!user && (
+              <Link to="/signup" className="btn btn-primary btn-pill header-signup-btn">
+                Sign up
+              </Link>
+            )}
+
+            {user && (
+              <div className="account-menu" ref={accountRef}>
+                <button
+                  type="button"
+                  className="account-pill"
+                  onClick={() => setIsAccountOpen((open) => !open)}
+                  aria-haspopup="menu"
+                  aria-expanded={isAccountOpen}
                 >
-                  Log In
-                </Link>
-                <Link
-                  to="/signup"
-                  onClick={closeMenu}
-                  className="w-full text-center px-4 py-2.5 text-base font-semibold text-white bg-[#2D6A4F] hover:bg-[#1B4332] rounded-lg transition-colors shadow-sm"
-                >
-                  Sign Up
-                </Link>
+                  <Menu size={18} strokeWidth={2} aria-hidden="true" />
+                  <span className="account-pill__avatar" aria-hidden="true">
+                    {fallbackAvatar(user.name)}
+                  </span>
+                </button>
+
+                {isAccountOpen && (
+                  <div className="account-dropdown" role="menu">
+                    <div className="account-dropdown__head">
+                      <div className="account-dropdown__name">{user.name}</div>
+                      <div className="account-dropdown__email">{user.email}</div>
+                      <span className="account-dropdown__role">{user.role}</span>
+                    </div>
+                    <div className="account-dropdown__divider" />
+                    {dashboardLink && (
+                      <Link to={dashboardLink.to} className="account-dropdown__item" role="menuitem">
+                        <dashboardLink.icon size={16} />
+                        <span>{dashboardLink.label}</span>
+                      </Link>
+                    )}
+                    <Link to="/browse" className="account-dropdown__item" role="menuitem">
+                      <Search size={16} />
+                      <span>Browse food</span>
+                    </Link>
+                    <button
+                      type="button"
+                      className="account-dropdown__item"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsAccountOpen(false);
+                        setIsConnectionsOpen(true);
+                      }}
+                    >
+                      <Users size={16} />
+                      <span>Connections</span>
+                      {pendingCount > 0 && <span className="pending-dot pending-dot--inline">{pendingCount}</span>}
+                    </button>
+                    <button
+                      type="button"
+                      className="account-dropdown__item"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsAccountOpen(false);
+                        openChat();
+                      }}
+                    >
+                      <MessageSquare size={16} />
+                      <span>Live chat</span>
+                    </button>
+                    <Link to="/#faq" className="account-dropdown__item" role="menuitem">
+                      <CircleHelp size={16} />
+                      <span>Help & FAQ</span>
+                    </Link>
+                    <div className="account-dropdown__divider" />
+                    <button
+                      type="button"
+                      className="account-dropdown__item account-dropdown__item--danger"
+                      role="menuitem"
+                      onClick={handleLogout}
+                    >
+                      <LogOut size={16} />
+                      <span>Log out</span>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
+
+            {/* Mobile toggle */}
+            <button
+              type="button"
+              className="mobile-toggle"
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+            >
+              {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile sheet */}
+        {isMobileMenuOpen && (
+          <div className="mobile-sheet">
+            <div className="mobile-sheet__inner container">
+              <nav className="mobile-tabs" aria-label="Mobile navigation">
+                {tabs.map((tab) => {
+                  const Icon = tab.icon;
+                  return (
+                    <Link
+                      key={tab.key}
+                      to={tab.to}
+                      onClick={closeMenu}
+                      className={`mobile-tab ${tab.active ? 'is-active' : ''}`}
+                    >
+                      <Icon size={22} strokeWidth={1.8} />
+                      <span>{tab.label}</span>
+                      {tab.isNew && <span className="new-tag new-tag--static">NEW</span>}
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              <div className="mobile-sheet__divider" />
+
+              {user ? (
+                <div className="mobile-account">
+                  <div className="mobile-account__identity">
+                    <span className="account-pill__avatar">{fallbackAvatar(user.name)}</span>
+                    <div>
+                      <div className="mobile-account__name">{user.name}</div>
+                      <div className="mobile-account__role">Signed in as {user.role}</div>
+                    </div>
+                  </div>
+                  <div className="mobile-account__actions">
+                    {dashboardLink && (
+                      <Link to={dashboardLink.to} onClick={closeMenu} className="mobile-action">
+                        <dashboardLink.icon size={18} />
+                        <span>{dashboardLink.label}</span>
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      className="mobile-action"
+                      onClick={() => {
+                        closeMenu();
+                        setIsConnectionsOpen(true);
+                      }}
+                    >
+                      <Users size={18} />
+                      <span>Connections</span>
+                      {pendingCount > 0 && <span className="pending-dot pending-dot--inline">{pendingCount}</span>}
+                    </button>
+                    <button type="button" className="mobile-action" onClick={openChat}>
+                      <MessageSquare size={18} />
+                      <span>Live chat</span>
+                    </button>
+                    <button type="button" className="mobile-action mobile-action--danger" onClick={handleLogout}>
+                      <LogOut size={18} />
+                      <span>Log out</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="mobile-auth">
+                  <Link to="/login" onClick={closeMenu} className="btn btn-secondary btn-block">
+                    Log in
+                  </Link>
+                  <Link to="/signup" onClick={closeMenu} className="btn btn-primary btn-block">
+                    Sign up
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
         )}
       </header>
 
-      {/* Connections Modal */}
       <ConnectionsModal
         isOpen={isConnectionsOpen}
         onClose={() => setIsConnectionsOpen(false)}

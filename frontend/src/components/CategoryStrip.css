@@ -1,0 +1,86 @@
+.category-strip {
+  border-bottom: 1px solid var(--color-hairline);
+  background: var(--color-canvas);
+}
+
+.category-strip__track {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-top: 4px;
+  padding-bottom: 2px;
+}
+
+.category-strip__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Horizontal padding + reduced gap keeps the original tab spacing density
+   while giving the active tab a mint pill background. */
+.category-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 4px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.29;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.category-tab:hover {
+  color: var(--color-primary-deep);
+  background: var(--color-mint-light);
+}
+
+.category-tab:hover .category-tab__glyph--all span {
+  border-color: var(--color-primary-deep);
+}
+
+.category-tab.is-active {
+  background: var(--color-mint);
+  color: var(--color-primary-deep);
+  font-weight: 600;
+}
+
+.category-tab__glyph--all span {
+  transition: border-color var(--transition);
+}
+
+.category-tab__icon {
+  flex-shrink: 0;
+}
+
+.category-tab__glyph--all {
+  display: grid;
+  grid-template-columns: repeat(2, 9px);
+  gap: 3px;
+  width: 26px;
+  height: 26px;
+  align-content: center;
+  justify-content: center;
+}
+
+.category-tab__glyph--all span {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1.6px solid currentColor;
+}
+
+@media (max-width: 744px) {
+  .category-strip__track {
+    gap: 0;
+  }
+}

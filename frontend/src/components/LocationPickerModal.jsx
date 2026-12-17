@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { X, Search, LocateFixed, LoaderCircle, MapPin, Info } from 'lucide-react';
+import './LocationPickerModal.css';
 
 // Fix default Leaflet icon assets in Webpack/Vite
 delete L.Icon.Default.prototype._getIconUrl;
@@ -10,6 +12,14 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
 });
 
+// Forest-green location pin matching the AaharSetu palette
+const pickerPinIcon = new L.divIcon({
+  className: 'map-pin-marker',
+  html: '<span class="map-pin"></span>',
+  iconSize: [34, 34],
+  iconAnchor: [17, 41],
+});
+
 export const LocationPickerModal = ({
   isOpen,
   onClose,
@@ -17,7 +27,7 @@ export const LocationPickerModal = ({
   initialLat,
   initialLng,
   initialAddress,
-  title = "Select Location on OpenStreetMap"
+  title = 'Select location on OpenStreetMap',
 }) => {
   const mapRef = useRef(null);
   const leafletMap = useRef(null);
@@ -25,7 +35,7 @@ export const LocationPickerModal = ({
 
   // Default to New Delhi/India central if no lat/lng, or user provided coords
   const defaultLat = parseFloat(initialLat) || 28.6139;
-  const defaultLng = parseFloat(initialLng) || 77.2090;
+  const defaultLng = parseFloat(initialLng) || 77.209;
 
   const [lat, setLat] = useState(defaultLat);
   const [lng, setLng] = useState(defaultLng);
@@ -33,12 +43,29 @@ export const LocationPickerModal = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [geocoding, setGeocoding] = useState(false);
+  const [searchError, setSearchError] = useState('');
 
   useEffect(() => {
     if (initialLat && !isNaN(parseFloat(initialLat))) setLat(parseFloat(initialLat));
     if (initialLng && !isNaN(parseFloat(initialLng))) setLng(parseFloat(initialLng));
     if (initialAddress) setAddress(initialAddress);
   }, [initialLat, initialLng, initialAddress, isOpen]);
+
+  // Close on Escape and lock background scroll while open
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = previousOverflow;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   // Reverse geocode lat/lng to human readable address using OpenStreetMap Nominatim
   const reverseGeocode = async (latitude, longitude) => {
@@ -54,7 +81,7 @@ export const LocationPickerModal = ({
         }
       }
     } catch (err) {
-      console.warn("Reverse geocode error:", err);
+      console.warn('Reverse geocode error:', err);
     } finally {
       setGeocoding(false);
     }
@@ -62,58 +89,49 @@ export const LocationPickerModal = ({
 
   // Initialize Leaflet map on modal open
   useEffect(() => {
-    if (!isOpen || !mapRef.current) return;
+    if (!isOpen || !mapRef.current) return undefined;
 
-    if (!leafletMap.current) {
-      const map = L.map(mapRef.current).setView([lat, lng], 14);
+    const map = L.map(mapRef.current).setView([lat, lng], 14);
 
-      // OpenStreetMap Tile Layer
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19,
-      }).addTo(map);
+    // OpenStreetMap Tile Layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
 
-      const marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+    const marker = L.marker([lat, lng], { draggable: true, icon: pickerPinIcon }).addTo(map);
 
-      marker.on('dragend', async () => {
-        const position = marker.getLatLng();
-        setLat(position.lat);
-        setLng(position.lng);
-        await reverseGeocode(position.lat, position.lng);
-      });
+    marker.on('dragend', async () => {
+      const position = marker.getLatLng();
+      setLat(position.lat);
+      setLng(position.lng);
+      await reverseGeocode(position.lat, position.lng);
+    });
 
-      map.on('click', async (e) => {
-        const { lat: clickLat, lng: clickLng } = e.latlng;
-        marker.setLatLng([clickLat, clickLng]);
-        setLat(clickLat);
-        setLng(clickLng);
-        await reverseGeocode(clickLat, clickLng);
-      });
+    map.on('click', async (e) => {
+      const { lat: clickLat, lng: clickLng } = e.latlng;
+      marker.setLatLng([clickLat, clickLng]);
+      setLat(clickLat);
+      setLng(clickLng);
+      await reverseGeocode(clickLat, clickLng);
+    });
 
-      leafletMap.current = map;
-      markerRef.current = marker;
+    leafletMap.current = map;
+    markerRef.current = marker;
 
-      // Trigger map resize invalidate after modal opens
-      setTimeout(() => {
-        map.invalidateSize();
-      }, 200);
-    } else {
-      leafletMap.current.setView([lat, lng], 14);
-      if (markerRef.current) {
-        markerRef.current.setLatLng([lat, lng]);
-      }
-      setTimeout(() => {
-        leafletMap.current?.invalidateSize();
-      }, 200);
-    }
+    // Trigger map resize invalidation after modal renders
+    const resizeTimer = setTimeout(() => {
+      map.invalidateSize();
+    }, 180);
 
     return () => {
-      if (!isOpen && leafletMap.current) {
-        leafletMap.current.remove();
-        leafletMap.current = null;
-        markerRef.current = null;
-      }
+      clearTimeout(resizeTimer);
+      map.remove();
+      leafletMap.current = null;
+      markerRef.current = null;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   // Handle manual address search via OpenStreetMap Nominatim
@@ -123,6 +141,7 @@ export const LocationPickerModal = ({
 
     try {
       setIsSearching(true);
+      setSearchError('');
       const res = await fetch(
         `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}`
       );
@@ -144,11 +163,12 @@ export const LocationPickerModal = ({
             markerRef.current.setLatLng([newLat, newLng]);
           }
         } else {
-          alert('No location results found. Try clicking directly on the map!');
+          setSearchError('No results found. Try a nearby landmark or click directly on the map.');
         }
       }
     } catch (err) {
       console.error('Location search error:', err);
+      setSearchError('Search failed. Check your connection or click directly on the map.');
     } finally {
       setIsSearching(false);
     }
@@ -157,7 +177,7 @@ export const LocationPickerModal = ({
   // Browser Geolocation API
   const handleUseMyLocation = () => {
     if (!navigator.geolocation) {
-      alert('Geolocation is not supported by your browser.');
+      setSearchError('Geolocation is not supported by your browser.');
       return;
     }
 
@@ -168,6 +188,7 @@ export const LocationPickerModal = ({
 
         setLat(myLat);
         setLng(myLng);
+        setSearchError('');
 
         if (leafletMap.current) {
           leafletMap.current.setView([myLat, myLng], 15);
@@ -178,9 +199,8 @@ export const LocationPickerModal = ({
 
         await reverseGeocode(myLat, myLng);
       },
-      (err) => {
-        console.warn('Geolocation error:', err);
-        alert('Could not retrieve current location. Please pick location on the map.');
+      () => {
+        setSearchError('Could not retrieve current location. Please pick the location on the map.');
       }
     );
   };
@@ -189,7 +209,7 @@ export const LocationPickerModal = ({
     onSave({
       latitude: parseFloat(Number(lat).toFixed(6)),
       longitude: parseFloat(Number(lng).toFixed(6)),
-      address: address || `Lat: ${lat.toFixed(4)}, Lon: ${lng.toFixed(4)}`
+      address: address || `Lat: ${lat.toFixed(4)}, Lon: ${lng.toFixed(4)}`,
     });
     onClose();
   };
@@ -197,135 +217,124 @@ export const LocationPickerModal = ({
   if (!isOpen) return null;
 
   return (
-    <div style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      backgroundColor: 'rgba(0,0,0,0.6)',
-      zIndex: 9999,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '1rem'
-    }}>
-      <div className="card" style={{
-        width: '100%',
-        maxWidth: '750px',
-        maxHeight: '90vh',
-        height: 'auto',
-        display: 'flex',
-        flexDirection: 'column',
-        backgroundColor: '#ffffff',
-        borderRadius: '12px',
-        overflow: 'hidden',
-        boxShadow: '0 20px 25px -5px rgba(0,0,0,0.3)'
-      }}>
-        {/* Header */}
-        <div style={{
-          padding: '1rem 1.5rem',
-          borderBottom: '1px solid var(--color-border)',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          backgroundColor: '#f8fafc',
-          flexShrink: 0
-        }}>
-          <h3 style={{ margin: 0, color: 'var(--color-primary)', fontSize: '1.25rem' }}>
-            🗺️ {title}
-          </h3>
-          <button
-            onClick={onClose}
-            className="btn btn-outline btn-sm"
-            style={{ border: 'none', fontSize: '1.2rem', cursor: 'pointer' }}
-          >
-            ✕
-          </button>
-        </div>
-
-        {/* Scrollable Modal Content */}
-        <div style={{
-          flex: 1,
-          overflowY: 'auto',
-          padding: '1.25rem 1.5rem',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1rem'
-        }}>
-          {/* Search & Actions Bar */}
-          <div>
-            <form onSubmit={handleSearch} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
-              <input
-                type="text"
-                className="form-input"
-                placeholder="Search address or area on OpenStreetMap..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                style={{ flex: 1 }}
-              />
-              <button type="submit" className="btn btn-primary" disabled={isSearching}>
-                {isSearching ? 'Searching...' : '🔍 Search'}
-              </button>
-              <button
-                type="button"
-                onClick={handleUseMyLocation}
-                className="btn btn-outline"
-                title="Use Current GPS"
-              >
-                📍 My Location
-              </button>
-            </form>
-            <div style={{ fontSize: '0.825rem', color: 'var(--color-text-muted)' }}>
-              💡 <i>Click anywhere on the map or drag the marker to pinpoint exact location.</i>
+    <div
+      className="modal-overlay"
+      role="presentation"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        className="loc-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="location-modal-title"
+      >
+        <header className="loc-modal__header">
+          <div className="loc-modal__title">
+            <span className="loc-modal__title-icon" aria-hidden="true">
+              <MapPin size={19} />
+            </span>
+            <div>
+              <h2 id="location-modal-title">{title}</h2>
+              <p>Search, click or drag the pin on OpenStreetMap</p>
             </div>
           </div>
+          <button
+            type="button"
+            className="loc-modal__close"
+            onClick={onClose}
+            aria-label="Close location picker"
+          >
+            <X size={19} />
+          </button>
+        </header>
 
-          {/* Leaflet Map Canvas */}
-          <div
-            ref={mapRef}
-            style={{
-              height: '280px',
-              minHeight: '220px',
-              width: '100%',
-              borderRadius: '8px',
-              border: '1px solid #cbd5e1',
-              overflow: 'hidden'
-            }}
-          />
-
-          {/* Address & Coords Display */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div>
-              <label className="form-label" style={{ marginBottom: '0.25rem', fontSize: '0.85rem' }}>
-                Selected Address {geocoding && <span style={{ color: '#3b82f6' }}>(updating address...)</span>}
-              </label>
+        <div className="loc-modal__body">
+          {/* Search & actions */}
+          <form className="loc-search" onSubmit={handleSearch}>
+            <div className="loc-search__input">
+              <Search size={16} aria-hidden="true" />
               <input
                 type="text"
-                className="form-input"
+                placeholder="Search an address, area or landmark…"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search address on OpenStreetMap"
+              />
+            </div>
+            <button
+              type="submit"
+              className="btn btn-primary btn-pill btn-sm"
+              disabled={isSearching}
+            >
+              {isSearching ? 'Searching…' : 'Search'}
+            </button>
+            <button
+              type="button"
+              onClick={handleUseMyLocation}
+              className="btn btn-outline btn-pill btn-sm"
+              title="Use current GPS location"
+            >
+              <LocateFixed size={14} /> My location
+            </button>
+          </form>
+
+          {searchError && (
+            <p className="loc-search__error" role="alert">
+              {searchError}
+            </p>
+          )}
+
+          {/* Leaflet map canvas */}
+          <div className="loc-map-shell">
+            <div ref={mapRef} className="loc-map" />
+          </div>
+
+          {/* Address & coords */}
+          <div className="loc-fields">
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label className="form-label" htmlFor="loc-address">
+                Selected address{' '}
+                {geocoding && (
+                  <span className="loc-geocoding">
+                    <LoaderCircle size={12} className="is-spinning" /> updating…
+                  </span>
+                )}
+              </label>
+              <input
+                id="loc-address"
+                type="text"
+                className="form-input form-input--compact"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="e.g. 123 MG Road, Sector 4, Bengaluru"
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-              <div>
-                <label className="form-label" style={{ marginBottom: '0.25rem', fontSize: '0.8rem' }}>Latitude</label>
+            <div className="form-row">
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label className="form-label" htmlFor="loc-lat">
+                  Latitude
+                </label>
                 <input
+                  id="loc-lat"
                   type="number"
                   step="any"
-                  className="form-input"
+                  className="form-input form-input--compact"
                   value={lat}
                   onChange={(e) => setLat(parseFloat(e.target.value) || 0)}
                 />
               </div>
-              <div>
-                <label className="form-label" style={{ marginBottom: '0.25rem', fontSize: '0.8rem' }}>Longitude</label>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label className="form-label" htmlFor="loc-lng">
+                  Longitude
+                </label>
                 <input
+                  id="loc-lng"
                   type="number"
                   step="any"
-                  className="form-input"
+                  className="form-input form-input--compact"
                   value={lng}
                   onChange={(e) => setLng(parseFloat(e.target.value) || 0)}
                 />
@@ -334,23 +343,20 @@ export const LocationPickerModal = ({
           </div>
         </div>
 
-        {/* Footer buttons (pinned at bottom) */}
-        <div style={{
-          padding: '1rem 1.5rem',
-          borderTop: '1px solid var(--color-border)',
-          display: 'flex',
-          justifyContent: 'flex-end',
-          gap: '0.75rem',
-          backgroundColor: '#f8fafc',
-          flexShrink: 0
-        }}>
-          <button onClick={onClose} className="btn btn-outline">
-            Cancel
-          </button>
-          <button onClick={handleSave} className="btn btn-primary">
-            Confirm & Save Location
-          </button>
-        </div>
+        <footer className="loc-modal__footer">
+          <span className="loc-modal__hint">
+            <Info size={14} aria-hidden="true" /> Click anywhere on the map or drag the marker to
+            pinpoint the exact spot.
+          </span>
+          <div className="loc-modal__actions">
+            <button type="button" onClick={onClose} className="btn btn-secondary btn-pill">
+              Cancel
+            </button>
+            <button type="button" onClick={handleSave} className="btn btn-primary btn-pill">
+              Confirm & save location
+            </button>
+          </div>
+        </footer>
       </div>
     </div>
   );
